@@ -12,10 +12,10 @@
 
 ## التثبيت
 
-**Claude على الويب:** نزّل ملف ZIP من الجداول أدناه، ثم افتح [claude.ai/plugins](https://claude.ai/plugins) واختر Add ثم
+**على موقع Claude:** نزّل ملف ZIP من الجداول أدناه، ثم افتح [claude.ai/plugins](https://claude.ai/plugins) واختر Add ثم
 Upload plugin، ثم اختر الملف.
 
-**Claude Code:** أضف المجموعة كلها، ثم ثبّت الأقسام التي تحتاج إليها.
+**في Claude Code:** أضف المجموعة كلها، ثم ثبّت الأقسام التي تحتاج إليها.
 
 ```
 /plugin marketplace add zaied11/tested-agent-skills
@@ -24,7 +24,7 @@ Upload plugin، ثم اختر الملف.
 
 الأقسام هي: `everyday-life`، `small-shop`، `study`، `office`، `tables`، `video-design`، `developers`، `arabic`.
 
-**Cursor وCodex وغيرهما من الوكلاء التي تقرأ SKILL.md:**
+**في Cursor وCodex وغيرهما من الوكلاء التي تقرأ SKILL.md:**
 
 ```
 npx skills add zaied11/tested-agent-skills --skill loan-planner
