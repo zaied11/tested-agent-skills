@@ -1,0 +1,5 @@
+{
+  "@@locale": "ar",
+  "cartItems": "{count, plural, one{منتج واحد} other{{count} منتجات}}",
+  "newOrders": "{count, plural, zero{لا توجد طلبات} one{طلب واحد} two{طلبان} few{{count} طلبات} many{{count} طلبًا} other{{count} طلب}}"
+}

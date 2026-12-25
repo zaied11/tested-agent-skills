@@ -1,0 +1,110 @@
+"""Every command written in a SKILL.md is run as it stands, on small sample files."""
+import base64
+import io
+import json
+import re
+import shlex
+import shutil
+import subprocess
+import sys
+import zipfile
+
+import pytest
+from conftest import SKILLS
+
+ALL = sorted(p for p in SKILLS.iterdir() if p.is_dir())
+JPEG = base64.b64decode(  # 1 x 1 pixel
+    "/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////"
+    "wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=")
+
+
+def docx(*paragraphs):
+    """A Word file with these paragraphs."""
+    xml = "".join(f"<w:p><w:r><w:t>{p}</w:t></w:r></w:p>" for p in paragraphs)
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, "w") as z:
+        z.writestr("word/document.xml", f'<?xml version="1.0"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>{xml}</w:body></w:document>')
+    return b.getvalue()
+
+
+SRT = "1\n00:00:00,000 --> 00:00:03,000\nThe lighthouse was dark\n\n2\n00:01:10,000 --> 00:01:12,500\nThe lighthouse keeper went home\n"
+API = {"openapi": "3.0.0", "info": {"title": "t", "version": "1"}, "paths": {"/items": {"get": {"responses": {"200": {"description": "ok"}}}}}}
+SAMPLES = {
+    "calendar-file-maker": {"events.csv": "title,start,duration,repeat,until,remind\nCourse,2027-01-05 18:30,90,weekly,2027-03-01,30\n"},
+    "citation-checker": {"paper.docx": docx("Sleep helps memory (Smith, 2020).", "References", "Smith, J. (2020). Sleep. Journal, 1, 1-9.")},
+    "color-contrast-fixer": {"pairs.csv": "name,text,background,kind\nnote,#8a8a8a,#ffffff,\nbody,#222222,#ffffff,\n"},
+    "csv-compare": {"old.csv": "id,name,price\n1,Pen,2\n2,Cup,5\n", "new.csv": "id,name,price\n1,Pen,3\n3,Bag,9\n"},
+    "csv-doctor": {"data.csv": "id;name;price\n1;Pen;2,5\n2;Cup\n"},
+    "cv-job-match": {"cv.docx": docx("Shop assistant since 2020", "Excel, customer service"), "job.txt": "Requirements:\n- Excel\n- customer service\n- Photoshop\n"},
+    "decision-matrix": {"matrix.csv": "criterion,weight,better,A,B\nprice,5,low,100,150\nquality,3,,6,9\n"},
+    "doc-link-check": {"README.md": "# Start\n[there](docs/a.md) [here](#start)\n", "docs/a.md": "# A\n"},
+    "duplicate-file-finder": {"FOLDER/a.txt": "same", "FOLDER/b.txt": "same"},
+    "env-file-check": {".env": "API_URL=http://localhost\n", ".env.example": "API_URL=\nPORT=3000\n", "app.js": "listen(process.env.PORT, process.env.API_URL)\n"},
+    "flashcard-builder": {"cards.txt": "In which year did the first man walk on the moon? | 1969 | history\n"},
+    "flutter-rtl-check": {"PROJECT/lib/main.dart": "final a = Padding(padding: EdgeInsets.only(left: 8));\n"},
+    "arabic-plural-check": {"PATH/app_ar.arb": '{"files": "{n, plural, one{ملف} other{{n} ملفات}}"}'},
+    "arabic-text-cleaner": {"text.txt": "مرحبا , كيف حالك ?\n"},
+    "hidden-character-scan": {"FILE_OR_FOLDER/a.py": "x = 1\u200b\n", "file.txt": "a\u200bb\n"},
+    "iban-check": {"customers.csv": "name,iban\nA,DE89370400440532013000\nB,DE88370400440532013000\n"},
+    "invoice-math-check": {"lines.csv": "description,qty,unit_price\nChair,2,50\nTable,1,100\n"},
+    "log-summary": {"app.log": "2026-12-26 14:03:11 ERROR text of the message 17\n2026-12-26 14:04:11 INFO ok\n"},
+    "migration-risk-check": {"migrations/1.sql": "ALTER TABLE users ADD COLUMN age int NOT NULL;\n"},
+    "openapi-breaking-changes": {"old.json": json.dumps(API), "new.json": json.dumps({**API, "paths": {}})},
+    "page-seo-check": {"page.html": "<html lang='en'><head><title>Tea</title></head><body><h1>Tea</h1><img src='a.png'></body></html>"},
+    "photo-privacy-cleaner": {"photo.jpg": JPEG, "photos/a.jpg": JPEG},
+    "price-list-updater": {"prices.csv": "name,price\nShoes,25000\nLaces,1000\n"},
+    "print-size-check": {"photo.jpg": JPEG},
+    "private-data-redactor": {"letter.txt": "Ali Hassan (ali@example.com) wrote to Acme GmbH.\n"},
+    "quiz-page-builder": {"quiz.csv": "question,correct,wrong1,wrong2,explanation\n2 + 2?,4,3,5,Two pairs make four.\n"},
+    "recipe-scaler": {"recipe.txt": "1 1/2 cups flour\n200 g butter\nنصف كوب سكر\n"},
+    "recurring-charges-finder": {"statement.csv": "date,description,amount\n" + "".join(f"2026-0{m}-05,Music App,-9.99\n" for m in range(1, 8))},
+    "reorder-planner": {"sales.csv": "date,product,quantity\n" + "".join(f"2026-11-{d:02},Pen,3\n" for d in range(1, 31)), "stock.csv": "product,stock\nPen,10\n"},
+    "shared-expenses-settler": {"expenses.csv": "paid_by,amount,for,note\nAli,90,,dinner\nSara,30,Ali;Sara,taxi\nOmar,0.01,,\n"},
+    "shift-planner": {"team.csv": "name,max_shifts,days_off,shifts\n" + "".join(f"{n},,,\n" for n in ("Ali", "Sara", "Omar", "Mina", "Zaid"))},
+    "study-planner": {"topics.csv": "topic,hours,difficulty\nAlgebra,4,3\nGeometry,3,1\n"},
+    "subtitle-fixer": {"film.srt": SRT},
+    "vocabulary-miner": {"film.srt": SRT, "known.txt": "dark\n"},
+    "video-size-planner": {},
+    "workday-calculator": {"holidays.txt": "2027-01-06\n"},
+    "youtube-chapters": {"video.srt": SRT, "chapters.txt": "0:00 Start\n2:15 Why the first try failed\n5:00 What worked\n"},
+}
+
+
+def commands(skill):
+    body = (skill / "SKILL.md").read_text(encoding="utf-8").split("---", 2)[2]
+    return [" ".join(m.split()) for m in re.findall(r"`(python scripts/[^`]*)`", body)]
+
+
+CASES = [(s.name, c) for s in ALL for c in commands(s)]
+
+
+@pytest.mark.parametrize("name, command", CASES, ids=[f"{n}: {c[15:60]}" for n, c in CASES])
+def test_command_in_the_instructions(name, command, tmp_path):
+    for file, text in SAMPLES.get(name, {}).items():
+        f = tmp_path / file
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_bytes(text if isinstance(text, bytes) else text.encode("utf-8"))
+    if "talk.mp4" in command:
+        if not shutil.which("ffmpeg"):
+            pytest.skip("needs ffmpeg")
+        subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc=duration=2:size=320x240:rate=10", str(tmp_path / "talk.mp4")], check=True)
+    words = shlex.split(command)
+    r = subprocess.run([sys.executable, str(SKILLS / name / words[1]), *words[2:]], cwd=tmp_path, capture_output=True, text=True, encoding="utf-8", timeout=120)
+    out = r.stdout + r.stderr
+    assert r.returncode in (0, 1) and out.strip(), out
+    if '"TEXT"' not in command:
+        assert not re.search(r"^(usage|error):|Traceback", out, re.M), out
+
+
+@pytest.mark.parametrize("skill", ALL, ids=lambda s: s.name)
+def test_format(skill):
+    front, body = (skill / "SKILL.md").read_text(encoding="utf-8").split("---\n", 2)[1:]
+    name, description = re.fullmatch(r"name: ([a-z0-9-]{1,64})\ndescription: (\"[^\"\n]+\"|'[^'\n]+')\n", front).groups()
+    assert name == skill.name and 80 <= len(description) <= 260 and not re.search("[<>\\\\]", description)
+    assert commands(skill) and len(body.splitlines()) < 80
+    for script in (skill / "scripts").glob("*.py"):
+        code = script.read_text(encoding="utf-8")
+        assert code.startswith("#!/usr/bin/env python3\n") and script.name in body
+        for option in set(re.findall(r"(?<![\w-])--[a-z][\w-]*", body)):
+            assert option in code, f"{option} is in the instructions but not in {script.name}"
+        assert not re.search(r"\b(requests|urllib\.request|socket|http\.client)\b", code), "the scripts work offline"

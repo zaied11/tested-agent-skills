@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""Check whether IBANs are well formed: country, length, characters and check digits. Nothing leaves this machine.
+
+  python iban.py "DE89 3704 0044 0532 0130 00"
+  python iban.py customers.csv --column iban
+"""
+import argparse
+import csv
+import io
+import re
+import sys
+
+sys.stdout.reconfigure(encoding="utf-8")
+# country : length : structure after the check digits (n digits, a capital letters, c letters or digits)
+# A star marks countries that use such numbers without being in the official registry.
+REGISTRY = """
+AD:24:4n4n12c AE:23:3n16n AL:28:8n16c AO*:25:21n AT:20:5n11n AX:18:3n11n AZ:28:4a20c BA:20:3n3n8n2n BE:16:3n7n2n
+BF*:28:2c22n BG:22:4a4n2n8c BH:22:4a14c BI:27:5n5n11n2n BJ*:28:2c22n BL:27:5n5n11c2n BR:29:8c5n10n1c1c BY:28:4c4n16c
+CF*:27:23n CG*:27:23n CH:21:5n12c CI*:28:2a22n CM*:27:23n CR:22:4n14n CV*:25:21n CY:28:3n5n16c CZ:24:4n6n10n
+DE:22:8n10n DJ:27:23n DK:18:4n9n1n DO:28:4c20n DZ*:26:22n EE:20:2n2n11n1n EG:29:4n4n17n ES:24:4n4n1n1n10n
+FI:18:3n11n FK:18:2a12n FO:18:4n9n1n FR:27:5n5n11c2n GA*:27:23n GB:22:4a6n8n GE:22:2a16n GF:27:5n5n11c2n
+GG:22:4a6n8n GI:23:4a15c GL:18:4n9n1n GP:27:5n5n11c2n GQ*:27:23n GR:27:3n4n16c GT:28:4c20c GW*:25:2c19n HN:28:4a20n
+HR:21:7n10n HU:28:3n4n1n15n1n IE:22:4a6n8n IL:23:3n3n13n IM:22:4a6n8n IQ:23:4a3n12n IR*:26:22n IS:26:4n2n6n10n
+IT:27:1a5n5n12c JE:22:4a6n8n JO:30:4a4n18c KM*:27:23n KW:30:4a22c KZ:20:3n13c LB:28:4n20c LC:32:4a24c LI:21:5n12c
+LT:20:5n11n LU:20:3n13c LV:21:4a13c LY:25:3n3n15n MA*:28:24n MC:27:5n5n11c2n MD:24:2c18c ME:22:3n13n2n
+MF:27:5n5n11c2n MG*:27:23n MK:19:3n10c2n ML*:28:2c22n MN:20:4n12n MQ:27:5n5n11c2n MR:27:5n5n11n2n MT:31:4a5n18c
+MU:30:4a2n2n12n3n3a MZ*:25:21n NC:27:5n5n11c2n NE*:28:2a22n NI:28:4a20n NL:18:4a10n NO:15:4n6n1n OM:23:3n16c
+PF:27:5n5n11c2n PK:24:4a16c PL:28:8n16n PM:27:5n5n11c2n PS:29:4a21c PT:25:4n4n11n2n QA:29:4a21c RE:27:5n5n11c2n
+RO:24:4a16c RS:22:3n13n2n RU:33:9n5n15c SA:24:2n18c SC:31:4a2n2n16n3a SD:18:2n12n SE:24:3n16n1n SI:19:5n8n2n
+SK:24:4n6n10n SM:27:1a5n5n12c SN*:28:2a22n SO:23:4n3n12n ST:25:4n4n11n2n SV:28:4a20n TD*:27:23n TF:27:5n5n11c2n
+TG*:28:2a3n5n12n2n TL:23:3n14n2n TN:24:2n3n13n2n TR:26:5n1n16c UA:29:6n19c VA:22:3n15n VG:24:4a16n WF:27:5n5n11c2n
+XK:20:4n10n2n YE:30:4a4n18c YT:27:5n5n11c2n
+"""
+RULES = {}
+for entry in REGISTRY.split():
+    code, length, spec = entry.split(":")
+    shape = "".join({"n": r"\d", "a": "[A-Z]", "c": "[A-Z0-9]"}[k] + "{" + n + "}" for n, k in re.findall(r"(\d+)([nac])", spec))
+    RULES[code[:2]] = (int(length), re.compile(shape), "*" in code)
+
+
+def check(text):
+    """The compact number and what is wrong with it ('' when it is well formed)."""
+    s = re.sub(r"[\s.\-\u200e\u200f]", "", text).upper()
+    s = re.sub(r"^IBAN:?", "", s)
+    if not re.fullmatch(r"[A-Z]{2}\d{2}[A-Z0-9]+", s):
+        return s, "an IBAN starts with two letters and two digits, then only letters and digits"
+    if s[:2] not in RULES:
+        return s, f"{s[:2]} is not a country that uses IBANs"
+    length, shape, _ = RULES[s[:2]]
+    if len(s) != length:
+        d = len(s) - length
+        return s, f"{abs(d)} character{'s' if abs(d) > 1 else ''} too {'many' if d > 0 else 'few'}: {s[:2]} needs {length}, this has {len(s)}"
+    if not shape.fullmatch(s[4:]):
+        return s, f"a letter or digit is in the wrong place for {s[:2]}; O and 0 or I and 1 may be mixed up"
+    if int("".join(str(int(c, 36)) for c in s[4:] + s[:4])) % 97 != 1:
+        return s, "the check digits do not match, so at least one character is wrong"
+    return s, ""
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("what", help="an IBAN in quotes, or a CSV file")
+    p.add_argument("--column", default="iban")
+    a = p.parse_args()
+    if not a.what.lower().endswith(".csv"):
+        s, wrong = check(a.what)
+        print(f"WRONG: {wrong}" if wrong else f"well formed: {' '.join(s[i:i + 4] for i in range(0, len(s), 4))}")
+        if not wrong and RULES[s[:2]][2]:
+            print(f"note: {s[:2]} is not in the official registry, so some banks refuse it")
+        sys.exit(1 if wrong else 0)
+    with open(a.what, encoding="utf-8-sig", newline="") as f:
+        raw = f.read()
+    rows = list(csv.DictReader(io.StringIO(raw, newline=""), delimiter=max(",;\t", key=raw.split("\n", 1)[0].count)))
+    if not rows or a.column not in rows[0]:
+        sys.exit(f"error: no column {a.column!r}; name it with --column")
+    seen, bad, empty = {}, 0, 0
+    for n, r in enumerate(rows, 2):
+        if not (r[a.column] or "").strip():
+            empty += 1
+            continue
+        s, wrong = check(r[a.column])
+        if wrong:
+            bad += 1
+            print(f"line {n}: {s[:4]}...{s[-2:]}  {wrong}")
+        elif s in seen:
+            print(f"line {n}: same number as line {seen[s]}")
+        seen.setdefault(s, n)
+    print(f"\n{len(rows)} rows, {bad} wrong, {empty} empty")
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (UnicodeDecodeError, csv.Error):
+        sys.exit("error: the file is not UTF-8 text. Save it again as UTF-8 (in Excel: CSV UTF-8)")
+    except OSError as e:
+        sys.exit(f"error: {e.strerror or e}: {e.filename or ''}")

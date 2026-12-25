@@ -1,0 +1,22 @@
+---
+name: study-planner
+description: "Makes a day-by-day study plan up to an exam, with reviews at growing gaps, days off and a final revision, and says honestly when the time is not enough. Use for exam preparation or لعمل جدول دراسة ومراجعة."
+---
+
+# Study planner
+
+`scripts/plan_study.py` fills the days until an exam: hard topics first, each topic reviewed after 1, 3, 7, 14 and 30 days,
+and the last days kept for mixed practice. Python 3.9+, no packages.
+
+## Steps
+
+1. Ask for the exam date, the hours the user can really study on a normal day, and the days off.
+2. List the topics in a CSV: `topic, hours, difficulty` (difficulty 1 to 3, may be empty). If the user cannot estimate the
+   hours, use 1 hour per 10 textbook pages and say that this is a guess.
+3. Run `python scripts/plan_study.py topics.csv --exam 2027-02-15 --hours 2 --days-off fri`.
+4. If the plan does not fit, the script names the hours a day that would be enough. Offer the three real choices: more
+   hours, fewer topics, or less time per topic. Do not squeeze the plan silently.
+5. Tell the user how to review: close the book, write down what they remember, then check.
+
+`--csv plan.csv` writes `title,start,notes`, which the calendar-file-maker skill can turn into a calendar.
+When a day is missed, change the start with `--start`, remove finished topics and run it again.

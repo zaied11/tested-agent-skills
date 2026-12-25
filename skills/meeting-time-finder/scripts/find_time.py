@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Find meeting times across time zones.
+
+  python find_time.py --date 2027-03-24 --minutes 45 "Ali=Baghdad:9-17:fri,sat" "Eva=Berlin" "Sam=New York:8-16"
+
+Each person: name=city or zone[:from-to[:weekend days]]      hours like 8:30-16 are written 8.5-16
+"""
+import argparse
+import sys
+from datetime import date, datetime, time, timedelta, timezone
+from zoneinfo import ZoneInfo, available_timezones
+
+sys.stdout.reconfigure(encoding="utf-8")
+WEEK = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+
+
+def zone(name):
+    zones = available_timezones()
+    if not zones:
+        sys.exit("error: no time zone data on this computer. Run: pip install tzdata")
+    want = name.strip().replace(" ", "_").lower()
+    hits = [z for z in zones if z.lower() == want] or sorted(z for z in zones if z.lower().split("/")[-1] == want and "/" in z)
+    if not hits:
+        near = sorted(z for z in zones if want[:5] in z.lower())[:5]
+        sys.exit(f"error: no time zone for {name!r}" + (f"; did you mean {', '.join(near)}?" if near else ". Name the zone, such as Asia/Riyadh"))
+    return ZoneInfo(hits[0])
+
+
+def person(text):
+    try:
+        name, rest = text.split("=", 1)
+        parts = rest.split(":")
+        low, high = (float(x) for x in (parts[1] if len(parts) > 1 and parts[1] else "9-17").split("-"))
+        weekend = [WEEK.index(x.strip().lower()[:3]) for x in (parts[2] if len(parts) > 2 else "sat,sun").split(",") if x.strip()]
+        assert 0 <= low < high <= 24
+    except (ValueError, AssertionError):
+        sys.exit(f"error: cannot read {text!r}. Write it like \"Ali=Baghdad:9-17:fri,sat\"")
+    return name.strip(), zone(parts[0]), low, high, weekend
+
+
+def stretch(p, start, end):
+    """Minutes outside this person's hours; a weekend counts in full."""
+    _, z, low, high, weekend = p
+    a, b = start.astimezone(z), end.astimezone(z)
+    if a.weekday() in weekend:
+        return 1000
+    day = datetime.combine(a.date(), time(), z)
+    at = lambda t: (t.replace(tzinfo=None) - day.replace(tzinfo=None)).total_seconds() / 60
+    return max(low * 60 - at(a), 0) + max(at(b) - high * 60, 0)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("people", nargs="+")
+    p.add_argument("--date", type=date.fromisoformat, required=True)
+    p.add_argument("--minutes", type=int, default=60)
+    a = p.parse_args()
+    team = [person(x) for x in a.people]
+    if len(team) < 2 or not 5 <= a.minutes <= 720:
+        sys.exit("error: name at least two people and a length from 5 to 720 minutes")
+    first = datetime.combine(a.date, time(), team[0][1]).astimezone(timezone.utc)
+    length, options = timedelta(minutes=a.minutes), []
+    for i in range(96):
+        start = first + timedelta(minutes=15 * i)
+        options.append((start, [stretch(x, start, start + length) for x in team]))
+    show = lambda t, x: f"{x[0]} {t.astimezone(x[1]):%a %H:%M}"
+    good = [s for s, off in options if not any(off)]
+    if good:
+        runs, cur = [], [good[0]]
+        for s in good[1:]:
+            if s - cur[-1] == timedelta(minutes=15):
+                cur.append(s)
+            else:
+                runs.append(cur)
+                cur = [s]
+        print(f"{a.minutes} minutes fit everybody's hours. The meeting can start:\n")
+        for r in [*runs, cur]:
+            print("  from " + ", ".join(show(r[0], x) for x in team))
+            if len(r) > 1:
+                print("  to   " + ", ".join(show(r[-1], x) for x in team))
+    else:
+        print("No time fits everybody's hours. The least uncomfortable ones:\n")
+        best = sorted((o for o in options if o[0].minute % 30 == 0), key=lambda o: (max(o[1]), sum(o[1]), o[0]))[:4]
+        for s, off in best:
+            print("  " + ", ".join(show(s, x) for x in team))
+            print("     " + "; ".join(f"{x[0]}: {'weekend' if m >= 1000 else f'{m:.0f} minutes outside the usual hours'}" for x, m in zip(team, off) if m))
+    noon = datetime.combine(a.date, time(12))
+    for x in team:
+        for days in range(1, 22):
+            d = noon + timedelta(days=days)
+            if d.replace(tzinfo=x[1]).utcoffset() != noon.replace(tzinfo=x[1]).utcoffset():
+                print(f"\nnote: the clocks change for {x[0]} on {d.date()}, so a weekly meeting moves by an hour for some people")
+                break
+    sys.exit(0 if good else 1)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except UnicodeDecodeError:
+        sys.exit("error: the file is not UTF-8 text. Save it again as UTF-8 (in Excel: CSV UTF-8)")
+    except OSError as e:
+        sys.exit(f"error: {e.strerror or e}: {e.filename or ''}")
