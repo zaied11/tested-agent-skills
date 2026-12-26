@@ -8,32 +8,32 @@
     {
       "name": "tested-everyday-tools",
       "source": "./plugins/everyday-life",
-      "description": "Split shared costs, find forgotten subscriptions, plan loans, scale recipes, make calendar files, clean photos of hidden data, find duplicate files and hide private data. Offline scripts."
+      "description": "Split shared costs, find subscriptions, explain QR codes, plan loans, scale recipes, make calendar files, clean photos, find duplicate files and hide private data, for any country. Offline."
     },
     {
       "name": "tested-shop-tools",
       "source": "./plugins/small-shop",
-      "description": "Break-even and discounts, invoice arithmetic, price lists with clean rounding, reorder points, fair shift plans, SMS length and IBAN checks for small shops. Offline scripts, no account."
+      "description": "Break-even and discounts, invoice arithmetic, price lists with clean rounding, reorder points, fair shift plans, SMS length and bank number checks for small shops anywhere. Offline scripts."
     },
     {
       "name": "tested-study-tools",
       "source": "./plugins/study",
-      "description": "Flashcards for Anki, study plans with reviews, vocabulary from films and texts, self-marking quiz pages, citation checks and sample sizes for user tests. Offline scripts, no account."
+      "description": "Flashcards for Anki, study plans with reviews, vocabulary from films in about 50 languages, self-marking quiz pages, citation checks and sample sizes for user tests. Offline scripts."
     },
     {
       "name": "tested-office-tools",
       "source": "./plugins/office",
-      "description": "Meeting times across time zones, working days with any weekend, weighted decisions, CV and job ad comparison, and A/B test verdicts. Offline scripts, no account."
+      "description": "Meeting times between cities, working days with the weekend and holidays of any country, weighted decisions, CV and job ad comparison, and A/B test verdicts. Offline scripts, no account."
     },
     {
       "name": "tested-table-tools",
       "source": "./plugins/tables",
-      "description": "Find what breaks a CSV import and write a clean copy, compare two versions of a table cell by cell, and find broken links in Markdown files. Offline scripts, no account."
+      "description": "Find what breaks a CSV import, also in old encodings, and write a clean copy, compare two versions of a table cell by cell, and find broken links in Markdown files. Offline."
     },
     {
       "name": "tested-video-design-tools",
       "source": "./plugins/video-design",
-      "description": "Repair subtitles, fit videos under a size limit, make YouTube chapters, check print size and color contrast, build palettes and check page basics for search engines. Offline scripts."
+      "description": "Repair subtitles in any language, fit videos under a size limit, make YouTube chapters, check print size and color contrast, build palettes and check pages for search engines. Offline."
     },
     {
       "name": "tested-developer-tools",
@@ -43,7 +43,7 @@
     {
       "name": "tested-arabic-tools",
       "source": "./plugins/arabic",
-      "description": "Amounts in Arabic words (tafqeet), Hijri dates, clean Arabic punctuation, plural checks for app translations, Arabic search and Saudi invoice QR codes. Offline scripts, no account."
+      "description": "Amounts in Arabic words (tafqeet), Hijri dates, clean Arabic punctuation, plural checks for app translations and Arabic search. Offline scripts, no account."
     }
   ]
 }

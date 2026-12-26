@@ -1,12 +1,12 @@
 ---
 name: flutter-rtl-check
-description: "Lists left/right padding, margins, alignment and text alignment that will be wrong when a Flutter app runs in Arabic, Hebrew, Urdu or Persian. Use for RTL bugs or مشاكل اتجاه الواجهة العربية."
+description: "Lists left/right padding, margins, alignment and text alignment that will be wrong when a Flutter app runs in a right-to-left language such as Arabic, Hebrew, Persian or Urdu. Use before adding such a language."
 ---
 
 # Flutter RTL check
 
-`scripts/flutter_rtl_check.py` reads Dart code and lists what will look wrong in a right-to-left language. It needs
-Python 3.9+ and nothing else, and never changes a file.
+`scripts/flutter_rtl_check.py` reads Dart code and lists what will look wrong in a right-to-left language. Hundreds of
+millions of people read one. It needs Python 3.9+ and nothing else, and never changes a file.
 
 ## Steps
 
@@ -23,11 +23,12 @@ Python 3.9+ and nothing else, and never changes a file.
 
    A few parameters accept only the plain type, for example `SafeArea.minimum` and `PopupMenuItem.padding`. There, end
    the directional value with `.resolve(Directionality.of(context))` and drop `const`.
-4. Run `dart analyze`, then the check again, and open the screens in Arabic.
+4. Run `dart analyze`, then the check again, and open the screens in one of these languages. The left-to-right languages
+   look exactly as before.
 
 Leave anything alone that points at a place on a photo, a map or a drawing. Those positions do not mirror.
 
 ## Limits
 
 It covers the four kinds above. Look yourself at icons that point somewhere, swipes, rounded corners, borders, phone
-numbers inside Arabic text, and the project's language settings.
+numbers inside right-to-left text, and the project's language settings.

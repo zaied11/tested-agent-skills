@@ -1,6 +1,6 @@
 ---
 name: invoice-math-check
-description: "Recalculates an invoice line by line (quantities, discounts, tax, rounding) and names the exact place where the total goes wrong. Use before paying or sending an invoice, or for التحقق من حساب الفاتورة."
+description: "Recalculates an invoice line by line (quantities, discounts, one or two taxes, rounding) and names the exact place where the total goes wrong. Works for VAT, GST and sales tax. Use before paying or sending an invoice."
 ---
 
 # Invoice math check
@@ -14,10 +14,13 @@ description: "Recalculates an invoice line by line (quantities, discounts, tax, 
    like an invoice error.
 2. Run it with the totals that are printed on the invoice:
    `python scripts/invoice_check.py lines.csv --tax 15 --subtotal 200.00 --tax-amount 30.00 --total 230.00`.
-   Add `--tax-included` when the prices already contain the tax, and `--decimals 0` or `3` where that is usual.
+   - `--tax 9+9` for two taxes that are rounded separately, such as CGST and SGST in India or GST and PST in Canada
+   - `--tax-included` when the prices already contain the tax
+   - `--decimals 0` for yen, won or rupiah, `--decimals 3` for dinars of Kuwait or Tunisia
 3. Report the first wrong number and by how much, then the likely reason the script gives.
 4. If only the rounding differs, say so: rounding the tax per line or once at the end are both common, and a cent of
-   difference is not a mistake.
+   difference is not a mistake. Totals paid in cash are often rounded to 0.05, 0.10 or a whole unit; the script says when
+   that explains the difference.
 
 ## Limits
 

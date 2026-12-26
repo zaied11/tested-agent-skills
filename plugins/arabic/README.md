@@ -11,7 +11,6 @@ rules.
 - **arabic-text-cleaner**: Commas, spaces, stretched and broken letters
 - **arabic-plural-check**: App translations that say "11 منتجات"
 - **arabic-search-fold**: Search that finds أحمد when people type احمد
-- **zatca-qr-reader**: What is inside a Saudi invoice QR code
 
 ## Try asking
 
@@ -22,8 +21,8 @@ rules.
 
 ## بالعربية
 
-ست مهارات للكتابة والعمل بالعربية: تفقيط المبالغ لإحدى وعشرين عملة، وتحويل التاريخ الهجري والميلادي، وتنظيف علامات الترقيم، وفحص
-صيغ الجمع في ترجمة التطبيقات، وبحث لا تضيع نتائجه بسبب الهمزة، وقراءة رمز الفاتورة السعودية. اطلب بكلماتك العادية:
+خمس مهارات للكتابة والعمل بالعربية: تفقيط المبالغ لإحدى وعشرين عملة، وتحويل التاريخ الهجري والميلادي، وتنظيف علامات الترقيم، وفحص
+صيغ الجمع في ترجمة التطبيقات، وبحث لا تضيع نتائجه بسبب الهمزة. اطلب بكلماتك العادية:
 
 - «اكتب مبلغ 1,250,000 دينار عراقي بالحروف للشيك.»
 - «ما التاريخ الهجري اليوم؟»
@@ -43,7 +42,6 @@ runs the program and explains the result. You can read all of it: nothing is com
 ## Good to know
 
 - Hijri dates follow the Umm al-Qura calendar. Countries that wait for the moon to be seen can differ by a day.
-- A readable invoice code does not prove that an invoice is genuine.
 
 ## If something goes wrong
 

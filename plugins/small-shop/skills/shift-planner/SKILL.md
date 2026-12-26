@@ -1,6 +1,6 @@
 ---
 name: shift-planner
-description: "Makes a fair shift schedule for a small team that respects days off, limits and rest between shifts, and shows gaps nobody can fill. Use for rosters in a shop, clinic or café, or for جدول مناوبات الموظفين."
+description: "Makes a fair shift schedule for a small team that respects days off, limits and rest between shifts, and shows gaps nobody can fill. Any weekend and closing days. Use for rosters in a shop, clinic, café or hotel."
 ---
 
 # Shift planner
@@ -9,11 +9,12 @@ description: "Makes a fair shift schedule for a small team that respects days of
 
 ## Steps
 
-1. Make a CSV with `name`, and where needed `max_shifts` (for the whole period), `days_off` (`fri;2027-01-12`) and
-   `shifts` (the shifts this person may do, such as `morning`).
-2. Ask which days the business is closed and how many people each shift needs.
+1. Make a CSV with `name`, and where needed `max_shifts` (for the whole period), `days_off` (`tue;2027-01-12`) and
+   `shifts` (the shifts this person may do, such as `morning`). Write weekdays as mon, tue, wed, thu, fri, sat, sun.
+2. Ask which days the business is closed, which days count as the weekend, and how many people each shift needs.
 3. Run, for example:
-   `python scripts/plan_shifts.py team.csv --from 2027-01-03 --to 2027-01-30 --shifts morning,evening --need 1,2 --closed fri -o plan.csv`
+   `python scripts/plan_shifts.py team.csv --from 2027-01-04 --to 2027-01-31 --shifts morning,evening --need 1,2 --closed sun -o plan.csv`
+   The weekend that is shared out fairly is Saturday and Sunday; use `--weekend fri,sat` where it is another one.
 4. Show the plan with the table of shifts per person. If shifts stay open, the script says why; discuss it with the user
    rather than breaking a rule.
 5. For another version use `--seed 2`.
@@ -23,5 +24,5 @@ Fixed rules: one shift a day per person, no first shift on the day after the las
 
 ## Limits
 
-It balances numbers of shifts, late shifts and weekends. It does not know labor law, overtime pay or who works well
-together: let the person responsible check the plan.
+It balances numbers of shifts, late shifts and weekends. It does not know labor law, religious days, overtime pay or who
+works well together: ask about them, and let the person responsible check the plan.

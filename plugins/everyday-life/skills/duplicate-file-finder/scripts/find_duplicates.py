@@ -17,7 +17,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 
 def size(text):
-    m = re.fullmatch(r"(\d+(?:\.\d+)?)\s*([KMG]?)B?", text.strip().upper())
+    m = re.fullmatch(r"(\d+(?:\.\d+)?)\s*([KMG]?)[BO]?", text.strip().upper().replace(",", "."))
     if not m:
         raise argparse.ArgumentTypeError(f"{text!r} is not a size such as 500KB or 1MB")
     return int(float(m[1]) * 1024 ** " KMG".index(m[2] or " "))

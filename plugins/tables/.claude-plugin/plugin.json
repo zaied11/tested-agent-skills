@@ -2,7 +2,7 @@
   "name": "tested-table-tools",
   "displayName": "Tested Table Tools",
   "version": "1.0.0",
-  "description": "Find what breaks a CSV import and write a clean copy, compare two versions of a table cell by cell, and find broken links in Markdown files. Offline scripts, no account.",
+  "description": "Find what breaks a CSV import, also in old encodings, and write a clean copy, compare two versions of a table cell by cell, and find broken links in Markdown files. Offline.",
   "author": {
     "name": "zaied11",
     "url": "https://github.com/zaied11"

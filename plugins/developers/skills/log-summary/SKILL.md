@@ -1,6 +1,6 @@
 ---
 name: log-summary
-description: "Condenses a huge log file into its few repeating messages with counts, first and last time, and what is new since a deploy. Use when something broke and the log is too long to read, or لتلخيص ملفات السجل والأخطاء."
+description: "Condenses a huge log file into its few repeating messages with counts, first and last time, and what is new since a deploy. Use when something broke and the log of a server, app or container is too long to read."
 ---
 
 # Log summary
@@ -11,8 +11,8 @@ Python 3.9+, no packages.
 ## Steps
 
 1. Run `python scripts/log_summary.py app.log`. Errors and warnings come first. Compressed `.gz` files work too.
-2. If the user knows when the trouble began, add `--since "2026-12-26 14:00"`. Messages that never appeared before that time
-   are marked NEW; start with them.
+2. If the user knows when the trouble began, add `--since "2026-12-26 14:00"` in the time zone of the log, which is often UTC
+   and not the user's own. Messages that never appeared before that time are marked NEW; start with them.
 3. Look at the first new error, not the most frequent one: the frequent ones are often consequences.
 4. Read the lines around it: `python scripts/log_summary.py app.log --around "text of the message"`.
 5. Say what the log shows and what is only your guess, and name the next check that would confirm it.

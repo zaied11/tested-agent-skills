@@ -1,6 +1,6 @@
 ---
 name: youtube-chapters
-description: "Makes chapter timestamps for a YouTube video from its subtitles and checks that YouTube will accept them (start at 0:00, three or more, ten seconds each). Use for video descriptions, or لإضافة فصول وطوابع زمنية ليوتيوب."
+description: "Makes chapter timestamps for a YouTube video from its subtitles, in any language, and checks that YouTube will accept them (start at 0:00, three or more, ten seconds each). Use for video descriptions of talks, courses and vlogs."
 ---
 
 # YouTube chapters

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Write a calendar file (.ics) from a CSV of events.
 
-  python make_ics.py events.csv --tz Asia/Baghdad -o events.ics
+  python make_ics.py events.csv --tz America/Sao_Paulo -o events.ics
 
 Columns: title, start (2027-01-05 18:30, or 2027-01-05 for a whole day), end, duration (minutes), location, notes,
-repeat (daily, weekly, monthly, yearly, weekly/2, weekly:SU,TU), until (date), remind (minutes before)
+repeat (daily, weekly, monthly, yearly, weekly/2, weekly:TU,TH), until (date), remind (minutes before)
 """
 import argparse
 import calendar
@@ -128,7 +128,7 @@ def event(row, n, tz):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("file")
-    p.add_argument("--tz", required=True, help="for example Asia/Baghdad or Europe/Berlin")
+    p.add_argument("--tz", required=True, help="for example America/Sao_Paulo or Asia/Tokyo")
     p.add_argument("-o", "--out", default="events.ics")
     a = p.parse_args()
     try:

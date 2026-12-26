@@ -1,22 +1,22 @@
 # Tested Study Tools
 
-For students, teachers and people who learn alone. Claude writes and explains, and small programs plan the days, count
-the words, match the citations and build the files.
+For students, teachers and people who learn alone, in any language. Claude writes and explains, and small programs
+plan the days, count the words, match the citations and build the files.
 
 ## Skills
 
 - **flashcard-builder**: Good flashcards, ready for Anki
 - **study-planner**: A day-by-day plan with reviews, up to the exam
-- **vocabulary-miner**: The words worth learning from a film or text you like
-- **quiz-page-builder**: A quiz as one web page that marks itself
-- **citation-checker**: Sources that are missing, unused or have the wrong year
+- **vocabulary-miner**: The words worth learning from a film or text you like, in about 50 languages
+- **quiz-page-builder**: A quiz as one web page that marks itself, in any language
+- **citation-checker**: Sources that are missing, unused or have the wrong year, in about 40 languages
 - **pilot-size-planner**: How many testers it takes to prove a success rate
 
 ## Try asking
 
 - "Turn these notes into flashcards for Anki."
-- "My exam is on 15 February and I have two hours a day. Make a plan."
-- "Make a quiz page from this chapter that my students can open on their phones."
+- "What are the 15 most useful new words in this French film?"
+- "Make a quiz page in Spanish from this chapter that my students can open on their phones."
 - "Do all citations in this paper appear in the reference list?"
 
 ## How it works
@@ -26,9 +26,10 @@ runs the program and explains the result. You can read all of it: nothing is com
 
 ## What it runs, sends and stores
 
-- It runs its own Python programs. They need Python 3.9 or later and no packages.
+- It runs its own Python programs. They need Python 3.9 or later and no packages, unless it says so below.
 - It sends nothing. The programs make no network connections, and nothing is collected.
 - It reads only the files you name, and writes a new file only when the task needs one. Your original stays as it is.
+- `vocabulary-miner` needs a word splitter for three languages that do not separate words: `pip install jieba` for Chinese, `janome` for Japanese, `pythainlp` for Thai.
 
 ## Good to know
 

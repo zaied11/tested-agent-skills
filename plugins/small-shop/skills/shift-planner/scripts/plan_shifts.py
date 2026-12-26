@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Make a fair shift schedule that respects days off and rest.
 
-  python plan_shifts.py team.csv --from 2027-01-03 --to 2027-01-30 --shifts morning,evening --need 1,2 --closed fri -o plan.csv
+  python plan_shifts.py team.csv --from 2027-01-04 --to 2027-01-31 --shifts morning,evening --need 1,2 --closed sun -o plan.csv
 
-team.csv: name, and optionally max_shifts, days_off ("fri;2027-01-12"), shifts ("morning")
+team.csv: name, and optionally max_shifts, days_off ("tue;2027-01-12"), shifts ("morning")
 """
 import argparse
 import csv
@@ -83,7 +83,7 @@ def main():
     p.add_argument("--to", dest="end", type=date.fromisoformat, required=True)
     p.add_argument("--shifts", default="morning,evening", help="in the order of the day")
     p.add_argument("--need", default="1", help="people per shift: one number, or one for each shift")
-    p.add_argument("--closed", default="", help="weekdays or dates without work, such as fri")
+    p.add_argument("--closed", default="", help="weekdays or dates without work, such as sun")
     p.add_argument("--weekend", default="sat,sun", help="days to share out fairly")
     p.add_argument("--in-a-row", type=int, default=5)
     p.add_argument("--seed", type=int, default=1)

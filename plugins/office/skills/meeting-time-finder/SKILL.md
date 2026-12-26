@@ -1,6 +1,6 @@
 ---
 name: meeting-time-finder
-description: "Finds meeting times that suit people in different time zones, with their own hours and weekends, and warns about clock changes nearby. Use for international calls, or لاختيار وقت اجتماع بين عدة دول."
+description: "Finds meeting times that suit people in different cities and time zones, with their own working hours and weekends, and warns about clock changes nearby. Use for international calls, interviews, families or online classes."
 ---
 
 # Meeting time finder
@@ -12,13 +12,16 @@ description: "Finds meeting times that suit people in different time zones, with
 
 1. Ask for each person's city, their usual hours if not 9 to 17, and their weekend if not Saturday and Sunday.
 2. Run, for example:
-   `python scripts/find_time.py --date 2027-03-24 --minutes 45 "Ali=Baghdad:9-17:fri,sat" "Eva=Berlin" "Sam=New York:8-16"`
-3. Offer two or three options and write each person's own local time, not just one zone.
-4. When nothing fits, the script lists the least uncomfortable times and who has to stretch. For a regular meeting suggest
+   `python scripts/find_time.py --date 2027-03-24 --minutes 45 "Ana=Sao Paulo" "Ravi=Mumbai:10-19:sun" "Amira=Dubai" "Sam=New York:8-16"`
+   Each person is name=city, then the hours, then the days off. Leave out what is usual.
+3. Check the line that shows which time zone was taken for each city.
+4. Offer two or three options and write each person's own local time, not just one zone.
+5. When nothing fits, the script lists the least uncomfortable times and who has to stretch. For a regular meeting suggest
    taking turns.
-5. Mention a clock change if the script warns about one: a weekly meeting then moves for some of the people.
+6. Mention a clock change if the script warns about one: a weekly meeting then moves for some of the people.
 
-City names work when the time zone database has them; otherwise use the zone name, such as `Asia/Riyadh`.
+It knows about 690 cities and countries by their English names, and every zone name such as `Asia/Kolkata`. For another
+place give the largest city nearby. Countries with several time zones need a city.
 
 ## Limits
 

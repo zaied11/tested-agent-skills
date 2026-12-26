@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Plan the days until an exam, with reviews at growing gaps.
 
-  python plan_study.py topics.csv --exam 2027-02-15 --hours 2 --days-off fri
+  python plan_study.py topics.csv --exam 2027-02-15 --hours 2 --days-off sun
 
 topics.csv: topic, hours, difficulty (1 to 3, optional)
 """
@@ -59,7 +59,7 @@ def main():
     p.add_argument("--exam", type=date.fromisoformat, required=True)
     p.add_argument("--start", type=date.fromisoformat, default=date.today())
     p.add_argument("--hours", type=float, default=2, help="hours on a normal day")
-    p.add_argument("--days-off", default="", help="weekdays or dates, such as fri,2027-01-15")
+    p.add_argument("--days-off", default="", help="weekdays or dates, such as sun,2027-01-15")
     p.add_argument("--final-days", type=int, default=2, help="days before the exam for mixed practice")
     p.add_argument("--csv")
     a = p.parse_args()

@@ -1,6 +1,6 @@
 ---
 name: openapi-breaking-changes
-description: "Compares two versions of an OpenAPI file and lists what would break existing apps: removed endpoints or fields, new required inputs, changed types. Use before releasing an API, or لاكتشاف التغييرات التي تكسر واجهة API."
+description: "Compares two versions of an OpenAPI file and lists what would break existing apps: removed endpoints or fields, new required inputs, changed types. Use before releasing an API or as a check on every push."
 ---
 
 # OpenAPI breaking changes

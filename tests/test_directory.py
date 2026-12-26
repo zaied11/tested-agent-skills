@@ -48,7 +48,7 @@ def test_only_text_and_pictures():
     assert (EDITION / "LICENSE").read_bytes() == (ROOT / "LICENSE").read_bytes()
     about, other = (json.loads((p / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8")) for p in (EDITION, ROOT / "plugins" / "arabic"))
     assert about["name"] == other["name"]
-    assert {p.name for p in (ROOT / "plugins" / "arabic" / "skills").iterdir()} - set(PAGES) == {"zatca-qr-reader"}, "it needs a program"
+    assert {p.name for p in (ROOT / "plugins" / "arabic" / "skills").iterdir()} == set(PAGES)
     for link in ("documentationUrl", "privacyPolicyUrl"):
         assert (ROOT / about[link].split("/blob/main/")[1]).exists(), link
     for name, page in PAGES.items():

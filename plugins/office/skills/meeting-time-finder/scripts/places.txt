@@ -1,0 +1,145 @@
+Africa/Abidjan: Ivory_Coast Cote_d'Ivoire Ghana Senegal Mali Burkina_Faso Guinea Gambia Togo Mauritania Sierra_Leone Iceland Yamoussoukro Kumasi Bouake
+Africa/Algiers: Algeria Oran Constantine
+Africa/Cairo: Egypt Alexandria Giza Luxor
+Africa/Casablanca: Morocco Rabat Marrakesh Marrakech Fes Tangier Agadir
+Africa/Johannesburg: South_Africa Cape_Town Pretoria Durban Soweto Port_Elizabeth Gqeberha Bloemfontein Lesotho Eswatini
+Africa/Khartoum: Sudan Omdurman
+Africa/Kinshasa: Brazzaville Pointe-Noire
+Africa/Lagos: Kaduna Nigeria Abuja Kano Ibadan Port_Harcourt Benin_City Cameroon Yaounde Gabon Benin Cotonou Niger Chad Angola Central_African_Republic Republic_of_the_Congo Equatorial_Guinea
+Africa/Lubumbashi: Goma Bukavu Kananga Mbuji-Mayi
+Africa/Maputo: Lilongwe Gitega Blantyre Mozambique Zimbabwe Zambia Malawi Botswana Rwanda Burundi Bulawayo
+Africa/Nairobi: Dodoma Dar_es_Salaam Kenya Mombasa Kisumu Uganda Tanzania Zanzibar Arusha Mwanza Ethiopia Somalia Djibouti Eritrea Madagascar Comoros Hargeisa
+Africa/Tripoli: Libya Benghazi Misrata
+Africa/Tunis: Tunisia Sfax Sousse
+Africa/Windhoek: Namibia
+America/Argentina/Buenos_Aires: Argentina Rosario Mar_del_Plata La_Plata
+America/Bogota: Colombia Medellin Cali Barranquilla Cartagena Bucaramanga
+America/Caracas: Venezuela Maracaibo
+America/Chicago: Texas Illinois Houston Dallas Austin San_Antonio Fort_Worth New_Orleans Minneapolis Saint_Louis St._Louis Kansas_City Milwaukee Memphis Nashville Oklahoma_City Omaha
+America/Costa_Rica: Honduras San_Pedro_Sula Nicaragua
+America/Denver: Colorado Utah Salt_Lake_City Albuquerque Colorado_Springs El_Paso
+America/Edmonton: Calgary
+America/El_Salvador: San_Salvador
+America/Guatemala: Guatemala_City Belize
+America/Guayaquil: Ecuador Quito Cuenca
+America/Halifax: Nova_Scotia Fredericton
+America/La_Paz: Bolivia Santa_Cruz_de_la_Sierra Cochabamba Sucre
+America/Lima: Peru Arequipa Trujillo Cusco
+America/Los_Angeles: Portland California San_Francisco San_Diego Seattle San_Jose Sacramento Oakland Las_Vegas Portland_Oregon Fresno Long_Beach Silicon_Valley Hollywood
+America/Mexico_City: Guadalajara Puebla Queretaro Merida
+America/New_York: Queens Bronx New_Jersey Massachusetts New_York_City NYC Washington Washington_DC Boston Philadelphia Atlanta Miami Orlando Tampa Charlotte Baltimore Pittsburgh Cleveland Columbus Cincinnati Buffalo Raleigh Jacksonville Newark Brooklyn Manhattan
+America/Panama: Panama_City
+America/Phoenix: Arizona Tucson
+America/Port-au-Prince: Haiti
+America/Puerto_Rico: San_Juan Barbados Trinidad_and_Tobago Bridgetown
+America/Regina: Saskatoon
+America/Santiago: Chile Valparaiso Concepcion
+America/Santo_Domingo: Dominican_Republic
+America/Sao_Paulo: Rio_de_Janeiro Rio Brasilia Belo_Horizonte Curitiba Porto_Alegre Goiania Campinas Florianopolis
+America/Tijuana: Mexicali
+America/Toronto: Ottawa Montreal Quebec Quebec_City Hamilton Mississauga
+America/Vancouver: Victoria_BC Surrey_BC Burnaby
+America/Jamaica: Kingston
+Asia/Almaty: Astana Shymkent Kazakhstan
+Asia/Baghdad: Iraq Basra Mosul Erbil Kirkuk Najaf Karbala Sulaymaniyah
+Asia/Bangkok: Thailand Chiang_Mai Phuket Pattaya
+Asia/Colombo: Sri_Lanka Kandy
+Asia/Damascus: Syria Aleppo Homs
+Asia/Dhaka: Bangladesh Chittagong Chattogram Khulna Sylhet Rajshahi
+Asia/Dubai: United_Arab_Emirates UAE Abu_Dhabi Sharjah Oman
+Asia/Gaza: Palestine Ramallah
+Asia/Ho_Chi_Minh: Vietnam Ho_Chi_Minh_City Hanoi Saigon Da_Nang Haiphong Can_Tho Hue
+Asia/Jakarta: Bandung Surabaya Yogyakarta Semarang Medan Bogor Palembang Depok Bekasi Tangerang
+Asia/Makassar: Bali Denpasar Lombok Balikpapan
+Asia/Jerusalem: Israel Tel_Aviv Haifa
+Asia/Kabul: Afghanistan Herat Kandahar Mazar-e_Sharif
+Asia/Karachi: Gujranwala Sialkot Pakistan Lahore Islamabad Rawalpindi Faisalabad Peshawar Multan Quetta
+Asia/Kathmandu: Nepal Pokhara
+Asia/Kolkata: Navi_Mumbai Thane India Mumbai Delhi New_Delhi Bengaluru Bangalore Hyderabad Chennai Ahmedabad Pune Jaipur Surat Lucknow Kanpur Nagpur Indore Bhopal Patna Kochi Chandigarh Goa Coimbatore Varanasi Agra Amritsar Gurgaon Noida Visakhapatnam Thiruvananthapuram Bombay Madras
+Asia/Kuala_Lumpur: Malaysia Penang Johor_Bahru Kota_Kinabalu Ipoh Malacca
+Asia/Manila: Philippines Quezon_City Cebu Cebu_City Davao Makati Taguig
+Asia/Pyongyang: North_Korea
+Asia/Qatar: Doha
+Asia/Riyadh: Saudi_Arabia Jeddah Mecca Medina Dammam Khobar Kuwait Kuwait_City Bahrain Manama Yemen Sanaa Tabuk
+Asia/Seoul: South_Korea Korea Busan Incheon Daegu Daejeon Gwangju Suwon
+Asia/Shanghai: China Beijing Shenzhen Guangzhou Chengdu Tianjin Wuhan Dongguan Xi'an Nanjing Hangzhou Foshan Qingdao Shenyang Suzhou Hefei Dalian Changchun Xiamen Ningbo Zhengzhou Changsha Jinan Fuzhou Kunming Wenzhou Wuxi Taiyuan Shijiazhuang Zhongshan Nanning Shantou Nanchang Guiyang Lanzhou Haikou Zhuhai Hohhot
+Asia/Taipei: Taiwan Kaohsiung Taichung Tainan
+Asia/Tashkent: Uzbekistan Samarkand Bukhara
+Asia/Tbilisi: Batumi
+Asia/Tehran: Iran Mashhad Isfahan Shiraz Tabriz Karaj Qom
+Asia/Thimphu: Bhutan
+Asia/Tokyo: Japan Osaka Kyoto Yokohama Nagoya Sapporo Fukuoka Kobe Hiroshima Sendai Kawasaki Okinawa Nara
+Asia/Ulaanbaatar: Mongolia Ulan_Bator
+Asia/Vientiane: Laos Luang_Prabang
+Asia/Yangon: Myanmar Burma Mandalay Rangoon Naypyidaw
+Asia/Yerevan: Armenia
+Asia/Baku: Azerbaijan
+Asia/Bishkek: Kyrgyzstan Osh
+Asia/Dushanbe: Tajikistan
+Asia/Ashgabat: Turkmenistan
+Asia/Phnom_Penh: Cambodia Siem_Reap
+Asia/Beirut: Lebanon Sidon
+Asia/Amman: Jordan Irbid Zarqa
+Asia/Hong_Kong: Kowloon
+Asia/Yekaterinburg: Ekaterinburg Chelyabinsk Ufa Perm
+Asia/Brunei: Bandar_Seri_Begawan
+Atlantic/Canary: Canary_Islands Las_Palmas Tenerife
+Atlantic/Azores: Ponta_Delgada
+Australia/Brisbane: Gold_Coast Cairns Queensland
+Australia/Sydney: Canberra Wollongong
+Australia/Melbourne: Geelong
+Europe/Amsterdam: Netherlands Holland Rotterdam The_Hague Utrecht Eindhoven Groningen
+Europe/Athens: Greece Thessaloniki Patras
+Europe/Belgrade: Serbia Novi_Sad Bosnia_and_Herzegovina Croatia Slovenia North_Macedonia Montenegro Kosovo Pristina Split
+Europe/Berlin: Germany Munich Hamburg Cologne Frankfurt Stuttgart Dusseldorf Leipzig Dresden Hanover Nuremberg Bremen Bonn Essen Dortmund Heidelberg
+Europe/Bratislava: Slovakia Kosice
+Europe/Brussels: Belgium Antwerp Ghent Bruges Liege
+Europe/Bucharest: Romania Cluj-Napoca Cluj Timisoara Iasi
+Europe/Budapest: Hungary Debrecen
+Europe/Chisinau: Moldova
+Europe/Copenhagen: Denmark Aarhus Odense
+Europe/Dublin: Ireland Cork Galway
+Europe/Helsinki: Finland Tampere Turku Espoo
+Europe/Istanbul: Turkey Turkiye Ankara Izmir Bursa Antalya Adana Gaziantep Konya
+Europe/Kyiv: Ukraine Kiev Kharkiv Odesa Odessa Lviv Dnipro
+Europe/Lisbon: Portugal Porto Braga Coimbra
+Europe/London: Newcastle Nottingham England Scotland Wales Great_Britain United_Kingdom UK Manchester Birmingham Edinburgh Glasgow Liverpool Leeds Bristol Cardiff Belfast Oxford Cambridge Sheffield
+Europe/Madrid: Spain Barcelona Valencia Seville Bilbao Malaga Zaragoza Granada Palma
+Europe/Minsk: Belarus Gomel
+Europe/Moscow: Saint_Petersburg St._Petersburg Kazan Nizhny_Novgorod Sochi Rostov-on-Don Krasnodar
+Europe/Oslo: Norway Bergen Trondheim Stavanger
+Europe/Paris: France Marseille Lyon Toulouse Nice Nantes Strasbourg Bordeaux Lille Montpellier Rennes
+Europe/Prague: Czech_Republic Czechia Brno Ostrava
+Europe/Riga: Latvia
+Europe/Rome: Italy Milan Naples Turin Florence Venice Bologna Palermo Genoa Verona Bari
+Europe/Sofia: Bulgaria Plovdiv Varna
+Europe/Stockholm: Sweden Gothenburg Malmo Uppsala
+Europe/Tallinn: Estonia Tartu
+Europe/Tirane: Albania Tirana
+Europe/Vienna: Austria Graz Salzburg Linz Innsbruck
+Europe/Vilnius: Lithuania Kaunas
+Europe/Warsaw: Poland Krakow Wroclaw Gdansk Poznan Lodz Katowice
+Europe/Zurich: Switzerland Geneva Basel Bern Lausanne Lucerne Lugano
+Asia/Nicosia: Cyprus Limassol Larnaca
+Europe/Malta: Valletta
+Indian/Mauritius: Port_Louis
+Indian/Maldives: Male
+Pacific/Auckland: New_Zealand Wellington Christchurch
+Pacific/Honolulu: Hawaii
+Pacific/Port_Moresby: Papua_New_Guinea
+Pacific/Fiji: Suva
+Asia/Novosibirsk: Tomsk
+Asia/Vladivostok: Khabarovsk
+America/Havana: Cuba
+America/Montevideo: Uruguay
+America/Asuncion: Paraguay
+America/Fortaleza: Natal
+America/Bahia: Salvador
+Africa/Monrovia: Liberia
+Africa/Bissau: Guinea-Bissau
+Africa/Juba: South_Sudan
+Asia/Dili: Timor-Leste East_Timor
+America/Guyana: Georgetown
+America/Paramaribo: Suriname
+America/Nassau: Bahamas
+America/Monterrey: Saltillo

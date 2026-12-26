@@ -2,7 +2,7 @@
   "name": "tested-video-design-tools",
   "displayName": "Tested Video and Design Tools",
   "version": "1.0.0",
-  "description": "Repair subtitles, fit videos under a size limit, make YouTube chapters, check print size and color contrast, build palettes and check page basics for search engines. Offline scripts.",
+  "description": "Repair subtitles in any language, fit videos under a size limit, make YouTube chapters, check print size and color contrast, build palettes and check pages for search engines. Offline.",
   "author": {
     "name": "zaied11",
     "url": "https://github.com/zaied11"

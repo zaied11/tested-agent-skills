@@ -13,22 +13,66 @@ from collections import Counter
 
 sys.stdout.reconfigure(encoding="utf-8")
 csv.field_size_limit(10 ** 9)
-NUMBER = re.compile(r"[+-]?(\d{1,3}([ ,.'\u00a0\u202f])\d{3}(\2\d{3})*|\d+)([.,]\d+)?")
+NUMBER = re.compile(r"[+-]?(\d{1,3}([ ,.'’٬\u00a0\u202f])\d{3}(\2\d{3})*|\d{1,2}(?:,\d\d)+,\d{3}|\d+)([.,٫]\d+)?")  # 1,250.50 and 1.250,50 and India's 1,25,000
 DATES = {"2026-12-31": r"\d{4}-\d{1,2}-\d{1,2}([T ].*)?", "31/12/2026": r"\d{1,2}/\d{1,2}/\d{2,4}", "31.12.2026": r"\d{1,2}\.\d{1,2}\.\d{2,4}",
-         "31-12-2026": r"\d{1,2}-\d{1,2}-\d{2,4}", "31 Dec 2026": r"\d{1,2} [A-Za-z]{3,9} \d{2,4}"}
+         "31-12-2026": r"\d{1,2}-\d{1,2}-\d{2,4}", "31 Dec 2026": r"\d{1,2}[ .-]+(?:de )?[^\W\d_][^\d]{1,12}[ .-]\d{2,4}\D{0,3}", "2026年12月31日": r"\d{4}\s*[年년]\s*\d{1,2}\s*[月월]\s*\d{1,2}\s*[日일]?"}
 
 
-def decode(raw):
-    if raw[:2] in (b"\xff\xfe", b"\xfe\xff"):
-        return raw.decode("utf-16"), "utf-16"
+OLD = [  # encodings of older programs: the letters outside ASCII in each language, the frequent ones first; earlier lines win a tie
+    ("cp1252", "éàèêçùîôûëïâœ’«»°"), ("cp1252", "óáíéñúü¿¡’"), ("cp1252", "äüöß„“”–€"), ("cp1252", "ãçáéíóêõúâàô"), ("cp1252", "èàòùìéîº’"), ("cp1252", "åäöé"), ("cp1252", "øåæéö"), ("cp1252", "éàóèíçòúüï·’"),
+    ("cp1254", "ıüşğçöİâîû"), ("cp1250", "ąłężśóćńź„”"), ("cp1250", "áíěéřčžšýůúťňóď„“"), ("cp1250", "éáöóőüíúűä„”"), ("cp1250", "ăîâşţéöüá„”"), ("cp1250", "čšžćđ"), ("cp1250", "áíčéšžúýľťôóňäďŕĺ"),
+    ("cp1257", "ėšįųūžčąę„“"), ("cp1257", "āīēūšņļžčķģõ"), ("cp1257", "äõüöšž"), ("cp1252", "áíðéþöóæúý"),
+    ("cp1251", "оеаинтсрвлкмдпуяыьгзбчйхжшюцщэфъё«»№–"), ("cp1251", "оаинвіертслкумдпзябьгйчїхцжєшюґщф«»№–"), ("cp1251", "аеоитнсрвлкдпмузгябъчцжйшхщюфь„“№–"), ("cp1251", "аоиенрсјтукдвлмпзбгчшцњхжћђљџф„“–"),
+    ("cp1253", "αοιετσνηυρπκμλςάίόγέήδχώωύθφβξζψ«»΄"), ("cp1255", "יוהלארתבמשנדקחםפעגטסכןזךצףץ־’"), ("cp1256", "اليونمرتبهةدسعفأكقحجىشصطذخضإءزغئثظآؤ،؛؟ـًٌٍَُِّْ"),
+    ("cp1256", "ایرندومهتبسشکلعزپگحخفقجآچطغصضذثئژظءأؤ،؛؟"), ("cp874", "านรเกอทงม่้ีัิสยลดวปคะบหตแขไชพใจ์ูุำธษณโซผภฟศญถฉฐฎฏฒฝฆฌฤๆฯฮ"),
+    ("koi8-r", "оеаинтсрвлкмдпуяыьгзбчйхжшюцщэфъё"), ("cp866", "оеаинтсрвлкмдпуяыьгзбчйхжшюцщэфъё"), ("mac-roman", "éèàçêäüößôñáíóùûâîëïœãõåøæ’“”«»°"), ("cp850", "éèàçêäüößôñáíóùûâîëïãõåøæ«»°")]
+ASIA = [  # where the everyday characters stand, and some very common ones
+    ("cp949", 0xB0, 0xC8, "이다는을가에의한고지로사대기리시아도인스그자나해서일부정하라전원수상장보구동주비성명금국안신여제마우용화입경조은트드르니"),
+    ("cp932", 0x88, 0x97, ""), ("gb18030", 0xB0, 0xD7, "的一是不了在人有我他这中大来上国个到说们为子和你地出道也时年得就那要下以生会自着去之过家学对可里后小么心多天而能好都然没日于起成事只作当想看文无开手用主行方又如前所本见经头面公同三已老从动两长知民样现分将外但身些与高意进把法此实回二理美点月明其种声全工己话儿者向情部正名定女问力机给等几很业最间新什打便位因重被走电四第门相次东政海口使教西再平真听世气信北少关并内加化由却代军产入先山五太水万市州省岛亚利尼斯名姓城金额价数量日期"),
+    ("big5", 0xA4, 0xC6, "的一是不了在人有我他這中大來上國個到說們為子和你地出道也時年得就那要下以生會自著去之過家學對可里後小麼心多天而能好都然沒日於起成事只作當想看文無開手用主行方又如前所本見經頭面公同三已老從動兩長知民樣現分將外但身些與高意進把法此實回二理美點月明其種聲全工己話兒者向情部正名定女問力機給等幾很業最間新什打便位因重被走電四第門相次東政海口使教西再平真聽世氣信北少關並內加化由卻代軍產入先山五太水萬市州省島亞利尼斯姓城金額價數量期")]
+
+
+def guesses(raw):
+    """Readings of text that is not UTF-8, the best first: (score, encoding, text)."""
+    out = []
+    letters_of = lambda text: Counter("".join(set(text.replace("İ", "i").lower().split())))  # every word counts once
+    for order, (enc, letters) in enumerate(OLD):
+        try:
+            text = raw.decode(enc)
+        except UnicodeDecodeError:
+            continue
+        low = {c: n for c, n in letters_of(text).items() if ord(c) > 127 and c not in "\u00a0\u200e\u200f"} or {"": 1}
+        good, top = (sum(w for c, w in low.items() if c in known) / sum(low.values()) for known in (letters, letters[:10]))
+        latin = letters[0] < "\u0250"
+        words = {w for w in re.findall(r"[^\W\d_]+", text) if not w.isascii()}
+        strange = sum(bool(re.search(r"[^\x00-\x7f]{3}", w) if latin else re.search("[a-zA-Z]", w) or re.search(r"[а-яёіїєґα-ωάέήίόύώ][А-ЯЁІЇЄҐΑ-Ω]", w)) for w in words)
+        shout = sum(w.isupper() and len(w) > 1 for w in words)
+        out.append(((2 * good + top) / 3 - (strange + shout / 30) / (len(words) or 1) - order / 1000 - (enc in ("mac-roman", "cp850")) / 6, enc, text))
+    for order, (enc, first, last, common) in enumerate(ASIA):
+        try:
+            text = raw.decode(enc)
+        except UnicodeDecodeError:
+            continue
+        wide = {c: n for c, n in letters_of(text).items() if ord(c) > 127} or {"?": 1}
+        usual = sum(w * (first <= c.encode(enc)[0] <= last or "\u3040" <= c <= "\u30ff" and enc == "cp932" or c in "、。，；：（）「」！？　・") for c, w in wide.items())
+        top = sum(w for c, w in wide.items() if c in common or "\u3040" <= c <= "\u30ff")
+        out.append(((2 * usual + top) / (3 * sum(wide.values())) - order / 1000, enc, text))
+    best = {}
+    for score, enc, text in sorted(out, key=lambda x: -x[0]):
+        best.setdefault(enc, (score, enc, text))
+    return list(best.values())
+
+
+def decode(raw, encoding=None):
+    """(text, encoding, other readings of the first line with special letters)"""
+    if encoding or raw[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        return raw.decode(encoding or "utf-16"), encoding or "utf-16", []
     try:
-        return raw.decode("utf-8-sig"), "utf-8"
+        return raw.decode("utf-8-sig"), "utf-8", []
     except UnicodeDecodeError:
-        # Arabic Windows text is mostly bytes from C7 to ED; Western text has single accented letters.
-        high = [b for b in raw if b > 127]
-        arabic = sum(0xC1 <= b <= 0xED for b in high) > 0.9 * len(high) and re.search(rb"[\xc1-\xed]{3}", raw)
-        enc = "cp1256" if arabic else "cp1252"
-        return raw.decode(enc, errors="replace"), enc
+        found = guesses(raw) or [(0, "cp1252", raw.decode("cp1252", errors="replace"))]
+        show = lambda t: next((x.strip()[:70] for x in t.splitlines() if not x.isascii()), "")
+        return found[0][2], found[0][1], [(e, show(t)) for _, e, t in found[:5]]
 
 
 def separator(text):
@@ -50,8 +94,12 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("file")
     p.add_argument("--fix", metavar="NEW_FILE")
+    p.add_argument("--encoding", help="only when letters come out wrong; choose from the list that is printed")
     a = p.parse_args()
-    text, enc = decode(open(a.file, "rb").read())
+    try:
+        text, enc, others = decode(open(a.file, "rb").read(), a.encoding)
+    except (UnicodeDecodeError, LookupError):
+        sys.exit(f"error: the file is not {a.encoding}")
     if not text.strip():
         sys.exit("error: the file is empty")
     sep = separator(text)
@@ -112,7 +160,7 @@ def main():
         if len(numbers) - len(odd) > 0.8 * len(cells):
             if odd:
                 bad.append(f"{label}: text among the numbers on lines {lines(odd)}")
-            ends = {m[4][0] for _, _, m in numbers if m and m[4]}
+            ends = {m[4][0] for _, _, m in numbers if m and m[4]} - {"٫"}
             if len(ends) > 1:
                 bad.append(f"{label}: both a point and a comma are used for decimals")
             if any(re.fullmatch(r"0\d+", c) for _, c in cells):
@@ -126,6 +174,9 @@ def main():
         notes.append("empty columns: " + ", ".join(head[i] or str(i + 1) for i in blank))
     print(f"{len(body)} rows, {width} columns, separator {'tab' if sep == chr(9) else sep!r}, {enc}\n")
     print("\n".join([f"PROBLEM  {x}" for x in bad] + [f"note     {x}" for x in notes]) or "Nothing wrong found.")
+    if len(others) > 1:
+        print("\nThe file does not say which encoding it uses. Readings, the likeliest first; choose another with --encoding if the first is no language:")
+        print("\n".join(f"  {e:10} {t}" for e, t in others))
     if a.fix:
         seen, names = Counter(), []
         for i, h in enumerate(head):

@@ -12,7 +12,7 @@ code or connects to a server.
 - **migration-risk-check**: PostgreSQL migrations that lock tables or lose data
 - **log-summary**: A huge log in a few lines, and what is new
 - **hidden-character-scan**: Invisible and look-alike characters in code and text
-- **flutter-rtl-check**: Flutter layouts that break in Arabic
+- **flutter-rtl-check**: Flutter layouts that break in right-to-left languages
 
 ## Try asking
 
@@ -28,7 +28,7 @@ runs the program and explains the result. You can read all of it: nothing is com
 
 ## What it runs, sends and stores
 
-- It runs its own Python programs. They need Python 3.9 or later and no packages.
+- It runs its own Python programs. They need Python 3.9 or later and no packages, unless it says so below.
 - It sends nothing. The programs make no network connections, and nothing is collected.
 - It reads only the files you name, and writes a new file only when the task needs one. Your original stays as it is.
 - `env-file-check` runs `git ls-files` to see whether a secret file is tracked. It prints names, never values.

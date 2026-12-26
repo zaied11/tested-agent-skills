@@ -1,6 +1,6 @@
 ---
 name: reorder-planner
-description: "Tells a shop what to reorder, when and how much, from its own sales history, delivery time and current stock. Use to avoid empty shelves or too much stock, or for حساب نقطة إعادة الطلب وإدارة المخزون."
+description: "Tells a shop what to reorder, when and how much, from its own sales history, delivery time and current stock. Use to avoid empty shelves or too much stock, for a shop, café, pharmacy or online store."
 ---
 
 # Reorder planner
@@ -13,7 +13,8 @@ description: "Tells a shop what to reorder, when and how much, from its own sale
    - sales: `date, product, quantity`, one row per sale or per day; three months or more is good
    - stock: `product, stock`, and optionally `on_order` and `lead_days`
 2. Ask how many days a delivery takes, in the bad case rather than the good one.
-3. Run `python scripts/reorder.py sales.csv --stock stock.csv --lead-days 7 --cover-days 30`.
+3. Run `python scripts/reorder.py sales.csv --stock stock.csv --lead-days 7 --cover-days 30`. Dates can be in the form
+   of any country; add `--month-first` for 12/31/2026 if the script says it cannot tell.
 4. Start with products marked ORDER NOW, sorted by how few days are left.
 5. Before the user orders, ask about what the past cannot show: a coming holiday, a season that is ending, a supplier's
    minimum order.

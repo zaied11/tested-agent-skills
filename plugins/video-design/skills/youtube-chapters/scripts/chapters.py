@@ -50,7 +50,7 @@ def outline(path, every):
 def check(path, length):
     found = []
     for line in open(path, encoding="utf-8-sig"):
-        if m := STAMP.match(line):
+        if m := STAMP.match(re.sub(r"(?<=\d)：(?=\d)", ":", line)):
             found.append((seconds(m[1]), m[2].strip()))
     bad, tips = [], []
     if len(found) < 3:

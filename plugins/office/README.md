@@ -5,16 +5,16 @@ a small program does the counting.
 
 ## Skills
 
-- **meeting-time-finder**: Meeting times that suit several time zones
-- **workday-calculator**: Working days with any weekend and holidays
+- **meeting-time-finder**: Meeting times that suit people in several countries
+- **workday-calculator**: Working days with the weekend and holidays of any country
 - **decision-matrix**: Compares options and shows how solid the winner is
 - **cv-job-match**: What a job ad asks for and your CV does not show yet
 - **ab-test-judge**: Whether an A/B test really has a winner
 
 ## Try asking
 
-- "Find a time for Baghdad, Berlin and New York next Wednesday, 45 minutes."
-- "What date is 10 working days after 4 January if the weekend is Friday and Saturday?"
+- "Find a time for São Paulo, Mumbai and New York next Wednesday, 45 minutes."
+- "What date is 10 working days after 4 January in Japan, with its public holidays?"
 - "Compare my CV with this job ad. What is missing?"
 - "Version A had 120 buyers from 2,400 visitors, B had 156 from 2,380. Is B better?"
 
@@ -25,9 +25,10 @@ runs the program and explains the result. You can read all of it: nothing is com
 
 ## What it runs, sends and stores
 
-- It runs its own Python programs. They need Python 3.9 or later and no packages.
+- It runs its own Python programs. They need Python 3.9 or later and no packages, unless it says so below.
 - It sends nothing. The programs make no network connections, and nothing is collected.
 - It reads only the files you name, and writes a new file only when the task needs one. Your original stays as it is.
+- `cv-job-match` needs a word splitter for three languages that do not separate words: `pip install jieba` for Chinese, `janome` for Japanese, `pythainlp` for Thai.
 
 ## Good to know
 

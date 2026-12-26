@@ -107,12 +107,12 @@ def test_duplicates(run):
 def test_redact_and_restore(run):
     text = ("Dear Ali Hassan, write to ali.h@example.com or ALI.H@example.com, call +964 770 123 4567 or ٠٧٧٠١٢٣٤٥٦٧.\n"
             "IBAN DE89 3704 0044 0532 0130 00 AND card 4111 1111 1111 1111, server 192.168.1.10, v1.2.3, date 2026-12-26 and 26/12/2026.\n"
-            "Order 123456789, price 1,250.00, key ghp_" + "a1B2" * 9 + "\n")
+            "Order 123456789, price 1,250.00, desk 654321, key ghp_" + "a1B2" * 9 + "\n")
     _, out = run("private-data-redactor/redact.py", "l.txt", "-o", "s.txt", "--name", "ali hassan", "--map", "m.json", ok=0, files={"l.txt": text})
     safe = (run.dir / "s.txt").read_text(encoding="utf-8")
     assert safe == ("Dear [NAME_1], write to [EMAIL_1] or [EMAIL_1], call [PHONE_1] or [PHONE_2].\n"
                     "IBAN [IBAN_1] AND card [CARD_1], server [IP_1], v1.2.3, date 2026-12-26 and 26/12/2026.\n"
-                    "Order 123456789, price 1,250.00, key [KEY_1]\n")
+                    "Order [NUMBER_1], price 1,250.00, desk 654321, key [KEY_1]\n")
     assert "1 numbers with six or more digits" in out and "Hassan" not in out and "4111" not in out
     run("private-data-redactor/redact.py", "s.txt", "-o", "r.txt", "--restore", "m.json", ok=0)
     assert (run.dir / "r.txt").read_text(encoding="utf-8") == text.replace("ALI.H", "ali.h")

@@ -9,43 +9,90 @@ import argparse
 import math
 import re
 import sys
+import unicodedata
 from fractions import Fraction
 
 sys.stdout.reconfigure(encoding="utf-8")
+MARKS = "".join(c for c in map(chr, range(0x300, 0x1E950)) if unicodedata.category(c)[0] == "M") + "\u200c\u200d"  # vowel signs, which \w leaves out
 GLYPH = {"½": "1/2", "⅓": "1/3", "⅔": "2/3", "¼": "1/4", "¾": "3/4", "⅛": "1/8", "⅜": "3/8", "⅝": "5/8", "⅞": "7/8"}
 SHOW = {Fraction(v): k for k, v in GLYPH.items()}
-WORDS = {"نصف": "1/2", "ربع": "1/4", "ثلث": "1/3", "half": "1/2", "quarter": "1/4"}
-SPOONS = {"cup", "cups", "tbsp", "tsp", "tablespoon", "tablespoons", "teaspoon", "teaspoons", "كوب", "أكواب", "اكواب", "كوبان",
-          "ملعقة", "ملاعق", "معلقة", "فنجان"}
-SMALL = {"g", "gr", "gram", "grams", "ml", "mg", "غرام", "غم", "جرام", "غ", "مل"}
-LARGE = {"kg", "l", "lb", "lbs", "oz", "liter", "litre", "liters", "litres", "cl", "dl", "كيلو", "كغ", "كغم", "لتر"}
-CAREFUL = r"\b(salt|baking (?:powder|soda)|yeast|pepper|chil[il]i?|cayenne|clove|nutmeg|gelatin\w*)\b|ملح|خميرة|بيكن[جغ]|بيكربونات|فلفل|بهارات|هيل|قرنفل|جيلاتين"
+HALF, THIRD, QUARTER = """half نصف نیم media medio demi demie halbe halber halbes halbes mezzo mezza meia meio halve pół polovina пол половина пів yarım setengah nửa आधा आधी অর্ধেক আধা আধ חצי μισό μισή halv halvt puoli fél jumătate nusu kalahati half 半 ครึ่ง 반""".split(), \
+    "third ثلث tercio tiers drittel terzo terço derde trzecia треть третина üçte sepertiga तिहाई שליש τρίτο tredjedel 三分之一".split(), "quarter ربع چارک cuarto quart viertel quarto kwart ćwierć четверть чверть çeyrek seperempat चौथाई पाव רבע τέταρτο kvart robo 四分之一".split()
+WORDS = {**dict.fromkeys(HALF, "1/2"), **dict.fromkeys(THIRD, "1/3"), **dict.fromkeys(QUARTER, "1/4")}
+# units that a kitchen measures in halves, thirds and quarters
+SPOONS = set("""cup cups c tbsp tbs tblsp tsp tablespoon tablespoons teaspoon teaspoons pint pints quart quarts stick sticks كوب أكواب اكواب كوبان ملعقة ملاعق معلقة فنجان
+taza tazas cucharada cucharadas cucharadita cucharaditas cda cdas cdta cdtas cdita tasse tasses cuillère cuillères cuillerée cuillerées càs càc cas cac tassen el tl esslöffel teelöffel
+tazza tazze cucchiaio cucchiai cucchiaino cucchiaini xícara xícaras chávena chávenas colher colheres kop kopje kopjes eetlepel eetlepels theelepel theelepels
+szklanka szklanki szklanek łyżka łyżki łyżek łyżeczka łyżeczki łyżeczek стакан стакана стаканов ложка ложки ложек ст ч склянка склянки склянок ложок чашка чашки чашек
+bardak bardağı fincan kaşık kaşığı sdm sdt sendok cangkir gelas muỗng thìa chén cốc tách कप चम्मच प्याला কাপ চামচ کپ چمچ پیمانه قاشق لیوان כוס כוסות כף כפות כפית כפיות
+φλιτζάνι φλιτζάνια κουταλιά κουταλιές κουταλάκι κουταλάκια msk tsk spsk ss ts rkl hrnek hrnky lžíce lžička lžičky csésze evőkanál teáskanál ek tk cană căni lingură linguri linguriță lingurițe
+kikombe vikombe kijiko vijiko tasa kutsara kutsarita 杯 大勺 小勺 汤匙 湯匙 茶匙 勺 カップ 大さじ 小さじ 큰술 작은술 컵 숟가락 ช้อนโต๊ะ ช้อนชา ถ้วย""".split())
+SMALL = set("""g gr gram grams gramm gramme grammes gramo gramos grammi grammo grama gramas gramów gramy ml mg cc غرام غم جرام غ مل гр г грамм граммов грамів мл γρ γραμμάρια גרם מ״ל ग्राम मिली गाम গ্রাম মিলি گرام گرم 克 公克 毫升 グラム ミリリットル 그램 밀리리터 กรัม มล gramu mililita""".split())
+LARGE = set("""kg l lt lb lbs oz liter litre liters litres litro litros litri litr litry litrů litri kilo kilos cl dl кг л литр литра литров літр κιλό κιλά λίτρο λίτρα كيلو كغ كغم لتر کیلو لیتر کلو لیٹر ק״ג ליטר किलो लीटर কেজি লিটার 公斤 千克 升 公升 キロ リットル 킬로 리터 กก กิโล ลิตร kilogramu lita""".split())
+CAREFUL = re.compile(r"(?<![^\W\d_])(?:salt|baking (?:powder|soda)|yeast|pepper|chil[il]i?|cayenne|cloves?|nutmeg|gelatin\w*|sal|pimienta|levadura|bicarbonat\w*|polvo de hornear|clavos?|nuez moscada|sel|poivre|levure|piment|girofle|muscade|gélatine"
+                     r"|salz|pfeffer|hefe|trockenhefe|natron|backpulver|nelken?|muskat\w*|sale|pepe|lievito|peperoncino|garofano|noce moscata|pimenta|fermento|cravos?|noz-moscada|zout|peper|gist|bakpoeder|sól|soli|pieprzu?|drożdż\w*|proszku? do pieczenia|sod[ay]"
+                     r"|соль|соли|переца?|перца|дрожж\w*|сод[аы]|разрыхлител\w*|сіль|солі|перець|дріждж\w*|tuz|biber|karabiber|maya|kabartma tozu|karbonat|garam|merica|lada|ragi|cabai|cengkeh|muối|tiêu|men|bột nở"
+                     r"|jäst|peppar|bakpulver|peb[eé]r|gær|gjær|bagepulver|bakepulver|suolaa?|pippuria?|hiivaa?|leivinjauhe\w*|sůl|pepře?|droždí|kypřicí|prášku? do pečiva|só|bors|élesztő|sütőpor|sare|piper|drojdie|praf de copt|αλάτι|πιπέρι|μαγιά"
+                     r"|chumvi|pilipili|hamira|asin|paminta|lebadura)(?![^\W\d_])|ملح|خميرة|بيكن[جغ]|بيكربونات|فلفل|بهارات|هيل|قرنفل|جيلاتين|نمک|مخمر|خمیر|مرچ|מלח|פלפל|שמרים|אבקת אפייה|नमक|मिर्च|खमीर|यीस्ट|बेकिंग|लौंग|লবণ|মরিচ|ইস্ট"
+                     r"|盐|鹽|酵母|胡椒|辣椒|小苏打|小蘇打|泡打粉|丁香|塩|こしょう|イースト|重曹|ベーキング|唐辛子|ゼラチン|소금|후추|이스트|베이킹|고춧가루|เกลือ|พริกไทย|ยีสต์|ผงฟู", re.I)
+PIECES = set("""pcs pc piece pieces pz stück stk stuks st szt sztuki ks db kpl buc unidad unidades unidade ud uds pièce pièces pezzo pezzi шт штука штуки штук adet tane buah butir siung lembar batang quả củ cái lá عدد حبة حبات فص فصوص דانه دانه יח
+个 個 根 片 瓣 颗 顆 把 只 隻 本 枚 束 缶 袋 丁 株 かけ 개 장 쪽 마리 대 모 ฟอง ลูก หัว กลีบ ต้น ใบ नग টি""".split())
+BEFORE = "大さじ|小さじ|大匙|小匙|カップ"  # Japanese units stand before the number
+TIME = r"\s*(?:°|℃|min|мин|хв|час|hour|std|stund|heure|hora|ora[^\W\d_]*|分|時|时|小时|분|시간|นาที|ชั่วโมง|phút|giờ|saat|dk|मिनट|دقي?ق|ساعة|jam|menit)"
+AND = r"(?:and|y|e|et|und|en|i|и|і|ve|dan|و|और|と|又)"
 NUM = r"\d+\s+\d+/\d+|\d+/\d+|\d+(?:[.,]\d+)?"
-LINE = re.compile(rf"^(\s*(?:[-*•]\s*)?)({NUM})(?:\s*(?:-|–|to|إلى)\s*({NUM}))?(\s*)([^\W\d_]*)(.*)$", re.S)
+LINE = re.compile(rf"^(\s*(?:[-*•・]\s*)?)({NUM})(?:\s*(?:-|–|~|to|إلى|تا|a|à|bis|até|do|до|ila|sampai|đến|से|至|到|から)\s*({NUM}))?(\s*)((?:[^\W\d_]|[{MARKS}])*)(.*)$", re.S)
+
+LATE = re.compile(rf"^(.*?)([:：=]\s*|\s+[-–—]\s*|[–—]\s*|\s+|(?<=[\u3040-\u9fff\uac00-\ud7af]))({NUM})(?:\s*[-–~～]\s*({NUM}))?(\s*)((?:[^\W\d_]|[{MARKS}])*)(\D*)$", re.S)
 
 
 def clean(line):
-    line = line.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩٫", "0123456789."))
+    line = "".join(str(int(c)) if c.isdecimal() and not c.isascii() else c for c in unicodedata.normalize("NFC", line)).replace("٫", ".")
     for k, v in GLYPH.items():
         line = re.sub(rf"(\d)?\s*{k}", lambda m: f"{m[1]} {v}" if m[1] else v, line)
-    return re.sub(r"^(\s*(?:[-*•]\s*)?)(" + "|".join(WORDS) + r")\s", lambda m: f"{m[1]}{WORDS[m[2]]} ", line)
+    names = "|".join(sorted(map(re.escape, WORDS), key=len, reverse=True))
+    line = re.sub(rf"(\d)\s*{AND}\s*({names}|\d/\d)(?![^\W\d_])", lambda m: f"{m[1]} {WORDS.get(m[2].lower(), m[2])}", line, flags=re.I)
+    return re.sub(rf"^(\s*(?:[-*•・]\s*)?|.*(?:[:：]\s*|\s[-–—]\s+))({names})(?:(?:\s+)|(?<=[\u3040-\u9fff\u0e00-\u0e7f])|-?(?=стакан|склянк|чашк|ложк|литр|літр|кило))", lambda m: f"{m[1]}{WORDS[m[2].lower()]} ", line, flags=re.I)
 
 
 def value(text):
     return sum(Fraction(x.replace(",", ".")) for x in text.split())
 
 
-def nice(v, unit):
+def kind(unit, rest):
+    """The table a unit belongs to. "su bardağı" and "छोटा चम्मच" name it with the second word."""
+    second = re.match(rf"[\s.]*((?:[^\W\d_]|[{MARKS}])+)", rest)
+    first = unit.lower()
+    for table in (SMALL, LARGE, SPOONS):
+        if first in table or table is SPOONS and second and second[1].lower() in table and first not in SMALL | LARGE:
+            return table
+    joined = next((w for w in sorted(SPOONS | SMALL | LARGE, key=len, reverse=True) if not w.isascii() and re.match("[\u3040-\u9fff\uac00-\ud7af\u0e00-\u0e7f]", w) and first.startswith(w)), None)
+    return next((t for t in (SMALL, LARGE, SPOONS) if joined in t), None)
+
+
+def late(line):
+    """The parts of a line with the amount at its end, such as "Мука: 200 г" or "醤油 大さじ2". A bare number, as in "flour type 550", is none."""
+    m = LATE.match(line)
+    if not m or not re.search(r"[^\W\d_]", m[1]) or re.match(TIME, m[6] + m[7], re.I):
+        return None
+    before, mark, low, high, space, unit, rest = m.groups()
+    front = re.search(f"(?:{BEFORE})$", before)
+    piece = unit.lower() in PIECES or any(unit.startswith(p) for p in PIECES if not p.isascii() and "\u3000" < p[0] < "\ud7b0" or "\u0e00" < p[0] < "\u0e7f")
+    return (before + mark, low, high, space, unit, rest, front[0] if front else unit) if mark.strip() or front or piece or kind(unit, rest) else None
+
+
+def nice(v, unit, rest="", comma=False):
     """The amount as a cook would write it, and whether rounding changed it by more than 5%."""
-    if unit in SMALL:
+    table = kind(unit, rest)
+    if table is SMALL:
         step = 5 if v >= 100 else 1 if v >= 10 else Fraction(1, 2)
         r = max(round(v / step) * step, Fraction(1, 2))
-        text = f"{float(r):g}"
-    elif unit in LARGE:
+        text = f"{float(r):g}".replace(".", "," if comma else ".")
+    elif table is LARGE:
         r = Fraction(round(v * 100), 100)
-        text = f"{float(r):g}"
+        text = f"{float(r):g}".replace(".", "," if comma else ".")
     else:
-        parts = [Fraction(0), Fraction(1), *SHOW] if unit in SPOONS else [Fraction(0), Fraction(1, 2), Fraction(1)]
+        parts = [Fraction(0), Fraction(1), *SHOW] if table is SPOONS else [Fraction(0), Fraction(1, 2), Fraction(1)]
         whole = v.numerator // v.denominator
         r = whole + min(parts, key=lambda x: abs(v - whole - x))
         r = r or min(p for p in parts if p)
@@ -75,20 +122,23 @@ def main():
         sys.exit("error: the sizes must be numbers above zero")
     print(f"times {float(factor):.2f}\n")
     careful, rounded, plain = [], [], []
-    for line in open(a.file, encoding="utf-8-sig").read().splitlines():
+    recipe = open(a.file, encoding="utf-8-sig").read()
+    comma = bool(re.search(r"\d,\d", recipe)) and not re.search(r"\d\.\d", recipe)  # write 2,5 where the recipe does
+    for line in recipe.splitlines():
         m = LINE.match(clean(line))
-        if not m:
+        parts = (*m.groups(), m[5]) if m else late(clean(line))
+        if not parts:
             print(line)
             if line.strip():
                 plain.append(line.strip())
             continue
-        lead, low, high, space, unit, rest = m.groups()
-        texts = [nice(value(x) * factor, unit.lower()) for x in (low, high) if x]
+        lead, low, high, space, unit, rest, measure = parts
+        texts = [nice(value(x) * factor, measure, rest, comma) for x in (low, high) if x]
         print(f"{lead}{'-'.join(t for t, _ in texts)}{space}{unit}{rest}")
-        name = f"{unit}{rest}".strip()
+        name = f"{unit}{rest}".strip() if m else lead.strip(" :：=-–—*•・")
         if any(off for _, off in texts):
             rounded.append(f"{name}: exactly {float(value(low) * factor):.2f}")
-        if re.search(CAREFUL, name, re.I) and not Fraction(2, 3) <= factor <= Fraction(3, 2):
+        if CAREFUL.search(name) and not Fraction(2, 3) <= factor <= Fraction(3, 2):
             careful.append(name)
     for title, items in (("start lower and adjust to taste or rise", careful), ("rounded by more than 5%", rounded),
                          ("no amount found, kept as written", plain)):

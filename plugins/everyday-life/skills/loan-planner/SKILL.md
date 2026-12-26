@@ -1,6 +1,6 @@
 ---
 name: loan-planner
-description: "Works out loan payments, total interest, the effect of paying extra, and the true rate behind a flat rate or fees. Use to compare loan or installment offers, or for حساب القرض والأقساط والفائدة الحقيقية."
+description: "Works out loan payments, total interest, the effect of paying extra, and the true rate behind a flat rate or fees, in any currency. Use to compare loan or installment offers, or to see what a loan really costs."
 ---
 
 # Loan planner
@@ -10,7 +10,8 @@ description: "Works out loan payments, total interest, the effect of paying extr
 ## Steps
 
 1. Ask for the amount, the yearly rate, the number of months, any fee, and whether the rate is flat. A **flat** rate is
-   charged on the first amount for the whole term, so its true cost is nearly double what it sounds like.
+   charged on the first amount for the whole term, so its true cost is nearly double what it sounds like. If the offer
+   names a rate per month, multiply it by 12.
 2. Run it:
    - `python scripts/loan.py --amount 10000 --rate 8 --months 36`
    - `--flat` for a flat rate, `--fee 150` for money kept back or paid at the start
@@ -22,5 +23,6 @@ Report the numbers and what drives them. Whether to borrow is the user's decisio
 
 ## Limits
 
-Fixed rate and equal monthly payments only. No insurance, late fees or early-repayment penalty: ask whether the
-contract has them.
+Fixed rate and equal monthly payments only. No insurance, taxes, late fees or early-repayment penalty: ask whether the
+contract has them. The script prints the yearly rate without and with compounding. The official figure of a country (APR,
+CET, CAT, TAEG) uses one of the two and may count more costs.

@@ -5,6 +5,7 @@
   python workdays.py add 2027-01-04 10 --weekend fri,sat --holidays holidays.txt
 
 --holidays takes dates separated by commas, or a file with one date per line (text after the date is ignored)
+--worked takes the same: days of a weekend that are worked to make up for a holiday, as in China or Hungary
 """
 import argparse
 import os
@@ -15,6 +16,18 @@ from datetime import date, timedelta
 sys.stdout.reconfigure(encoding="utf-8")
 WEEK = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+
+
+def days(given, what):
+    """The dates in a text or in a file."""
+    text = open(given, encoding="utf-8-sig").read() if os.path.isfile(given) else given
+    try:
+        found = {date.fromisoformat(x) for x in re.findall(r"\d{4}-\d\d-\d\d", text, re.A)}
+    except ValueError as e:
+        sys.exit(f"error: in the {what}: {e}")
+    if text.strip() and not found:
+        sys.exit(f"error: no dates like 2027-01-06 in the {what}")
+    return found
 
 
 def main():
@@ -29,18 +42,13 @@ def main():
     for x in (b, d):
         x.add_argument("--weekend", default="sat,sun")
         x.add_argument("--holidays", default="")
+        x.add_argument("--worked", default="", help="days that are worked although they fall on the weekend")
     a = p.parse_args()
     weekend = {x.strip().lower()[:3] for x in a.weekend.split(",") if x.strip()}
     if not weekend <= set(WEEK) or len(weekend) == 7:
         sys.exit("error: write the weekend like sat,sun or fri,sat")
-    text = open(a.holidays, encoding="utf-8-sig").read() if os.path.isfile(a.holidays) else a.holidays
-    try:
-        holidays = {date.fromisoformat(x) for x in re.findall(r"\d{4}-\d\d-\d\d", text)}
-    except ValueError as e:
-        sys.exit(f"error: in the holidays: {e}")
-    if text.strip() and not holidays:
-        sys.exit("error: no dates like 2027-01-06 in the holidays")
-    works = lambda x: WEEK[x.weekday()] not in weekend and x not in holidays
+    holidays, worked = days(a.holidays, "holidays"), days(a.worked, "worked days")
+    works = lambda x: x in worked or WEEK[x.weekday()] not in weekend and x not in holidays
     say = lambda x: f"{NAMES[x.weekday()]} {x}"
     if a.job == "between":
         first, last = sorted((a.start, a.end))
@@ -58,6 +66,8 @@ def main():
         print(f"{say(day)}\nThat is {abs(a.days)} working days {'after' if step > 0 else 'before'} {say(a.start)}, counting from the {'next' if step > 0 else 'previous'} day")
         if not a.days and not works(day):
             print("note: this is not a working day")
+    if made_up := sorted(worked & set(span)):
+        print("counted although on a weekend: " + ", ".join(map(say, made_up)))
     hit = sorted(x for x in span if x in holidays and WEEK[x.weekday()] not in weekend)
     if hit:
         print("holidays left out: " + ", ".join(map(say, hit)))

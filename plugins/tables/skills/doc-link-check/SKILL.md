@@ -1,6 +1,6 @@
 ---
 name: doc-link-check
-description: "Finds broken links, headings and images inside a folder of Markdown files, including upper and lower case mistakes that only show on GitHub. Use before publishing docs or a README, or لفحص الروابط في ملفات Markdown."
+description: "Finds broken links, headings and images inside a folder of Markdown files in any language, including upper and lower case mistakes that only show on GitHub. Use before publishing docs, a wiki or a README."
 ---
 
 # Doc link check
@@ -14,8 +14,11 @@ description: "Finds broken links, headings and images inside a folder of Markdow
    anchor the script suggests.
 3. Run it again until it reports nothing.
 
-It checks relative links and images, `#anchors` in the same or another file, and reference links such as `[text][name]`
-without a definition. Wrong upper or lower case is reported too: it works on Windows and macOS and breaks on GitHub.
+It checks relative links and images, `#anchors` in the same or another file (headings in every script), and reference links
+such as `[text][name]` without a definition. Wrong upper or lower case is reported too: it works on Windows and macOS and
+breaks on GitHub.
+
+In translated docs each language has its own headings, so its links need its own anchors.
 
 ## Limits
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Replace private values in a text with labels, and put them back later if needed.
 
-  python redact.py letter.txt -o letter.safe.txt --name "Ali Hassan" --names more.txt
+  python redact.py letter.txt -o letter.safe.txt --name "Ana Silva" --name 王小明 --names more.txt
   python redact.py letter.txt -o letter.safe.txt --map private-map.json
   python redact.py answer.txt -o answer.full.txt --restore private-map.json
 """
@@ -9,11 +9,19 @@ import argparse
 import json
 import re
 import sys
+import unicodedata
 from collections import Counter
 
 sys.stdout.reconfigure(encoding="utf-8")
-DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
-DATE = re.compile(r"\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]\d{4}")
+DATE = re.compile(r"(?:\d{4}[-/.年]\d{1,2}[-/.月]\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]\d{4})(?!\d)")
+# These scripts write words without spaces, or add endings to a name, so a name is hidden wherever it stands.
+JOINED = re.compile("[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff]")
+LEFT, RIGHT = r"(?<![0-9A-Za-z_])", r"(?![0-9A-Za-z_])"
+
+
+def digits(text):
+    """The same text with 0-9 for the digits of every script; the length stays the same."""
+    return "".join(str(int(c)) if c.isdecimal() and not c.isascii() else c for c in text)
 
 
 def luhn(s):
@@ -29,34 +37,73 @@ def iban_end(s):
             return end
 
 
+def date_like(s):
+    return bool(DATE.match(s.strip("() "))) and all(int(x) <= 31 for x in re.findall(r"\d+", s)[:3] if len(x) < 3)
+
+
 def phone(s):
+    """Is this a phone number and not a date or an amount such as 1 250 000?"""
     n = sum(c.isdigit() for c in s)
-    return 8 <= n <= 15 and not DATE.search(s) and (s[0] in "+0" or bool(re.search(r"\d[ ().-]+\d", s)) and n >= 9)
+    if not 7 <= n <= 15 or date_like(s) or re.fullmatch(r"(1\d|20)\d\d ?- ?(1\d|20)\d\d", s):  # 1939-1945 are years
+        return False
+    if s[0] == "+" or s[0] == "0" and n > 7:
+        return True
+    grouped = re.fullmatch(r"\d{1,3}(?:([ .])\d{3})(?:\1\d{3})*", s)
+    return bool(re.search(r"\d[ ().-]+\d", s)) and (n >= 9 or not grouped)
 
 
+ID = "|".join((  # numbers of persons in the form their country prints them
+    r"(?!000|666|9)\d{3}-(?!00)\d{2}-(?!0000)\d{4}",  # United States
+    r"\d{3}\.\d{3}\.\d{3}-\d{2}|\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}",  # Brazil
+    r"[1-9]\d{5}(?:19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])\d{3}[\dXx]",  # China
+    r"\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])-[1-8]\d{6}",  # Korea
+    r"[2-9]\d{3}[ -]\d{4}[ -]\d{4}(?![ -]?\d)|[A-Z]{3}[ABCFGHJLPT][A-Z]\d{4}[A-Z]",  # India
+    r"\d{8}-?[A-Z]|[XYZ]-?\d{7}-?[A-Z]",  # Spain
+    r"[A-Z]{6}\d{2}[A-EHLMPR-T]\d{2}[A-Z]\d{3}[A-Z]",  # Italy
+    r"[A-CEGHJ-PR-TW-Z][A-CEGHJ-NPR-TW-Z] ?\d{2} ?\d{2} ?\d{2} ?[A-D]",  # United Kingdom
+    r"[A-Z]{4}\d{6}[HM][A-Z]{5}[0-9A-Z]\d",  # Mexico
+    r"[12] ?\d{2} ?(?:0[1-9]|1[0-2]|[2-9]\d) ?\d[\dAB] ?\d{3} ?\d{3}(?: ?\d{2})?",  # France
+    r"\d{1,2}\.\d{3}\.\d{3}-[\dkK]",  # Chile
+))
 PATTERNS = [
-    ("KEY", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----.*?-----END [A-Z ]*PRIVATE KEY-----|\b(?:sk|rk|pk)[-_][\w-]{20,}|\bgh[pousr]_\w{30,}"
-                       r"|\bgithub_pat_\w{30,}|\bAKIA[0-9A-Z]{16}\b|\bAIza[\w-]{35}|\bxox[abprs]-[\w-]{10,}|\beyJ[\w-]{10,}\.[\w-]{10,}\.[\w-]{5,}", re.S), None),
+    ("KEY", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----.*?-----END [A-Z ]*PRIVATE KEY-----|" + LEFT + r"(?:(?:sk|rk|pk)[-_][\w-]{20,}|gh[pousr]_[0-9A-Za-z]{30,}"
+                       r"|github_pat_\w{30,}|AKIA[0-9A-Z]{16}|AIza[\w-]{35}|xox[abprs]-[\w-]{10,}|eyJ[\w-]{10,}\.[\w-]{10,}\.[\w-]{5,})", re.S), None),
+    ("EMAIL", re.compile(r"[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+"), None),
     ("EMAIL", re.compile(r"[\w.+%-]+@[\w-]+(?:\.[\w-]+)+"), None),
-    ("IBAN", re.compile(r"\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]){11,30}\b"), iban_end),
-    ("CARD", re.compile(r"(?<![\w+])\d(?:[ -]?\d){12,18}(?!\w)"), lambda s: luhn(s) and len(s)),
-    ("IP", re.compile(r"(?<![\w.])(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)(?![\w.]*\d)|(?<![\w:])(?:[0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}(?![\w:])"), None),
-    ("PHONE", re.compile(r"(?<![\w.+])(?:\+|00)?\(?\d(?:[ ().-]{0,2}\d){7,14}(?!\w)"), lambda s: phone(s) and len(s)),
+    ("IBAN", re.compile(LEFT + r"[A-Z]{2}\d{2}(?: ?[A-Z0-9]){11,30}" + RIGHT), iban_end),
+    ("ID", re.compile(LEFT + f"(?:{ID})" + RIGHT), lambda s: not date_like(s) and len(s)),
+    ("CARD", re.compile(r"(?<![0-9A-Za-z_+])\d(?:[ -]?\d){12,18}" + RIGHT), lambda s: luhn(s) and len(s)),
+    ("IP", re.compile(r"(?<![0-9A-Za-z_.])(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)(?![0-9A-Za-z_]|\.\d)|(?<![0-9A-Za-z_:])(?:[0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}(?![0-9A-Za-z_:])"), None),
+    ("PHONE", re.compile(r"(?i:tel|phone|mobile|mob|cell|fax|whatsapp|call|téléphone|teléfono|telefone|celular|móvil|handy|telefon|telefono|тел|телефон|电话|電話|手机|手機|携帯|전화|휴대폰|โทร|फ़ोन|फोन|मोबाइल|ফোন|মোবাইল|هاتف|موبايل|جوال|تلفون|تلفن|موبایل|فون|טלפון|נייד|simu|điện thoại|telepon)"
+                         r"\.?[\s:：]{0,3}(?P<it>\(?\d(?:[ ().-]{0,2}\d){4,14})" + RIGHT), lambda s: not date_like(s) and len(s)),
+    ("PHONE", re.compile(r"(?<![0-9A-Za-z_.+])(?:\+|00)?\(?\d(?:[ ().-]{0,2}\d){6,14}" + RIGHT), lambda s: phone(s) and len(s)),
+    ("NUMBER", re.compile(r"(?<![0-9A-Za-z_.,])\d{9,}(?![0-9A-Za-z_]|[.,]\d)"), None),
 ]
 
 
+def named(name):
+    """The pattern for a name. Spaces may be line breaks; in Arabic and Hebrew a small word such as "and" or "for" can be attached."""
+    body = r"\s+".join(map(re.escape, digits(unicodedata.normalize("NFC", name)).split()))
+    if JOINED.search(name):
+        return re.compile(body, re.I)
+    left = r"(?:(?<!\w)|(?<=\b[وفبلكس])|(?<=\b[ובלמכהש])|(?<=\bول)|(?<=\bوب)|(?<=\bفل))" if re.search("[\u0590-\u06ff]", name) else r"(?<!\w)"
+    return re.compile(left + body + r"(?!\w)", re.I)
+
+
 def redact(text, names):
-    plain, spans = text.translate(DIGITS), []
-    words = [("NAME", re.compile(rf"(?<!\w){re.escape(n.translate(DIGITS))}(?!\w)", re.I), None) for n in sorted(names, key=len, reverse=True)]
+    text = unicodedata.normalize("NFC", text)
+    plain, spans = digits(text), []
+    words = [("NAME", named(n), None) for n in sorted(names, key=len, reverse=True)]
     for kind, pattern, check in words + PATTERNS:
         for m in pattern.finditer(plain):
-            n = check(m[0]) if check else len(m[0])
-            if n and not any(m.start() < e and s < m.start() + n for s, e, _ in spans):
-                spans.append((m.start(), m.start() + n, kind))
+            at, found = (m.start("it"), m["it"]) if "it" in m.groupdict() else (m.start(), m[0])
+            n = check(found) if check else len(found)
+            if n and not any(at < e and s < at + n for s, e, _ in spans):
+                spans.append((at, at + n, kind))
     labels, values, out, at = {}, {}, [], 0
     count = Counter()
     for s, e, kind in sorted(spans):
-        same = (kind, re.sub(r"[\s().-]", "", plain[s:e]).lower() if kind != "NAME" else plain[s:e].lower())
+        same = (kind, re.sub(r"[\s().-]", "", plain[s:e]).lower() if kind != "NAME" else " ".join(plain[s:e].lower().replace("\u0307", "").split()))
         if same not in labels:
             count[kind] += 1
             labels[same] = f"[{kind}_{count[kind]}]"
@@ -94,9 +141,13 @@ def main():
         print(f"{kind.lower():6} {n} hidden, {sum(k.startswith('[' + kind + '_') for k in values)} different")
     if not kinds:
         print("nothing was hidden")
-    left = len(re.findall(r"\d{6,}", safe.translate(DIGITS)))
+    left = [n for n, line in enumerate(digits(safe).split("\n"), 1) for x in re.findall(r"\d(?:[ .-]?\d){5,}", line) if not date_like(x)]
     if left:
-        print(f"check  {left} numbers with six or more digits were left in place")
+        print(f"check  {len(left)} numbers with six or more digits were left in place, on lines {', '.join(map(str, dict.fromkeys(left)))}")
+    parts = [p for name in names for p in digits(unicodedata.normalize("NFC", name)).split() if len(p) > 2]
+    near = [n for n, line in enumerate(digits(safe).split("\n"), 1) if any(p.casefold() in line.casefold() for p in parts)]
+    if near:
+        print(f"check  a part of a name still stands on lines {', '.join(map(str, near[:20]))}, perhaps with another ending or alone; add it with --name if it must go")
     print(f"written to {a.out}" + (f"; keep {a.map} private" if a.map else ""))
 
 

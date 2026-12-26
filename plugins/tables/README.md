@@ -1,17 +1,18 @@
 # Tested Table Tools
 
-For files that have to be right before they go somewhere else. The programs look at every row, cell and link, and
-Claude explains what they found.
+For files that have to be right before they go somewhere else, from any country and in any language. The programs look
+at every row, cell and link, and Claude explains what they found.
 
 ## Skills
 
-- **csv-doctor**: Finds what breaks a CSV import and writes a clean copy
+- **csv-doctor**: Finds what breaks a CSV import, also in files with old encodings, and writes a clean copy
 - **csv-compare**: Every change between two versions of a table
 - **doc-link-check**: Broken links, headings and images in Markdown files
 
 ## Try asking
 
 - "This CSV file fails to import. What is wrong with it?"
+- "The letters in this export look like signs. Repair it."
 - "What changed between last month's price list and this one?"
 - "Check the links in my docs folder before I publish it."
 

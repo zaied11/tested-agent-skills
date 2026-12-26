@@ -2,7 +2,7 @@
   "name": "tested-office-tools",
   "displayName": "Tested Office Tools",
   "version": "1.0.0",
-  "description": "Meeting times across time zones, working days with any weekend, weighted decisions, CV and job ad comparison, and A/B test verdicts. Offline scripts, no account.",
+  "description": "Meeting times between cities, working days with the weekend and holidays of any country, weighted decisions, CV and job ad comparison, and A/B test verdicts. Offline scripts, no account.",
   "author": {
     "name": "zaied11",
     "url": "https://github.com/zaied11"

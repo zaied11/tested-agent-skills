@@ -6,18 +6,29 @@
 """
 import argparse
 import sys
-from decimal import Decimal, ROUND_CEILING
+from decimal import Decimal, InvalidOperation, ROUND_CEILING
 
 sys.stdout.reconfigure(encoding="utf-8")
 up = lambda v: int(v.to_integral_value(ROUND_CEILING))
 
 
+def amount(text):
+    """25.50 and 25,50 are the same; 1,200 is refused, because it means 1.2 in one country and 1200 in the next."""
+    try:
+        t = text.replace(" ", "")
+        if t.count(",") == 1 and "." not in t and len(t) - t.index(",") != 4:
+            t = t.replace(",", ".")
+        return Decimal(t)
+    except InvalidOperation:
+        raise argparse.ArgumentTypeError(f"write {text!r} without a sign between the thousands, such as 1250 or 25.50")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     for name in ("price", "cost", "fixed"):
-        p.add_argument(f"--{name}", type=Decimal, required=True)
-    p.add_argument("--target", type=Decimal, default=Decimal(0), help="wanted profit on top of the costs")
-    p.add_argument("--discount", type=Decimal, help="planned discount in percent")
+        p.add_argument(f"--{name}", type=amount, required=True)
+    p.add_argument("--target", type=amount, default=Decimal(0), help="wanted profit on top of the costs")
+    p.add_argument("--discount", type=amount, help="planned discount in percent")
     p.add_argument("--days", type=int, default=26, help="selling days in the period (default 26, a month with one day off a week)")
     p.add_argument("--decimals", type=int, default=2)
     a = p.parse_args()

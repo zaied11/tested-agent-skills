@@ -1,6 +1,6 @@
 ---
 name: hidden-character-scan
-description: "Finds invisible and look-alike characters in code and text: direction controls, zero-width characters, odd spaces, Cyrillic letters inside Latin words. Use for strange bugs, code from strangers, or لكشف الأحرف المخفية."
+description: "Finds invisible and look-alike characters in code and text: direction controls, zero-width characters, odd spaces, letters of another alphabet inside a word. Use for strange bugs, code from strangers, or copied passwords."
 ---
 
 # Hidden character scan
@@ -19,5 +19,6 @@ names every such character with its line and column. Python 3.9+, no packages.
 3. To clean a text: `python scripts/scan_hidden.py file.txt --clean clean.txt`. It removes or replaces the **odd** ones and
    leaves the DANGER ones for a person.
 
-Characters that belong there are left alone: joiners inside emoji and in Persian, Urdu and Indian scripts, and direction marks
-next to Arabic or Hebrew letters.
+Characters that belong there are left alone: joiners inside emoji and in Persian, Urdu and Indian scripts, breaks between
+Thai or Khmer words, the wide space of Japanese and Chinese, the fixed space of French, and direction marks next to Arabic or
+Hebrew letters.

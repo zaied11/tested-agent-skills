@@ -1,7 +1,7 @@
 # Tested Shop Tools
 
-For owners of small shops who work with lists and spreadsheets. Give Claude a CSV file or type the numbers, and a
-small program does the arithmetic while Claude explains it.
+For owners of small shops who work with lists and spreadsheets, in any currency and number format. Give Claude a CSV
+file or type the numbers, and a small program does the arithmetic while Claude explains it.
 
 ## Skills
 
@@ -10,15 +10,15 @@ small program does the arithmetic while Claude explains it.
 - **price-list-updater**: Changes a whole price list, with clean rounding
 - **reorder-planner**: What to order, when and how much
 - **shift-planner**: A fair rota that respects days off
-- **sms-length-check**: How many messages one SMS is really billed as
-- **iban-check**: Finds mistyped IBANs before you pay
+- **sms-length-check**: How many messages one SMS is really billed as, in any script
+- **iban-check**: Finds mistyped IBANs and other bank numbers before you pay
 
 ## Try asking
 
 - "I pay 1,200 a month in rent and earn 11 on each sale. How many sales do I need a day?"
-- "Check this invoice. Does the total add up?"
-- "Raise all shoe prices by 8% and round them to 250 dinars."
-- "Plan the shifts for January for these five people."
+- "Check this invoice with 9% CGST and 9% SGST. Does the total add up?"
+- "Raise all shoe prices by 8% and let them end in .99."
+- "Plan the shifts for January for these five people. We are closed on Sunday."
 
 ## How it works
 
@@ -34,7 +34,7 @@ runs the program and explains the result. You can read all of it: nothing is com
 ## Good to know
 
 - The results are calculations, not financial, tax or legal advice.
-- A well-formed IBAN does not prove whose account it is. Confirm new bank details by phone.
+- A well-formed bank number does not prove whose account it is. Confirm new bank details by phone.
 
 ## If something goes wrong
 

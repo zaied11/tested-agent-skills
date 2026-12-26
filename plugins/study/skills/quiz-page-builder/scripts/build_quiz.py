@@ -2,6 +2,7 @@
 """Build a self-marking multiple-choice quiz as one HTML file.
 
   python build_quiz.py quiz.csv -o quiz.html --title "Chapter 3" --lang en
+  python build_quiz.py quiz.csv --lang cy --words "Gwirio|Eto|yn gywir|Ateb cywir:|Atebwch bob cwestiwn yn gyntaf."      any other language
 
 Columns: question, correct, wrong1, wrong2, wrong3 (more are allowed), explanation
 """
@@ -10,16 +11,48 @@ import csv
 import html
 import io
 import json
+import re
 import sys
 
 sys.stdout.reconfigure(encoding="utf-8")
 WORDS = {
     "en": ["Check answers", "Try again", "right", "Right answer:", "Answer every question first."],
     "ar": ["تحقق من الإجابات", "حاول مرة أخرى", "صحيحة", "الإجابة الصحيحة:", "أجب عن كل الأسئلة أولًا."],
+    "bn": ["উত্তর যাচাই করুন", "আবার চেষ্টা করুন", "সঠিক", "সঠিক উত্তর:", "আগে সব প্রশ্নের উত্তর দিন।"],
+    "cs": ["Zkontrolovat odpovědi", "Zkusit znovu", "správně", "Správná odpověď:", "Nejdřív odpovězte na všechny otázky."],
+    "da": ["Tjek svarene", "Prøv igen", "rigtige", "Rigtigt svar:", "Svar på alle spørgsmål først."],
     "de": ["Antworten prüfen", "Noch einmal", "richtig", "Richtige Antwort:", "Beantworte zuerst alle Fragen."],
-    "fr": ["Vérifier", "Recommencer", "bonnes réponses", "Bonne réponse :", "Réponds d'abord à toutes les questions."],
+    "el": ["Έλεγχος απαντήσεων", "Ξανά", "σωστές", "Σωστή απάντηση:", "Απαντήστε πρώτα σε όλες τις ερωτήσεις."],
     "es": ["Comprobar", "Otra vez", "correctas", "Respuesta correcta:", "Responde primero a todas las preguntas."],
+    "fa": ["بررسی پاسخ‌ها", "دوباره", "درست", "پاسخ درست:", "اول به همهٔ پرسش‌ها پاسخ دهید."],
+    "fi": ["Tarkista vastaukset", "Yritä uudelleen", "oikein", "Oikea vastaus:", "Vastaa ensin kaikkiin kysymyksiin."],
+    "fil": ["Suriin ang mga sagot", "Subukan muli", "tama", "Tamang sagot:", "Sagutin muna ang lahat ng tanong."],
+    "fr": ["Vérifier", "Recommencer", "bonnes réponses", "Bonne réponse :", "Réponds d'abord à toutes les questions."],
+    "he": ["בדיקת התשובות", "לנסות שוב", "נכונות", "התשובה הנכונה:", "יש לענות קודם על כל השאלות."],
+    "hi": ["उत्तर जाँचें", "फिर से कोशिश करें", "सही", "सही उत्तर:", "पहले सभी प्रश्नों के उत्तर दें।"],
+    "hu": ["Válaszok ellenőrzése", "Újra", "helyes", "Helyes válasz:", "Előbb válaszolj minden kérdésre."],
+    "id": ["Periksa jawaban", "Coba lagi", "benar", "Jawaban yang benar:", "Jawab semua pertanyaan dulu."],
+    "it": ["Controlla le risposte", "Riprova", "corrette", "Risposta corretta:", "Rispondi prima a tutte le domande."],
+    "ja": ["答え合わせ", "もう一度", "問正解", "正解：", "先にすべての問題に答えてください。"],
+    "ko": ["정답 확인", "다시 풀기", "정답", "정답:", "먼저 모든 문제에 답하세요."],
+    "ms": ["Semak jawapan", "Cuba lagi", "betul", "Jawapan yang betul:", "Jawab semua soalan dahulu."],
+    "nl": ["Antwoorden controleren", "Opnieuw", "goed", "Juiste antwoord:", "Beantwoord eerst alle vragen."],
+    "no": ["Sjekk svarene", "Prøv igjen", "riktige", "Riktig svar:", "Svar på alle spørsmålene først."],
+    "pl": ["Sprawdź odpowiedzi", "Jeszcze raz", "poprawnych", "Poprawna odpowiedź:", "Najpierw odpowiedz na wszystkie pytania."],
+    "pt": ["Verificar respostas", "Tentar de novo", "certas", "Resposta certa:", "Responda primeiro a todas as perguntas."],
+    "ro": ["Verifică răspunsurile", "Încearcă din nou", "corecte", "Răspuns corect:", "Răspunde mai întâi la toate întrebările."],
+    "ru": ["Проверить ответы", "Ещё раз", "правильно", "Правильный ответ:", "Сначала ответьте на все вопросы."],
+    "sv": ["Rätta svaren", "Försök igen", "rätt", "Rätt svar:", "Svara på alla frågor först."],
+    "sw": ["Angalia majibu", "Jaribu tena", "sahihi", "Jibu sahihi:", "Jibu maswali yote kwanza."],
+    "th": ["ตรวจคำตอบ", "ลองอีกครั้ง", "ข้อถูก", "คำตอบที่ถูก:", "กรุณาตอบทุกข้อก่อน"],
+    "tr": ["Cevapları kontrol et", "Tekrar dene", "doğru", "Doğru cevap:", "Önce bütün soruları cevaplayın."],
+    "uk": ["Перевірити відповіді", "Ще раз", "правильно", "Правильна відповідь:", "Спочатку дайте відповідь на всі запитання."],
+    "ur": ["جوابات چیک کریں", "دوبارہ کوشش کریں", "درست", "درست جواب:", "پہلے تمام سوالوں کے جواب دیں۔"],
+    "vi": ["Kiểm tra đáp án", "Làm lại", "đúng", "Đáp án đúng:", "Hãy trả lời tất cả các câu hỏi trước."],
+    "zh": ["检查答案", "再试一次", "题正确", "正确答案：", "请先回答所有问题。"],
+    "zh-Hant": ["檢查答案", "再試一次", "題正確", "正確答案：", "請先回答所有問題。"],
 }
+RTL = {"ar", "he", "fa", "ur", "ps", "sd", "ug", "yi", "ckb", "dv"}
 PAGE = """<!DOCTYPE html>
 <html lang="@LANG@" dir="@DIR@">
 <head>
@@ -103,8 +136,12 @@ def main():
     p.add_argument("file")
     p.add_argument("-o", "--out", default="quiz.html")
     p.add_argument("--title", default="Quiz")
-    p.add_argument("--lang", choices=WORDS, default="en")
+    p.add_argument("--lang", default="en", help="language of the buttons, such as " + ", ".join(WORDS))
+    p.add_argument("--words", help="for any other language: the five English texts above, translated and joined with |")
     a = p.parse_args()
+    words = [w.strip() for w in a.words.split("|")] if a.words else WORDS.get("zh-Hant" if re.match("zh-(Hant|TW|HK|MO)", a.lang) else a.lang) or WORDS.get(a.lang.split("-")[0])
+    if not re.fullmatch(r"[a-z]{2,3}(-[A-Za-z0-9]{2,8})*", a.lang) or not words or len(words) != 5 or not all(words):
+        sys.exit("error: this language needs --lang CODE and --words with five texts joined by |: " + " | ".join(WORDS["en"]))
     with open(a.file, encoding="utf-8-sig", newline="") as f:
         rows = list(table(f))
     if not rows or not {"question", "correct"} <= set(rows[0]):
@@ -127,7 +164,7 @@ def main():
         sys.exit("not written, please fix:\n  " + "\n  ".join(errors))
     safe = lambda v: json.dumps(v, ensure_ascii=False).replace("<", "\\u003c").replace("\u2028", "\\u2028")
     page = PAGE
-    for k, v in (("@LANG@", a.lang), ("@DIR@", "rtl" if a.lang == "ar" else "ltr"), ("@TITLE@", html.escape(a.title)), ("@WORDS@", safe(WORDS[a.lang])), ("@DATA@", safe(items))):
+    for k, v in (("@LANG@", a.lang), ("@DIR@", "rtl" if a.lang.split("-")[0] in RTL else "ltr"), ("@TITLE@", html.escape(a.title)), ("@WORDS@", safe(words)), ("@DATA@", safe(items))):
         page = page.replace(k, v)
     with open(a.out, "w", encoding="utf-8") as f:
         f.write(page)

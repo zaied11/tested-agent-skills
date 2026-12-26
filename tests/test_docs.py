@@ -17,6 +17,9 @@ JPEG = base64.b64decode(  # 1 x 1 pixel
     "/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////"
     "wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=")
 
+QR = base64.b64decode(  # https://example.com/menu
+    "iVBORw0KGgoAAAANSUhEUgAAAGMAAABjAQAAAACnQIM4AAAA40lEQVR42tVUsQ0DIQy8DwVdsgASa9D9SrBAPiyQrETHGkgsAB3FKw6fKqnsMnGFpZPtO58BfUTBD2cNCGnfEhYqJ3zGdwbqtAeyPc8Hh0wmDISMIEBeteoypEcR1aR9IxMEcx7cswkC7jOeqPGtGdN9AI7aaviaudIocLhwyKfbF1I3p3jlR73DXFH4bWZz1jYmiUo25jmAfbBIDQ8sWeClTM1NSYtkm35VDeYi2FFzthOPfHt+us52SXetIlmJ5/1qAEsS5BRKU5Rch6v3VXSbW6LH4F03uftD/9oFev7BD/YCNE0AjDlB99QAAAAASUVORK5CYII=")
+
 
 def docx(*paragraphs):
     """A Word file with these paragraphs."""
@@ -54,13 +57,14 @@ SAMPLES = {
     "photo-privacy-cleaner": {"photo.jpg": JPEG, "photos/a.jpg": JPEG},
     "price-list-updater": {"prices.csv": "name,price\nShoes,25000\nLaces,1000\n"},
     "print-size-check": {"photo.jpg": JPEG},
-    "private-data-redactor": {"letter.txt": "Ali Hassan (ali@example.com) wrote to Acme GmbH.\n"},
+    "private-data-redactor": {"letter.txt": "Ana Silva (ana@example.com) wrote to Acme GmbH and 王小明.\n"},
+    "qr-code-explainer": {"photo.png": QR},
     "quiz-page-builder": {"quiz.csv": "question,correct,wrong1,wrong2,explanation\n2 + 2?,4,3,5,Two pairs make four.\n"},
-    "recipe-scaler": {"recipe.txt": "1 1/2 cups flour\n200 g butter\nنصف كوب سكر\n"},
+    "recipe-scaler": {"recipe.txt": "1 1/2 cups flour\n0,5 l Milch\nmezzo bicchiere d'olio\nМука: 200 г\n醤油 大さじ2\n"},
     "recurring-charges-finder": {"statement.csv": "date,description,amount\n" + "".join(f"2026-0{m}-05,Music App,-9.99\n" for m in range(1, 8))},
     "reorder-planner": {"sales.csv": "date,product,quantity\n" + "".join(f"2026-11-{d:02},Pen,3\n" for d in range(1, 31)), "stock.csv": "product,stock\nPen,10\n"},
-    "shared-expenses-settler": {"expenses.csv": "paid_by,amount,for,note\nAli,90,,dinner\nSara,30,Ali;Sara,taxi\nOmar,0.01,,\n"},
-    "shift-planner": {"team.csv": "name,max_shifts,days_off,shifts\n" + "".join(f"{n},,,\n" for n in ("Ali", "Sara", "Omar", "Mina", "Zaid"))},
+    "shared-expenses-settler": {"expenses.csv": "paid_by,amount,for,note\nAna,90,,dinner\nBen,30,Ana;Ben,taxi\nMei,0.01,,\n"},
+    "shift-planner": {"team.csv": "name,max_shifts,days_off,shifts\n" + "".join(f"{n},,,\n" for n in ("Ana", "Ben", "Mei", "Omar", "Priya"))},
     "study-planner": {"topics.csv": "topic,hours,difficulty\nAlgebra,4,3\nGeometry,3,1\n"},
     "subtitle-fixer": {"film.srt": SRT},
     "vocabulary-miner": {"film.srt": SRT, "known.txt": "dark\n"},
@@ -88,6 +92,8 @@ def test_command_in_the_instructions(name, command, tmp_path):
         if not shutil.which("ffmpeg"):
             pytest.skip("needs ffmpeg")
         subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc=duration=2:size=320x240:rate=10", str(tmp_path / "talk.mp4")], check=True)
+    if "--image" in command:
+        pytest.importorskip("cv2")
     words = shlex.split(command)
     r = subprocess.run([sys.executable, str(SKILLS[name] / words[1]), *words[2:]], cwd=tmp_path, capture_output=True, text=True, encoding="utf-8", timeout=120)
     out = r.stdout + r.stderr
@@ -105,6 +111,6 @@ def test_format(skill):
     for script in (skill / "scripts").glob("*.py"):
         code = script.read_text(encoding="utf-8")
         assert code.startswith("#!/usr/bin/env python3\n") and script.name in body
-        for option in set(re.findall(r"(?<![\w-])--[a-z][\w-]*", body)):
+        for option in set(re.findall(r"(?<![\w-])--[a-z][\w-]*", body)) - {"--help"}:
             assert option in code, f"{option} is in the instructions but not in {script.name}"
         assert not re.search(r"\b(requests|urllib\.request|socket|http\.client)\b", code), "the scripts work offline"

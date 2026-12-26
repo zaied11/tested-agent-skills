@@ -1,6 +1,6 @@
 ---
 name: pilot-size-planner
-description: 'Tells how many people must test an app before a success rate can be claimed, and what a small test really proves. Use when planning a pilot, or for "it worked 10 out of 10" and حجم العينة.'
+description: 'Tells how many people must test an app, device or method before a success rate can be claimed, and what a small test really proves. Use when planning a pilot, or for "it worked 10 out of 10".'
 ---
 
 # Pilot size planner
@@ -16,7 +16,8 @@ It needs Python 3.9+ and nothing else.
 3. Judging a finished test: `python scripts/pilot_size.py proves 27 29`.
 4. Repeat the sentence it prints, with its confidence. Do not round it up.
 
-Count people, not attempts: one person who tests ten times counts once. A failed attempt counts as a bad result.
+Count people, not attempts: one person who tests ten times counts once. A failed attempt counts as a bad result. A result
+holds for people like those who tested: another country, age group or phone may need its own test.
 
 ## Limits
 

@@ -17,6 +17,10 @@ NOTHING = "\u200b\u2060\u00ad\u180e\u2061\u2062\u2063\u2064\ufeff"
 SPACES = "\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u202f\u205f\u3000\u2028\u2029\u0085"
 JOINERS, MARKS = "\u200c\u200d", "\u200e\u200f\u061c"
 rtl = lambda c: unicodedata.bidirectional(c) in ("R", "AL", "AN")
+# letters of one alphabet that look like letters of another; a word with a mix is only suspicious when every odd one is among these
+TWINS = set("аеорсухіјѕһԁԛԝАВЕКМНОРСТУХІЈЅЗԌԚԜҮҺ" "οανρυικχΑΒΕΖΗΙΚΜΝΟΡΤΥΧ" "aceopxyijshdqwuvABCEHIJKMNOPSTXYZ")
+CJK = re.compile("[\u3000-\u30ff\u3400-\u9fff\uac00-\ud7af\uff00-\uffef]")
+NO_SPACES = re.compile("[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u1950-\u19df]")  # Thai, Lao, Burmese and Khmer mark words with U+200B
 
 
 def alphabet(c):
@@ -46,6 +50,10 @@ def scan(text):
             continue
         elif c in "\u115f\u1160\u3164\uffa0":
             out.append((i, "DANGER", f"{code(c)} looks empty but counts as a letter in code"))
+        elif c == "\u200b" and NO_SPACES.search(near) or c == "\u3000" and CJK.search(near):
+            continue
+        elif c in "\u00a0\u202f" and (re.match(r"[:;!?»%€$£°]", text[i + 1:i + 2]) or text[i - 1:i] in "«№§" and i or text[i - 1:i].isdigit() and text[i + 1:i + 2].isalnum()):
+            continue  # French signs, and a number with its unit or its thousands, belong together
         else:
             out.append((i, "odd", code(c) + (" (a space that is not a normal space)" if c in SPACES else "")))
     for m in re.finditer(r"[^\W\d_]{2,}", text):
@@ -55,6 +63,8 @@ def scan(text):
                 kinds.setdefault(s, []).append(k)
         if len(kinds) > 1 and "\u00b5" not in m[0]:
             few = min(kinds, key=lambda s: len(kinds[s]))
+            if not all(m[0][k] in TWINS for k in kinds[few]):
+                continue  # everyday words such as SMSка, PDFы or Δt show their mix openly
             c = m[0][kinds[few][0]]
             out.append((m.start() + kinds[few][0], "DANGER", f"{code(c)} hides in the word {m[0]!r}"))
     return sorted(out)

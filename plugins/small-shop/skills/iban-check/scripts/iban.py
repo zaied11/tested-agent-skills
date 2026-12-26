@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Check whether IBANs are well formed: country, length, characters and check digits. Nothing leaves this machine.
+"""Check whether IBANs and other bank numbers are well formed. Nothing leaves this machine.
 
   python iban.py "DE89 3704 0044 0532 0130 00"
   python iban.py customers.csv --column iban
+
+Also: US routing numbers (9 digits), CLABE (Mexico, 18 digits), CBU and CVU (Argentina, 22 digits), IFSC (India), BIC/SWIFT codes
 """
 import argparse
 import csv
@@ -38,14 +40,39 @@ for entry in REGISTRY.split():
     RULES[code[:2]] = (int(length), re.compile(shape), "*" in code)
 
 
+COUNTRIES = set("""AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR
+GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ
+NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW""".split())
+weigh = lambda digits, weights: sum(int(d) * w for d, w in zip(digits, weights)) % 10
+
+
+def other(s):
+    """(name, what is wrong, has it a check digit?) for bank numbers of countries without IBANs, or None."""
+    if re.fullmatch(r"\d{9}", s):
+        right = weigh(s, (3, 7, 1) * 3) == 0 and (int(s[:2]) <= 12 or 21 <= int(s[:2]) <= 32 or 61 <= int(s[:2]) <= 72 or s[:2] == "80") and int(s)
+        return "US routing number", "" if right else "as a US routing number the check digit does not match, so at least one digit is wrong", True
+    if re.fullmatch(r"\d{18}", s):
+        right = weigh(s, (3, 7, 1) * 6) == 0
+        return "CLABE, Mexico", "" if right else "as a CLABE of Mexico the check digit does not match, so at least one digit is wrong", True
+    if re.fullmatch(r"\d{22}", s):
+        right = weigh(s[:8], (7, 1, 3, 9, 7, 1, 3, 1)) == 0 and weigh(s[8:], (3, 9, 7, 1) * 3 + (3, 1)) == 0
+        return "CBU, Argentina", "" if right else "as a CBU of Argentina the check digits do not match, so at least one digit is wrong", True
+    if re.fullmatch(r"[A-Z]{4}0[A-Z0-9]{6}", s):
+        return "IFSC, India", "", False
+    if re.fullmatch(r"[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?", s):
+        return "BIC", "" if s[4:6] in COUNTRIES else f"as a BIC the letters 5 and 6 must name a country, and {s[4:6]} is none", False
+
+
 def check(text):
     """The compact number and what is wrong with it ('' when it is well formed)."""
-    s = re.sub(r"[\s.\-\u200e\u200f]", "", text).upper()
+    s = "".join(str(int(c)) if c.isdecimal() else c for c in re.sub(r"[\s.\-/\u200e\u200f\u00ad]", "", text)).upper()
     s = re.sub(r"^IBAN:?", "", s)
+    if found := other(s):
+        return s, found[1]
     if not re.fullmatch(r"[A-Z]{2}\d{2}[A-Z0-9]+", s):
-        return s, "an IBAN starts with two letters and two digits, then only letters and digits"
+        return s, "an IBAN starts with two letters and two digits, then only letters and digits. This is no other bank number with a public rule either"
     if s[:2] not in RULES:
-        return s, f"{s[:2]} is not a country that uses IBANs"
+        return s, f"{s[:2]} is not a country that uses IBANs; ask for the local account number and the BIC"
     length, shape, _ = RULES[s[:2]]
     if len(s) != length:
         d = len(s) - length
@@ -65,7 +92,9 @@ def main():
     if not a.what.lower().endswith(".csv"):
         s, wrong = check(a.what)
         print(f"WRONG: {wrong}" if wrong else f"well formed: {' '.join(s[i:i + 4] for i in range(0, len(s), 4))}")
-        if not wrong and RULES[s[:2]][2]:
+        if (found := other(s)) and not wrong:
+            print(f"kind: {found[0]}" + ("" if found[2] else ". It has no check digit, so only its form could be tested, not a typing mistake"))
+        elif not wrong and RULES[s[:2]][2]:
             print(f"note: {s[:2]} is not in the official registry, so some banks refuse it")
         sys.exit(1 if wrong else 0)
     with open(a.what, encoding="utf-8-sig", newline="") as f:

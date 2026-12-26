@@ -1,6 +1,6 @@
 ---
 name: migration-risk-check
-description: "Reads PostgreSQL migrations before they run and names statements that lock tables, lose data, fail on existing rows or break the running app, with the safer way. Use before a deploy, or لفحص مخاطر تعديل قاعدة البيانات."
+description: "Reads PostgreSQL migrations before they run and names statements that lock tables, lose data, fail on existing rows or break the running app, with the safer way. Use before a deploy or when reviewing a migration."
 ---
 
 # Migration risk check

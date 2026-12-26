@@ -1,6 +1,6 @@
 ---
 name: sms-length-check
-description: "Counts how many SMS parts a text really costs, shows the character that makes it expensive and a cheaper wording, in any language. Use before sending bulk SMS, for Arabic messages, or لحساب تكلفة الرسائل النصية."
+description: "Counts how many SMS parts a text really costs in any language and script, shows the characters that make it expensive and a cheaper wording. Use before sending bulk SMS, reminders or codes."
 ---
 
 # SMS length check
@@ -12,13 +12,16 @@ do. Python 3.9+, no packages.
 
 1. Run `python scripts/sms_length.py "text"`, or give it a text file. For a campaign add the provider's price per part and
    the number of people: `--price 0.05 --people 2000`.
-2. If plain characters would save a part, the script prints the exact replacements. Offer the cheaper text.
+2. If plain characters would save a part, the script prints the exact replacements. Curly quotes and long dashes can go
+   without a loss. Dropping accents (Czech, Polish, Portuguese, Vietnamese) or writing Greek in capitals changes how the
+   text reads, so let the user decide.
 3. If the text is just over a limit, shorten it by the number of characters the script names, and run it again.
 
-A text in Arabic, Russian, Chinese or with emoji always has 70 characters per message (67 in longer ones), so shortening
-is the only way to save.
+A text in Arabic, Chinese, Cyrillic, Hebrew, Hindi, Japanese, Korean, Thai or with emoji always has 70 characters per
+message (67 in longer ones), so shortening is the only way to save.
 
 ## Limits
 
 Placeholders such as `{name}` grow when they are filled: test with the longest real name. Providers can add their own
-ending, such as an opt-out line; include it.
+ending, such as an opt-out line; include it. A few networks can pack Turkish, Spanish, Portuguese or Indian letters
+tighter; the script counts without that, because most providers do not offer it.

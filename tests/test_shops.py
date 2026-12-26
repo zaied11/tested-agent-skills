@@ -40,7 +40,7 @@ def test_prices(run):
     text = "name,price,cost\nTea,\"1,250\",900\nRice,5000,4900\nGum,250,100\nOdd,call us,1\n"
     code, out = run("price-list-updater/update_prices.py", "p.csv", "--change", "+8%", "--round", 250, "--cost-column", "cost", "--min-margin", 15, "-o", "n.csv", files={"p.csv": text})
     rows = list(csv.DictReader((run.dir / "n.csv").read_text(encoding="utf-8-sig").splitlines()))
-    assert [r["price"] for r in rows] == ["1250", "5500", "250", "call us"] and rows[0]["old_price"] == "1,250"
+    assert [r["price"] for r in rows] == ["1,250", "5500", "250", "call us"] and rows[0]["old_price"] == "1,250"
     assert code == 1 and "1 prices changed, 2 stayed the same" in out and "Rice" in out.split("WARNING")[1] and "lines of the file: 5" in out
     run("price-list-updater/update_prices.py", "s.csv", "--change", "-15%", "--ending", "0.99", "--only", "cat=Shoes", "-o", "s2.csv", ok=0,
         files={"s.csv": "name;cat;price\nA;Shoes;49,90\nB;Bags;10,00\n"})

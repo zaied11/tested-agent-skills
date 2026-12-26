@@ -1,6 +1,6 @@
 ---
 name: duplicate-file-finder
-description: "Finds files with identical content in a folder, even under different names, and shows how much space they waste. It never deletes. Use to tidy photos, downloads or backups, or for البحث عن الملفات المكررة."
+description: "Finds files with identical content in a folder, even under different names, and shows how much space they waste. It never deletes. Use to tidy photos, downloads or backups, or when a disk is full."
 ---
 
 # Duplicate file finder

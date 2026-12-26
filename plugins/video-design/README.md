@@ -5,7 +5,7 @@ as reading speed, sharpness on paper or contrast.
 
 ## Skills
 
-- **subtitle-fixer**: Subtitles that overlap, run too fast or drift
+- **subtitle-fixer**: Subtitles that overlap, run too fast or drift, in any language
 - **video-size-planner**: Makes a video fit under a size limit
 - **youtube-chapters**: Chapters that YouTube accepts
 - **print-size-check**: Whether a photo is sharp enough for a print size

@@ -1,6 +1,6 @@
 ---
 name: subtitle-fixer
-description: "Checks and repairs subtitle files (SRT, VTT): overlaps, text that is too fast to read, long lines, wrong numbers, and timing that is early, late or drifting. Use for any video, or لإصلاح ملفات الترجمة ومزامنتها."
+description: "Checks and repairs subtitle files (SRT, VTT) in any language and old encoding: overlaps, text too fast to read, long lines, wrong numbers, and timing that is early, late or drifting. Use for films, courses and online videos."
 ---
 
 # Subtitle fixer
@@ -10,7 +10,8 @@ packages.
 
 ## Steps
 
-1. Look first: `python scripts/fix_srt.py film.srt`.
+1. Look first: `python scripts/fix_srt.py film.srt`. For an old file it shows a line as it was read. If that is no
+   language, try the other encodings it names, such as `--encoding koi8-r`.
 2. Repair: `python scripts/fix_srt.py film.srt -o fixed.srt`. It renumbers, removes overlaps and empty entries, gives fast
    lines more time where there is room, and breaks long lines in the middle. Write `-o fixed.vtt` for web players.
 3. Wrong timing:
@@ -20,5 +21,16 @@ packages.
 4. Whatever is still listed as too fast needs a shorter text. Offer shorter wording that keeps the meaning, and let the user
    approve it.
 
-Reading speed counts letters without Arabic or Hebrew vowel marks. The defaults, 20 characters a second and 42 a line, suit
-adults; use `--cps 15` for children.
+The limits follow the writing, for adults:
+
+| Writing | Characters a second | Characters a line |
+|---|---|---|
+| most alphabets, also Arabic and Hebrew | 20 | 42 |
+| Hindi and related | 22 | 42 |
+| Thai | 17 | 35 |
+| Korean | 12 | 16 |
+| Chinese | 9 | 16 |
+| Japanese | 7 | 16 |
+
+Vowel signs above and below letters are not counted. Change the limits with `--cps` and `--line`: 15 a second suits children in
+most languages, and film distributors ask for less in Japanese (4 a second, 13 a line).

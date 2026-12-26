@@ -1,6 +1,6 @@
 ---
 name: video-size-planner
-description: "Makes a video fit a size limit (email, WhatsApp, an upload form) by working out bitrate and resolution, and can run ffmpeg until the file really fits. Use to compress a video to 25 MB, or لتصغير حجم الفيديو."
+description: "Makes a video fit a size limit (email, messenger, an upload form) by working out bitrate and resolution, and can run ffmpeg until the file really fits. Use to compress a video to 25 MB or to send it over a slow connection."
 ---
 
 # Video size planner
@@ -9,7 +9,8 @@ description: "Makes a video fit a size limit (email, WhatsApp, an upload form) b
 
 ## Steps
 
-1. Ask for the limit and check that it is current; limits of apps change. Leave a little room below it.
+1. Ask for the limit and check that it is current; limits of apps change. Leave a little room below it. `25MB`, `25 Mo` and
+   `1,5GB` are understood.
 2. With the file here: `python scripts/video_size.py --input talk.mp4 --target 25MB --run -o small.mp4`. It converts in two
    passes, measures the result and tries again if it is too large. The original is not touched.
 3. Without the file, or without ffmpeg: `python scripts/video_size.py --length 12:30 --target 25MB` prints the settings and

@@ -28,12 +28,15 @@ def test_european_tables(run):
     _, out = run("price-list-updater/update_prices.py", "c.csv", "--change", "+10%", "-o", "new.csv", ok=1,
                  files={"c.csv": 'name;price\nShoe;49,90 €\nHat;€ 1.200\nSet;3 for 20 €\nCoat;1 200,00\n'})
     new = (run.dir / "new.csv").read_text(encoding="utf-8-sig").splitlines()
-    assert new[1:] == ["Shoe;54,89 €;49,90 €", "Hat;€ 1320;€ 1.200", "Set;3 for 20 €;3 for 20 €", "Coat;1320,00;1 200,00"] and "file: 4" in out
+    assert new[1:] == ["Shoe;54,89 €;49,90 €", "Hat;€ 1.320;€ 1.200", "Set;3 for 20 €;3 for 20 €", "Coat;1 320,00;1 200,00"] and "file: 4" in out
     _, out = run("invoice-math-check/invoice_check.py", "d.csv", "--tax", "19", "--total", "1546,76", ok=0, files={"d.csv": "description;qty;unit_price\nChair;2;49,90\nTable;1;1.200\n"})
     assert "subtotal   1,299.80" in out
     _, out = run("reorder-planner/reorder.py", "e.csv", "--stock", "f.csv", "--lead-days", "7", files={"e.csv": "date;product;quantity\n01.11.2026;Pen;3,5\n30.11.2026;Pen;3\n", "f.csv": "product;stock\nPen;10\n"})
     assert "error" not in out and "Pen" in out
-    assert "26.12.2026" in run("reorder-planner/reorder.py", "e.csv", "--lead-days", "7", ok=1, files={"e.csv": "date,product,quantity\n03/04/2026,Pen,3\n"})[1]
+    both = {"e.csv": "date,product,quantity\n03/04/2026,Pen,3\n"}
+    assert "from 2026-04-03" in run("reorder-planner/reorder.py", "e.csv", "--lead-days", "7", ok=0, files=both)[1]
+    out = run("reorder-planner/reorder.py", "e.csv", "--lead-days", "7", "--month-first", ok=0, files=both)[1]
+    assert "from 2026-03-04" in out and "could be" not in out
 
 
 def test_line_breaks_inside_cells_survive(run):

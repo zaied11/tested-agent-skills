@@ -7,10 +7,21 @@
 """
 import argparse
 import sys
-from decimal import Decimal, ROUND_HALF_UP, getcontext
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP, getcontext
 
 sys.stdout.reconfigure(encoding="utf-8")
 getcontext().prec = 40
+
+
+def number(text):
+    """7.5 and 7,5 are the same; 1,200 is refused, because it means 1.2 in one country and 1200 in the next."""
+    try:
+        t = text.replace(" ", "")
+        if t.count(",") == 1 and "." not in t and len(t) - t.index(",") != 4:
+            t = t.replace(",", ".")
+        return Decimal(t)
+    except InvalidOperation:
+        raise argparse.ArgumentTypeError(f"write {text!r} without a sign between the thousands, such as 10000 or 7.5")
 
 
 def level_payment(amount, monthly, months):
@@ -48,7 +59,7 @@ def true_rate(received, payments):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     for name, needed, default in (("amount", True, None), ("rate", True, None), ("extra", False, 0), ("fee", False, 0)):
-        p.add_argument(f"--{name}", type=Decimal, required=needed, default=Decimal(default or 0))
+        p.add_argument(f"--{name}", type=number, required=needed, default=Decimal(default or 0))
     p.add_argument("--months", type=int, required=True)
     p.add_argument("--flat", action="store_true", help="the rate is charged on the first amount for the whole term")
     p.add_argument("--decimals", type=int, default=2)

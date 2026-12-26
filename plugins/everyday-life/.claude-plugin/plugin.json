@@ -2,7 +2,7 @@
   "name": "tested-everyday-tools",
   "displayName": "Tested Everyday Tools",
   "version": "1.0.0",
-  "description": "Split shared costs, find forgotten subscriptions, plan loans, scale recipes, make calendar files, clean photos of hidden data, find duplicate files and hide private data. Offline scripts.",
+  "description": "Split shared costs, find subscriptions, explain QR codes, plan loans, scale recipes, make calendar files, clean photos, find duplicate files and hide private data, for any country. Offline.",
   "author": {
     "name": "zaied11",
     "url": "https://github.com/zaied11"
@@ -13,7 +13,7 @@
   "keywords": [
     "expenses",
     "subscriptions",
-    "loans",
+    "qr-code",
     "recipes",
     "privacy"
   ]

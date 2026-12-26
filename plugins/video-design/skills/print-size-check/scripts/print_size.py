@@ -10,8 +10,11 @@ import struct
 import sys
 
 sys.stdout.reconfigure(encoding="utf-8")
-PAPER = {"a0": (84.1, 118.9), "a1": (59.4, 84.1), "a2": (42.0, 59.4), "a3": (29.7, 42.0), "a4": (21.0, 29.7), "a5": (14.8, 21.0), "a6": (10.5, 14.8),
-         "letter": (21.59, 27.94), "legal": (21.59, 35.56), "tabloid": (27.94, 43.18)}
+PAPER = {"a0": (84.1, 118.9), "a1": (59.4, 84.1), "a2": (42.0, 59.4), "a3": (29.7, 42.0), "a4": (21.0, 29.7), "a5": (14.8, 21.0), "a6": (10.5, 14.8), "a7": (7.4, 10.5),
+         "b0": (100.0, 141.4), "b1": (70.7, 100.0), "b2": (50.0, 70.7), "b3": (35.3, 50.0), "b4": (25.0, 35.3), "b5": (17.6, 25.0), "b6": (12.5, 17.6),
+         "jis-b3": (36.4, 51.5), "jis-b4": (25.7, 36.4), "jis-b5": (18.2, 25.7), "jis-b6": (12.8, 18.2),
+         "letter": (21.59, 27.94), "legal": (21.59, 35.56), "tabloid": (27.94, 43.18), "ledger": (27.94, 43.18), "executive": (18.41, 26.67),
+         "l": (8.9, 12.7), "2l": (12.7, 17.8), "kg": (10.2, 15.2), "hagaki": (10.0, 14.8), "business-card": (8.5, 5.5), "us-business-card": (8.89, 5.08)}
 
 
 def pixels(path):
@@ -50,17 +53,17 @@ def pixels(path):
     raise ValueError("not a readable JPEG, PNG, GIF or WebP picture")
 
 
-def length(text, default="cm"):
-    m = re.fullmatch(r"(\d+(?:[.,]\d+)?)\s*(mm|cm|in)?", text.strip().lower())
+def length(text, default):
+    m = re.fullmatch(r"(\d+(?:[.,]\d+)?)\s*(mm|cm|inch(?:es)?|in|\"|″)?", text.strip().lower())
     if not m:
         sys.exit(f"error: cannot read the length {text!r}")
-    return float(m[1].replace(",", ".")) * {"mm": 0.1, "cm": 1, "in": 2.54}[m[2] or default]
+    return float(m[1].replace(",", ".")) * {"mm": 0.1, "cm": 1}.get(m[2] or default, 2.54)
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("file")
-    p.add_argument("--size", help="a4, letter, 10x15cm, 8x10in")
+    p.add_argument("--size", help="a4, letter, 10x15cm, 8x10in, 35x45mm, or " + ", ".join(list(PAPER)[8:]))
     p.add_argument("--bleed", default="0", help="extra edge that is cut off, such as 3mm")
     a = p.parse_args()
     try:
@@ -70,23 +73,26 @@ def main():
     print(f"{w} x {h} pixels ({w * h / 1e6:.1f} megapixels)")
     if not a.size:
         for dpi, use in ((300, "in the hand"), (200, "still good"), (150, "poster, seen from over a meter")):
-            print(f"{dpi} per inch, {use}: up to {w / dpi * 2.54:.1f} x {h / dpi * 2.54:.1f} cm")
+            print(f"{dpi} per inch, {use}: up to {w / dpi * 2.54:.1f} x {h / dpi * 2.54:.1f} cm ({w / dpi:.1f} x {h / dpi:.1f} in)")
         return
-    s = a.size.strip().lower()
+    s = re.sub(r"\s+", "-", a.size.strip().lower())
+    inches = bool(re.search(r"in(ch(es)?)?$|[\"″]$", s)) or s in ("letter", "legal", "tabloid", "ledger", "executive", "us-business-card")
     if s in PAPER:
         size = PAPER[s]
     else:
-        m = re.fullmatch(r"(.+?)\s*[x×*]\s*(.+?)\s*(mm|cm|in)?", s)
+        m = re.fullmatch(r"([\d.,]+)-?(?:mm|cm|in|\"|″)?-?[x×*]-?([\d.,]+)-?(mm|cm|inch(?:es)?|in|\"|″)?", s)
         if not m:
-            sys.exit("error: write the size like a4, 10x15cm or 8x10in")
-        size = tuple(length(x, m[3] or "cm") for x in m.groups()[:2])
+            sys.exit("error: write the size like a4, 10x15cm, 8x10in or 35x45mm")
+        if not m[3]:
+            sys.exit(f"error: write the unit too, {m[1]}x{m[2]}cm or {m[1]}x{m[2]}in: 4x6 is a photo in inches and a stamp in centimeters")
+        size = tuple(length(x, m[3]) for x in m.groups()[:2])
     size = sorted(size) if h >= w else sorted(size, reverse=True)
     edge = length(a.bleed, "mm")
     pw, ph = (x + 2 * edge for x in size)
     dpi = min(w / pw, h / ph) * 2.54
     cut = 1 - dpi / 2.54 * pw * dpi / 2.54 * ph / (w * h)
     verdict = ("sharp, even close up" if dpi >= 295 else "good" if dpi >= 200 else "acceptable from a distance, soft in the hand" if dpi >= 150 else "too small, it will look blurred")
-    print(f"on {size[0]:g} x {size[1]:g} cm" + (f" plus {edge * 10:g} mm on every side" if edge else "") + f": {dpi:.0f} pixels per inch, {verdict}")
+    print((f"on {size[0] / 2.54:g} x {size[1] / 2.54:g} in" if inches else f"on {size[0]:g} x {size[1]:g} cm") + (f" plus {edge * 10:g} mm on every side" if edge else "") + f": {dpi:.0f} pixels per inch, {verdict}")
     if cut > 0.005:
         side = "left and right" if w / pw > h / ph else "top and bottom"
         print(f"{cut * 100:.0f}% of the picture is cropped, at the {side}, because the shape differs")

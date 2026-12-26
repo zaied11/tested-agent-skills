@@ -1,29 +1,43 @@
 #!/usr/bin/env python3
 """Find meeting times across time zones.
 
-  python find_time.py --date 2027-03-24 --minutes 45 "Ali=Baghdad:9-17:fri,sat" "Eva=Berlin" "Sam=New York:8-16"
+  python find_time.py --date 2027-03-24 --minutes 45 "Ana=Sao Paulo" "Ravi=Mumbai:10-19:sun" "Amira=Dubai:9-17" "Sam=New York:8-16"
 
-Each person: name=city or zone[:from-to[:weekend days]]      hours like 8:30-16 are written 8.5-16
+Each person: name=city, country or zone[:from-to[:weekend days]]      hours like 8:30-16 are written 8.5-16
 """
 import argparse
+import difflib
+import re
 import sys
+import unicodedata
 from datetime import date, datetime, time, timedelta, timezone
+from pathlib import Path
 from zoneinfo import ZoneInfo, available_timezones
 
 sys.stdout.reconfigure(encoding="utf-8")
 WEEK = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 
 
+SEVERAL = "australia brazil canada mexico russia indonesia usa us unitedstates unitedstatesofamerica america drcongo democraticrepublicofthecongo georgia".split()
+plain = lambda text: re.sub(r"[\W_]+", "", unicodedata.normalize("NFKD", text).lower())  # São Paulo, Sao_Paulo and sao paulo are one
+
+
 def zone(name):
     zones = available_timezones()
     if not zones:
         sys.exit("error: no time zone data on this computer. Run: pip install tzdata")
-    want = name.strip().replace(" ", "_").lower()
-    hits = [z for z in zones if z.lower() == want] or sorted(z for z in zones if z.lower().split("/")[-1] == want and "/" in z)
-    if not hits:
-        near = sorted(z for z in zones if want[:5] in z.lower())[:5]
-        sys.exit(f"error: no time zone for {name!r}" + (f"; did you mean {', '.join(near)}?" if near else ". Name the zone, such as Asia/Riyadh"))
-    return ZoneInfo(hits[0])
+    want = plain(name)
+    if want in SEVERAL:
+        sys.exit(f"error: {name.strip()} has several time zones, or is the name of two places. Name the city, or the zone such as America/Chicago")
+    places = {plain(z.split("/")[-1]): z for z in sorted(zones, reverse=True) if "/" in z and not z.startswith(("Etc/", "US/", "SystemV/"))}
+    for line in Path(__file__).with_name("places.txt").read_text(encoding="utf-8").splitlines():
+        z, _, names = line.partition(": ")
+        places.update({plain(n): z for n in names.split()})
+    hit = next((z for z in zones if plain(z) == want), None) or places.get(want)
+    if not hit:
+        near = [f"{n} ({places[n]})" for n in difflib.get_close_matches(want, places, 3, 0.75)]
+        sys.exit(f"error: no time zone for {name.strip()!r}" + (f"; did you mean {', '.join(near)}?" if near else ". Name the zone of the nearest large city, such as Asia/Kolkata or America/Chicago"))
+    return ZoneInfo(hit)
 
 
 def person(text):
@@ -34,7 +48,7 @@ def person(text):
         weekend = [WEEK.index(x.strip().lower()[:3]) for x in (parts[2] if len(parts) > 2 else "sat,sun").split(",") if x.strip()]
         assert 0 <= low < high <= 24
     except (ValueError, AssertionError):
-        sys.exit(f"error: cannot read {text!r}. Write it like \"Ali=Baghdad:9-17:fri,sat\"")
+        sys.exit(f"error: cannot read {text!r}. Write it like \"Ravi=Mumbai:10-19:sun\"")
     return name.strip(), zone(parts[0]), low, high, weekend
 
 
@@ -63,6 +77,7 @@ def main():
     for i in range(96):
         start = first + timedelta(minutes=15 * i)
         options.append((start, [stretch(x, start, start + length) for x in team]))
+    print("time zones: " + ", ".join(f"{x[0]} {x[1].key}" for x in team) + "\n")
     show = lambda t, x: f"{x[0]} {t.astimezone(x[1]):%a %H:%M}"
     good = [s for s, off in options if not any(off)]
     if good:

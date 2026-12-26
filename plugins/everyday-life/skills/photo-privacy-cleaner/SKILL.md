@@ -1,6 +1,6 @@
 ---
 name: photo-privacy-cleaner
-description: "Shows and removes the hidden data in photos (GPS location, date, phone model, edits) without touching a pixel. Use before posting or sending JPEG, PNG or WebP photos, or for إزالة الموقع من الصور."
+description: "Shows and removes the hidden data in photos (GPS location, date, phone model, edits) without touching a pixel. Use before posting, selling or sending JPEG, PNG or WebP photos, or to see what a photo gives away."
 ---
 
 # Photo privacy cleaner

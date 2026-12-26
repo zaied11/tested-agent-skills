@@ -1,6 +1,6 @@
 ---
 name: csv-doctor
-description: "Finds what is broken in a CSV file (encoding, separator, shifted rows, mixed dates, numbers stored as text, lost zeros) and writes a clean copy. Use when an import fails or data looks odd, or لإصلاح ملف CSV."
+description: "Finds what is broken in a CSV file from any country (old encodings, separator, shifted rows, mixed dates, numbers stored as text, lost zeros) and writes a clean copy. Use when an import fails or letters and numbers look odd."
 ---
 
 # CSV doctor
@@ -10,10 +10,12 @@ description: "Finds what is broken in a CSV file (encoding, separator, shifted r
 ## Steps
 
 1. Run `python scripts/csv_doctor.py data.csv`.
-2. Explain the findings in the order they are printed: things that lose data first. Name the lines.
-3. For a clean copy run `python scripts/csv_doctor.py data.csv --fix clean.csv`. This only does what cannot change the
+2. If the file is not UTF-8, the script says which encoding it chose and shows the same words in other readings. Ask the
+   user which line shows real words, and add `--encoding` with the name beside it when it is another one.
+3. Explain the findings in the order they are printed: things that lose data first. Name the lines.
+4. For a clean copy run `python scripts/csv_doctor.py data.csv --fix clean.csv`. This only does what cannot change the
    meaning: UTF-8, commas as the separator, no spaces around values, no empty rows or columns, unique column names.
-4. Ask the user before anything else, such as choosing between 03/04 as March or April, or removing duplicate rows.
+5. Ask the user before anything else, such as choosing between 03/04 as March or April, or removing duplicate rows.
 
 Never overwrite the original, and never "repair" a value by guessing.
 
@@ -23,3 +25,8 @@ Never overwrite the original, and never "repair" a value by guessing.
   hand.
 - **numbers cut by Excel** (`1.23E+11`): the digits are gone. The user must export the data again with that column as text.
 - **starts with = + - @**: a spreadsheet may run it as a formula. Treat files from strangers with care.
+
+## Limits
+
+Old encodings of Arabic, Chinese, Cyrillic, Greek, Hebrew, Japanese, Korean, Thai, Turkish, Vietnamese and of Central and
+Western Europe are recognized by their letters. With only a few words in the file the guess can be wrong, so always show it.

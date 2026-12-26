@@ -18,7 +18,7 @@ HEIGHTS = [2160, 1440, 1080, 720, 540, 480, 360, 240]
 
 
 def size(text):
-    m = re.fullmatch(r"(\d+(?:\.\d+)?)\s*(KB|MB|GB|MIB|GIB)", text.strip().upper())
+    m = re.fullmatch(r"(\d+(?:\.\d+)?)\s*(KB|MB|GB|MIB|GIB)", text.strip().upper().replace(",", ".").replace("MO", "MB").replace("GO", "GB"))
     if not m:
         raise argparse.ArgumentTypeError("write the size like 25MB")
     return float(m[1]) * {"KB": 1e3, "MB": 1e6, "GB": 1e9, "MIB": 1 << 20, "GIB": 1 << 30}[m[2]]

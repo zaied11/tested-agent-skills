@@ -7,7 +7,9 @@
 import argparse
 import csv
 import io
+import re
 import sys
+import unicodedata
 from collections import Counter
 from decimal import Decimal, InvalidOperation
 
@@ -17,7 +19,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 def read(path):
     raw = open(path, "rb").read()
     try:
-        text = raw.decode("utf-8-sig")
+        text = unicodedata.normalize("NFC", raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig"))  # é is saved in two ways
     except UnicodeDecodeError:
         sys.exit(f"error: {path} is not UTF-8. Convert it first, for example with the csv-doctor skill")
     first = text.split("\n", 1)[0]
@@ -31,6 +33,7 @@ def same(a, b):
     a, b = (a or "").strip(), (b or "").strip()
     if a == b:
         return True
+    a, b = (x.replace(",", ".") if re.fullmatch(r"[+-]?\d+,(\d\d?|\d{4,})", x) else x for x in (a, b))  # 7,0 and 7,00 are the same number
     try:
         return Decimal(a) == Decimal(b) and not (a.lstrip("+-").startswith("0") and a.isdigit()) and not (b.startswith("0") and b.isdigit())
     except InvalidOperation:

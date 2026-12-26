@@ -1,6 +1,6 @@
 ---
 name: color-contrast-fixer
-description: "Measures whether text is readable on its background by the WCAG rules and finds the closest color that passes, keeping the hue. Use for websites, apps, slides and brand colors, or لفحص تباين الألوان وسهولة القراءة."
+description: "Measures whether text is readable on its background by the WCAG rules and finds the closest color that passes, keeping the hue. Use for websites, apps, slides, signs and brand colors, or for accessibility rules."
 ---
 
 # Color contrast fixer
@@ -17,8 +17,10 @@ description: "Measures whether text is readable on its background by the WCAG ru
    a brand color must stay.
 4. For text over a photo or a gradient, test the lightest and the darkest spot behind the letters.
 
-Needed: 4.5 for normal text, 3 for large text and controls (level AA); 7 and 4.5 for level AAA.
+Needed: 4.5 for normal text, 3 for large text and controls (level AA); 7 and 4.5 for level AAA. Laws in many countries ask
+for level AA; `--aaa` tests the stricter one.
 
 ## Limits
 
-A passing ratio is the minimum, not proof of good design. Do not use color alone to carry a meaning, such as red for errors.
+A passing ratio is the minimum, not proof of good design. Scripts with fine strokes, such as Chinese, Japanese, Arabic or
+Devanagari, need more than the minimum at small sizes. Do not use color alone to carry a meaning, such as red for errors.

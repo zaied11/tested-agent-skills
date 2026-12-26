@@ -45,15 +45,6 @@ def test_fold(a, b):
     assert fold(a) == fold(b)
 
 
-def test_zatca():
-    read = load("zatca-qr-reader/scripts/zatca_qr_read.py").read
-    sample = ("ARVCb2JzIEJhc2VtZW50IFJlY29yZHMCDzEwMDAyNTkwNjcwMDAwMwMUMjAyMi0wNC0yNVQxNTozMDowMFoECjIxMDAxMDAuOTkF"
-              "CTMxNTAxNS4xNQ==")
-    assert read(sample) == [(1, "Bobs Basement Records"), (2, "100025906700003"), (3, "2022-04-25T15:30:00Z"),
-                            (4, "2100100.99"), (5, "315015.15")]
-    assert [read(x) for x in ("", "مرحبا", "aGVsbG8=", sample[:40])] == [None] * 4
-
-
 def test_pilot():
     pilot = load("pilot-size-planner/scripts/pilot_size.py")
     assert [pilot.people_needed(0.90, m) for m in range(4)] == [29, 46, 61, 76]

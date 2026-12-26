@@ -1,6 +1,6 @@
 ---
 name: env-file-check
-description: "Compares .env with .env.example and with the settings the code really reads: missing, unused, empty or placeholder values, and secrets tracked by git. Use when an app fails on another computer, or لفحص ملفات env."
+description: "Compares .env with .env.example and with the settings the code really reads: missing, unused, empty or placeholder values, and secrets tracked by git. Use when an app fails on another computer or before a deploy."
 ---
 
 # Env file check

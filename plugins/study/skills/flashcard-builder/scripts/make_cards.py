@@ -11,22 +11,32 @@ import csv
 import io
 import re
 import sys
+import unicodedata
 
 sys.stdout.reconfigure(encoding="utf-8")
-key = lambda s: re.sub(r"[\W_]+", " ", s.lower()).strip()
+MARKS = "".join(c for c in map(chr, range(0x300, 0x1E950)) if unicodedata.category(c)[0] == "M") + "\u200c\u200d"  # vowel signs, which \w leaves out
+YES_NO = set("""yes no true false نعم لا صح خطأ صحيح ja nein wahr falsch richtig oui non vrai faux sí si verdadero falso sim não verdadeiro sì vero nee waar onwaar tak nie prawda fałsz
+да нет верно неверно правда ложь так ні evet hayır doğru yanlış ya tidak bukan benar salah có không đúng sai हाँ हां नहीं सही गलत ग़लत হ্যাঁ না সত্য মিথ্যা بله خیر درست غلط نادرست ہاں نہیں
+כן לא נכון ναι όχι σωστό λάθος 是 不是 对 错 對 錯 正确 错误 はい いいえ 正しい 네 예 아니요 아니오 맞다 틀리다 ใช่ ไม่ใช่ ถูก ผิด ndiyo hapana oo hindi igen nem igaz hamis ano ne da nu kyllä ei nej nei""".split())
+key = lambda s: re.sub(rf"[^\w{MARKS}]+|_", " ", unicodedata.normalize("NFC", s).casefold()).strip()
+
+
+def length(text):
+    """About how many words. Chinese, Japanese, Thai, Khmer, Lao and Burmese do not separate them."""
+    return len(text.split()) + len(re.findall("[\u3040-\u30ff\u3400-\u9fff]", text)) // 2 + len(re.findall("[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff]", text)) // 5
 
 
 def read(path):
     text = open(path, encoding="utf-8-sig").read()
     if path.lower().endswith(".csv"):
-        rows = list(csv.DictReader(io.StringIO(text, newline="")))
+        rows = list(csv.DictReader(io.StringIO(text, newline=""), delimiter=max(",;\t", key=text.split("\n", 1)[0].count), restval=""))
         if not rows or not {"front", "back"} <= set(rows[0]):
             sys.exit("error: the CSV needs the columns front and back (tags is optional)")
         return [(n, (r["front"] or "").strip(), (r["back"] or "").strip(), (r.get("tags") or "").strip()) for n, r in enumerate(rows, 2)]
     cards = []
     for n, line in enumerate(text.splitlines(), 1):
         if line.strip() and not line.startswith("#"):
-            parts = [x.strip() for x in line.split("|")] + ["", ""]
+            parts = [x.strip() for x in re.split("[|｜]", line)] + ["", ""]
             cards.append((n, parts[0], parts[1], parts[2]))
     return cards
 
@@ -51,14 +61,14 @@ def main():
             broken.append(f"line {n}: same question as line {seen[k][0]}" + ("" if same else " with a different answer"))
             continue
         seen[k] = (n, back)
-        good.append((front, back, " ".join(re.split(r"[,;\s]+", tags))))
-        words = len(back.split())
-        items = len(re.split(r"[;\n]|,(?!\d)|،", back))
+        good.append((front, back, " ".join(filter(None, re.split(r"[,;،؛、，；\s]+", tags)))))
+        words = length(back)
+        items = len(re.split(r"[;؛；\n]|,(?!\d)|[،、，]", back))
         if items > 3:
             weak.append(f"line {n}: the answer lists {items} things; make a card for each")
         elif words > 20:
             weak.append(f"line {n}: the answer has {words} words; split it")
-        if re.fullmatch(r"(yes|no|true|false|نعم|لا|ja|nein|oui|non)\W*", back, re.I):
+        if key(back) in YES_NO:
             weak.append(f"line {n}: the answer is only '{back}'; ask for the fact itself")
     if a.both_ways:
         good += [(b, f, t) for f, b, t in good]
