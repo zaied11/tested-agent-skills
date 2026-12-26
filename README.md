@@ -8,14 +8,14 @@
 
 [الصفحة بالعربية وحدها](README.ar.md)
 
-- **Your files as they are.** Excel, OpenDocument, Word, web pages, e-books, PDF and CSV in old encodings, with dates and numbers written the way your country writes them. Where a skill changes a Word or Excel file, its fonts and colors stay.
+- **Your files as they are.** Excel, OpenDocument, Word, web pages, e-books, PDF and CSV in old encodings, with dates and numbers written the way your country writes them. When a skill changes a Word file, its fonts and tables stay, and an Excel price list keeps its colors and formulas.
 - **Tested.** Every command in the instructions is run by the tests exactly as it is written.
 - **Private.** The programs make no network calls and write results to new files.
 - **Simple.** They need Python 3.9 or later; the few extra needs, such as a reader for PDF or old .xls files, are named when they come up.
 
 <!-- -->
 
-- **ملفاتك كما هي.** Excel وOpenDocument وWord وصفحات الويب والكتب الإلكترونية وPDF وCSV بترميزات قديمة، بتواريخ وأرقام مكتوبة بطريقة بلدك. وعندما تعدّل مهارة ملف Word أو Excel تبقى خطوطه وألوانه.
+- **ملفاتك كما هي.** Excel وOpenDocument وWord وصفحات الويب والكتب الإلكترونية وPDF وCSV بترميزات قديمة، بتواريخ وأرقام مكتوبة بطريقة بلدك. وعندما تعدّل مهارة ملف Word تبقى خطوطه وجداوله، وتبقى قائمة الأسعار في Excel بألوانها ومعادلاتها.
 - **مُختبَرة.** كل أمر في التعليمات تشغّله الاختبارات كما هو مكتوب.
 - **تحفظ خصوصيتك.** البرامج لا تتصل بالإنترنت، وتكتب النتيجة في ملف جديد.
 - **بسيطة.** تحتاج إلى Python 3.9 أو أحدث، والاحتياجات القليلة الأخرى، مثل قارئ PDF أو ملفات xls القديمة، تُذكر عند الحاجة إليها.
