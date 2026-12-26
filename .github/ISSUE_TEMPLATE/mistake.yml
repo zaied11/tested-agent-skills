@@ -1,0 +1,41 @@
+name: Something is wrong · نتيجة خاطئة
+description: A skill gave a wrong result, or does not work in your country or language
+title: "Wrong: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write in any language. This page is public: leave out names, account numbers, passwords and other private data. To report a security problem, write only that you found one.
+
+        اكتب بأي لغة. هذه الصفحة عامة، فلا تكتب أسماء ولا أرقام حسابات ولا كلمات مرور. وإذا وجدت ثغرة أمنية فاكتب أنك وجدتها دون تفاصيل.
+  - type: input
+    id: skill
+    attributes:
+      label: Skill · المهارة
+      placeholder: qr-code-explainer
+    validations:
+      required: true
+  - type: input
+    id: place
+    attributes:
+      label: Country and language · البلد واللغة
+      placeholder: Brazil, Portuguese
+  - type: textarea
+    id: asked
+    attributes:
+      label: What did you ask or give it? · ماذا طلبت أو أعطيت؟
+      description: An invented example that shows the same mistake is best. يكفي مثال مخترع يظهر الخطأ نفسه.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What came out, and what should have come out? · ماذا ظهر، وما الصحيح؟
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where did you use it? · أين استخدمتها؟
+      placeholder: Claude app, Claude Code, another agent

@@ -19,7 +19,9 @@ def test_every_skill_is_listed():
 def test_plugins():
     market = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
     listed = {p["source"]: p for p in market["plugins"]}
-    assert sorted(listed) == [f"./plugins/{p.name}" for p in PLUGINS] and len(PLUGINS) == 8
+    assert sorted(listed) == ["./directory/world", *(f"./plugins/{p.name}" for p in PLUGINS)] and len(PLUGINS) == 8
+    world = json.loads((ROOT / "directory" / "world" / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    assert (world["name"], world["description"]) == (listed["./directory/world"]["name"], listed["./directory/world"]["description"])
     for p in PLUGINS:
         about = json.loads((p / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
         readme = (p / "README.md").read_text(encoding="utf-8")
@@ -35,7 +37,9 @@ def test_downloads_are_up_to_date():
     spec = importlib.util.spec_from_file_location("make_zips", ROOT / "make_zips.py")
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
-    assert sorted(p.stem for p in (ROOT / "downloads").glob("*.zip")) == list(SKILLS)
-    for n, folder in SKILLS.items():
+    packages = m.packages()
+    assert sorted(p.stem for p in (ROOT / "downloads").glob("*.zip")) == sorted(packages) == sorted([*SKILLS, "country-by-country"])
+    for n, files in packages.items():
         with zipfile.ZipFile(ROOT / "downloads" / f"{n}.zip") as z:
-            assert {x: z.read(x) for x in z.namelist()} == {k: v.read_bytes() for k, v in m.contents(folder).items()}, "run: python make_zips.py"
+            assert {x: z.read(x) for x in z.namelist()} == {k: v.read_bytes() for k, v in files.items()}, "run: python make_zips.py"
+            assert all(x.startswith(f"{n}/") for x in z.namelist())

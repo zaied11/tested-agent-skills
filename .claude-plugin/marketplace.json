@@ -3,7 +3,7 @@
   "owner": {
     "name": "zaied11"
   },
-  "description": "50 free skills, each with a small tested program.",
+  "description": "50 free skills, each with a small tested program, and a text edition for every country.",
   "plugins": [
     {
       "name": "tested-everyday-tools",
@@ -44,6 +44,11 @@
       "name": "tested-arabic-tools",
       "source": "./plugins/arabic",
       "description": "Amounts in Arabic words (tafqeet), Hijri dates, clean Arabic punctuation, plural checks for app translations and Arabic search. Offline scripts, no account."
+    },
+    {
+      "name": "country-by-country",
+      "source": "./directory/world",
+      "description": "What changes from one country to the next: time zones, numbers and dates, recipe measures, paper and photo sizes, bank details, QR payment codes and subtitles. Tables and worked examples as plain text."
     }
   ]
 }

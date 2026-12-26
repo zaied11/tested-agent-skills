@@ -1,0 +1,24 @@
+name: An idea · فكرة
+description: A skill you miss, or a country, language or format that an existing skill should know
+title: "Idea: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write in any language. This page is public, so leave out private data. · اكتب بأي لغة. هذه الصفحة عامة، فلا تكتب بيانات خاصة.
+  - type: textarea
+    id: task
+    attributes:
+      label: Which task takes you time, or where does an AI often slip? · ما المهمة التي تأخذ وقتك، أو أين يخطئ الذكاء الاصطناعي عادة؟
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: An example of what goes in and what should come out · مثال لما تعطيه ولما تنتظره
+  - type: input
+    id: place
+    attributes:
+      label: Country and language · البلد واللغة
+      placeholder: Japan, Japanese

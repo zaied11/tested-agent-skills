@@ -36,6 +36,10 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 - «وجدت رمز QR على عداد الموقف. ماذا فيه قبل أن أدفع؟»
 - «اكتب مبلغ 1,250,000 دينار بالحروف.»
 
+**بلا برامج:** إضافة [Country by Country](directory/world/README.md) سبع مهارات أخرى كلها نصوص: التوقيت، والأرقام والتواريخ، ومقادير
+الوصفات، ومقاسات الورق والصور، والبيانات البنكية، ورموز QR، وأطوال ترجمة الأفلام، مع جداول لكل البلدان. تعمل أيضًا حيث لا
+يستطيع Claude تشغيل برنامج. [نزّل ملف ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/country-by-country.zip) وارفعه بالطريقة نفسها.
+
 ## المهارات
 
 اضغط اسم القسم ليفتح شرح مهاراته.
@@ -532,6 +536,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 ## الرخصة
 
-رخصة MIT. جدول الآيبان مأخوذ من schwifty وجدول التاريخ الهجري من hijridate، وكلاهما برخصة MIT.
+رخصة MIT. جدول الآيبان مأخوذ من schwifty وجدول التاريخ الهجري من hijridate، وكلاهما برخصة MIT. وجدول الأرقام والتواريخ في الإضافة
+النصية مأخوذ من Unicode CLDR برخصة Unicode.
 
 هذا عمل مستقل، ولا علاقة له بشركة Anthropic أو Google أو أي شركة أو جهة أخرى مذكورة هنا.

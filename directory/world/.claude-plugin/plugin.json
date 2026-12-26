@@ -1,0 +1,24 @@
+{
+  "name": "country-by-country",
+  "displayName": "Country by Country",
+  "version": "1.0.0",
+  "description": "What changes from one country to the next: time zones, numbers and dates, recipe measures, paper and photo sizes, bank details, QR payment codes and subtitles. Tables and worked examples as plain text.",
+  "author": {
+    "name": "zaied11",
+    "url": "https://github.com/zaied11"
+  },
+  "homepage": "https://github.com/zaied11/tested-agent-skills/tree/main/directory/world",
+  "repository": "https://github.com/zaied11/tested-agent-skills",
+  "documentationUrl": "https://github.com/zaied11/tested-agent-skills/blob/main/directory/world/README.md",
+  "supportUrl": "https://github.com/zaied11/tested-agent-skills/issues",
+  "privacyPolicyUrl": "https://github.com/zaied11/tested-agent-skills/blob/main/directory/world/PRIVACY.md",
+  "license": "MIT",
+  "keywords": [
+    "time-zones",
+    "localization",
+    "recipes",
+    "iban",
+    "qr-code",
+    "subtitles"
+  ]
+}

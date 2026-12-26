@@ -106,6 +106,10 @@ Take only what you will use, then ask in your own words, in any language.
 
 خذ ما ستستعمله فقط، ثم اطلب بكلماتك العادية وبأي لغة.
 
+**Without programs:** [Country by Country](directory/world/README.md) is seven more skills that are only text: time zones, numbers and dates, recipe measures, paper and photo sizes, bank details, QR codes and subtitle lengths, with tables for every country. They also work where Claude cannot run a program. [ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/country-by-country.zip) · `/plugin install country-by-country@tested-agent-skills`
+
+**بلا برامج:** إضافة [Country by Country](directory/world/README.md) سبع مهارات أخرى كلها نصوص: التوقيت، والأرقام والتواريخ، ومقادير الوصفات، ومقاسات الورق والصور، والبيانات البنكية، ورموز QR، وأطوال ترجمة الأفلام، مع جداول لكل البلدان. تعمل أيضًا حيث لا يستطيع Claude تشغيل برنامج. [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/country-by-country.zip)
+
 ## The 50 skills · المهارات الخمسون
 
 Tap a section name to open it.
@@ -808,6 +812,6 @@ A program can still have a mistake, and an AI can still use it in the wrong way.
 
 ## License · الرخصة
 
-MIT. The IBAN table comes from schwifty and the Hijri table from hijridate, both under the MIT license. This is independent work. It is not affiliated with Anthropic, Google or any other company or authority named here.
+MIT. The IBAN table comes from schwifty and the Hijri table from hijridate, both under the MIT license. The table of numbers and dates in the text edition comes from Unicode CLDR, under the Unicode license. This is independent work. It is not affiliated with Anthropic, Google or any other company or authority named here.
 
-رخصة MIT. جدول الآيبان من schwifty وجدول التاريخ الهجري من hijridate، وكلاهما برخصة MIT. هذا عمل مستقل، ولا علاقة له بأي شركة أو جهة مذكورة هنا.
+رخصة MIT. جدول الآيبان من schwifty وجدول التاريخ الهجري من hijridate، وكلاهما برخصة MIT. وجدول الأرقام والتواريخ في الإضافة النصية من Unicode CLDR برخصة Unicode. هذا عمل مستقل، ولا علاقة له بأي شركة أو جهة مذكورة هنا.
