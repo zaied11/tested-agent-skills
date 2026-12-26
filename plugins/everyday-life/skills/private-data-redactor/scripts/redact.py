@@ -78,8 +78,8 @@ ID = "|".join((  # numbers of persons in the form their country prints them
 PATTERNS = [
     ("KEY", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----.*?-----END [A-Z ]*PRIVATE KEY-----|" + LEFT + r"(?:(?:sk|rk|pk)[-_][\w-]{20,}|gh[pousr]_[0-9A-Za-z]{30,}"
                        r"|github_pat_\w{30,}|AKIA[0-9A-Z]{16}|AIza[\w-]{35}|xox[abprs]-[\w-]{10,}|eyJ[\w-]{10,}\.[\w-]{10,}\.[\w-]{5,})", re.S), None),
-    ("EMAIL", re.compile(r"[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+"), None),
-    ("EMAIL", re.compile(r"[\w.+%-]+@[\w-]+(?:\.[\w-]+)+"), None),
+    ("EMAIL", re.compile(r"[A-Za-z0-9._%+'-]{1,64}@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+"), None),
+    ("EMAIL", re.compile(r"[\w.+%-]{1,64}@[\w-]+(?:\.[\w-]+)+"), None),
     ("IBAN", re.compile(LEFT + r"[A-Z]{2}\d{2}(?: ?[A-Z0-9]){11,30}" + RIGHT), iban_end),
     ("ID", re.compile(LEFT + f"(?:{ID})" + RIGHT), lambda s: not date_like(s) and len(s)),
     ("CARD", re.compile(r"(?<![0-9A-Za-z_+])\d(?:[ -]?\d){12,18}" + RIGHT), lambda s: luhn(s) and len(s)),

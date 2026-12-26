@@ -3,32 +3,32 @@
   "owner": {
     "name": "zaied11"
   },
-  "description": "50 free skills, each with a small tested program, and a text edition for every country.",
+  "description": "55 free skills, each with a small tested program, and a text edition for every country.",
   "plugins": [
     {
       "name": "tested-everyday-tools",
       "source": "./plugins/everyday-life",
-      "description": "Split shared costs, find subscriptions, explain QR codes, plan loans, scale recipes, make calendar files, clean photos, find duplicate files and hide private data, for any country. Offline."
+      "description": "Split shared costs, sort spending, find subscriptions, explain QR codes, plan loans, scale recipes, make calendar files, clean photos, find duplicate files and hide private data. Offline."
     },
     {
       "name": "tested-shop-tools",
       "source": "./plugins/small-shop",
-      "description": "Break-even and discounts, invoice arithmetic, price lists with clean rounding, reorder points, fair shift plans, SMS length and bank number checks for small shops anywhere. Offline scripts."
+      "description": "Invoices in 35 languages, invoice checks, break-even, price lists with clean rounding, reorder points, fair shift plans, SMS length and bank number checks for small shops anywhere. Offline."
     },
     {
       "name": "tested-study-tools",
       "source": "./plugins/study",
-      "description": "Flashcards for Anki, study plans with reviews, vocabulary from films in about 50 languages, self-marking quiz pages, citation checks and sample sizes for user tests. Offline scripts."
+      "description": "Flashcards for Anki or your phone, study plans for several exams, vocabulary from films and books in about 50 languages, self-marking quizzes, citation checks and sample sizes. Offline."
     },
     {
       "name": "tested-office-tools",
       "source": "./plugins/office",
-      "description": "Meeting times between cities, working days with the weekend and holidays of any country, weighted decisions, CV and job ad comparison, and A/B test verdicts. Offline scripts, no account."
+      "description": "Timesheets with overtime and pay, letters to many people from one table, meeting times, working days of any country, weighted decisions, CV and job ad comparison, and A/B tests. Offline."
     },
     {
       "name": "tested-table-tools",
       "source": "./plugins/tables",
-      "description": "Find what breaks a CSV import, also in old encodings, and write a clean copy, compare two versions of a table cell by cell, and find broken links in Markdown files. Offline."
+      "description": "Repair a broken CSV or Excel table, compare two versions cell by cell, match two lists with names written differently, and find broken links in Markdown files. Offline."
     },
     {
       "name": "tested-video-design-tools",

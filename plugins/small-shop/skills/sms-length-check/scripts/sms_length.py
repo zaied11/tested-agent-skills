@@ -67,6 +67,8 @@ def campaign(text, path, price, out):
         blank += [n] * any(not r[names[key(w)]] for w in wanted)
         words = unicodedata.normalize("NFC", re.sub(r"\{([^{}\n]{1,60})\}", lambda m: r[names[key(m[1])]], text))
         made.append((n, r, words, parts(words)))
+    if not made:
+        sys.exit("error: the table has a header but no rows")
     count, total = Counter(p[2] for *_, p in made), sum(p[2] for *_, p in made)
     print(f"{len(made)} messages, {total} parts" + (f", {total * price:,.2f}" if price else ""))
     print("; ".join(f"{k} part{'s' if k > 1 else ''}: {c} messages" for k, c in sorted(count.items())))

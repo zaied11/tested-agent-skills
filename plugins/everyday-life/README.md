@@ -6,6 +6,7 @@ or recipe and a small program does the part that has to be exact, down to the la
 ## Skills
 
 - **shared-expenses-settler**: Who pays whom after a trip, with the fewest transfers
+- **spending-summary**: Where the money went, by category and month, from any bank statement
 - **recurring-charges-finder**: Subscriptions and repeating charges in a bank statement from any country
 - **qr-code-explainer**: What is inside a QR code before you open it, sign in or pay
 - **loan-planner**: Payments, total interest, and the true rate behind a flat rate
@@ -13,11 +14,12 @@ or recipe and a small program does the part that has to be exact, down to the la
 - **calendar-file-maker**: Turns a list of dates into a file for any calendar
 - **photo-privacy-cleaner**: Removes the location and other hidden data from photos
 - **duplicate-file-finder**: Identical files under different names, and the space they waste
-- **private-data-redactor**: Hides names, numbers and emails in any language before you share a text, and can put them back
+- **private-data-redactor**: Private data hidden in a text, Word file or table before you share it
 
 ## Try asking
 
 - "Here is what everyone paid on the trip. Who owes whom?"
+- "Here are six months of my account. Where does my money go?"
 - "Look through this bank statement and list everything I pay every month."
 - "This QR code was on a parking meter. What is in it before I pay?"
 - "Remove the location from these photos before I post them."
@@ -29,7 +31,7 @@ runs the program and explains the result. You can read all of it: nothing is com
 
 ## What it runs, sends and stores
 
-- It runs its own Python programs. They need Python 3.9 or later and no packages, unless it says so below.
+- It runs its own Python programs, and `pdftotext` for a PDF if that is installed. They need Python 3.9 or later and no packages, unless it says so below.
 - It sends nothing. The programs make no network connections, and nothing is collected.
 - It reads only the files you name, and writes a new file only when the task needs one. Your original stays as it is.
 - `qr-code-explainer` needs `pip install opencv-python-headless` to read a photo of a code. For the text of a code it needs nothing.
@@ -43,7 +45,8 @@ runs the program and explains the result. You can read all of it: nothing is com
 ## If something goes wrong
 
 - `python` is not found: use `python3`, or install Python 3.9 or later.
-- "The file is not UTF-8 text": save it again as UTF-8. In Excel choose CSV UTF-8.
+- Letters look wrong in a result: the file is in an old encoding that was guessed wrong. Save it as .xlsx or as CSV UTF-8.
+- A PDF needs `pdftotext` or `pip install pypdf`, an old .xls file `pip install xlrd`. The programs say so when it comes up.
 - On Windows, calendar files need `pip install tzdata` once, because Windows has no time zone data for Python.
 - Anything else: [open an issue](https://github.com/zaied11/tested-agent-skills/issues/new) and paste the message. Leave out private data. To report a security
   problem, write only that you found one, and you will get a private way to send the details.

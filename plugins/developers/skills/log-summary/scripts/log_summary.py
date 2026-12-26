@@ -24,7 +24,7 @@ MASKS = [(re.compile(rx), to) for rx, to in (
     (r"\x1b\[[0-9;]*m", ""),
     (r"\d{4}[-/]\d\d[-/]\d\d[T ]\d\d:\d\d:\d\d(?:[.,]\d+)?(?:Z|[+-]\d\d:?\d\d)?|\d\d/[A-Z][a-z]{2}/\d{4}:\d\d:\d\d:\d\d(?: [+-]\d{4})?|\b[A-Z][a-z]{2} [ \d]\d \d\d:\d\d:\d\d", ""),
     (r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b", "<id>"),
-    (r"[\w.+-]+@[\w-]+\.[\w.-]+", "<email>"),
+    (r"[\w.+-]{1,64}@[\w-]+\.[\w.-]+", "<email>"),
     (r"\b\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?\b", "<ip>"),
     (r"\beyJ[\w-]+\.[\w-]+\.[\w-]*|\b(?=[0-9a-zA-Z_-]*\d)(?=[0-9a-zA-Z_-]*[a-zA-Z])[0-9a-zA-Z_-]{20,}\b", "<token>"),
     (r"\b0x[0-9a-fA-F]+\b|\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,}\b", "<hex>"),
@@ -85,6 +85,7 @@ def when(line):
 
 
 def shape(line):
+    line = line[:2000]  # some lines hold a whole picture as text
     for rx, to in MASKS:
         line = rx.sub(to, line)
     return line.strip(" -|[]:")[:300]

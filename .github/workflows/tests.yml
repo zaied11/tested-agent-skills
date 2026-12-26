@@ -25,6 +25,6 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
-          python -m pip install -q pytest babel==2.19.0 tzdata==2026.6 jdatetime opencv-python-headless
+          python -m pip install -q pytest babel==2.19.0 tzdata==2026.6 jdatetime openpyxl opencv-python-headless
       - name: Run every program, every command in the instructions, and the checks of the tables
         run: python -m pytest -q

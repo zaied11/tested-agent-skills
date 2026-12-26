@@ -20,7 +20,7 @@ from files import edit_word, read
 
 AR = "\u0621-\u063a\u0641-\u064a\u066e-\u06d3\u06d5\u06fa-\u06fc"
 MARK = "\u064b-\u065f\u0670\u06d6-\u06ed"
-KEEP = re.compile(r"`[^`\n]*`|(?:https?://|www\.)[^\s\u0600-\u06ff]+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|<[^>\n]+>|\{[^}\n]*\}"
+KEEP = re.compile(r"`[^`\n]*`|(?:https?://|www\.)[^\s\u0600-\u06ff]+|[\w.+-]{1,64}@[\w-]+(?:\.[\w-]+)+|<[^>\n]+>|\{[^}\n]*\}"
                   rf"|(?<![{AR}{MARK}\ufb50-\ufefc])[وف]?(?:ال|لل|بال|كال|[لبك])\u0640(?=[ \u00a0]?[A-Za-z0-9٠-٩«\"(])")  # as in لـ Claude
 WEST, EAST, PERSIAN = "0123456789", "٠١٢٣٤٥٦٧٨٩", "۰۱۲۳۴۵۶۷۸۹"
 RULES = [

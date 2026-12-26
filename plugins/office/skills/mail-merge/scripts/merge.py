@@ -124,6 +124,8 @@ def main():
         sys.exit(f"error: the table has no column {', '.join(unknown)}. It has: {', '.join(rows.columns)}")
     tidy = (lambda v: v[:-1] if re.fullmatch(r"-?\d{1,3}\.\d{3}0", v) else v) if not rows.mark else (lambda v: v)  # files.py writes 1.234 from Excel as 1.2340, so that it is not read as 1234
     data = [(n, {c: tidy(v) for c, v in r.items()}) for n, r in rows if any(r.values())]
+    if not data:
+        sys.exit("error: the table has a header but no rows")
     one = parts and a.out.lower().endswith(".docx")
     if one and len(data) > 1 and any(PLACE.search(re.sub("<[^>]+>", "", t)) for n, t in pages.items() if n != "word/document.xml"):
         sys.exit("error: the header, footer or a footnote holds a place that differs for each row, and one file can have only one header. Write a folder: -o letters")

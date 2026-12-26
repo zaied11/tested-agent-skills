@@ -82,17 +82,18 @@ def guesses(raw):
 
 def decode(raw, encoding=None):
     """(text, encoding, [(encoding, first line with special letters) of other readings])"""
+    clean = lambda t: t.replace("\0", "")  # damaged files; older versions of Python stop at this sign
     if encoding or raw[:2] in (b"\xff\xfe", b"\xfe\xff"):
         try:
-            return raw.decode(encoding or "utf-16"), encoding or "utf-16", []
+            return clean(raw.decode(encoding or "utf-16")), encoding or "utf-16", []
         except (UnicodeDecodeError, LookupError):
             sys.exit(f"error: the file cannot be read as {encoding or 'utf-16'}")
     try:
-        return raw.decode("utf-8-sig"), "utf-8", []
+        return clean(raw.decode("utf-8-sig")), "utf-8", []
     except UnicodeDecodeError:
         found = guesses(raw) or [(0, "cp1252", raw.decode("cp1252", errors="replace"))]
         show = lambda t: next((x.strip()[:70] for x in t.splitlines() if not x.isascii()), "")
-        return found[0][2], found[0][1], [(e, show(t)) for _, e, t in found[:5]]
+        return clean(found[0][2]), found[0][1], [(e, show(t)) for _, e, t in found[:5]]
 
 
 def note(text):

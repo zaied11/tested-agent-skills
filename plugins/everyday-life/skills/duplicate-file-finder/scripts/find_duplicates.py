@@ -78,7 +78,10 @@ def move(groups, target, roots):
 
 def undo(path):
     back = 0
-    for _, r in table(path, need=("was at",)):
+    rows = table(path, need=("was at",))
+    if not {"was at", "is now at"} <= set(rows.columns):
+        sys.exit(f"error: {path} is not the file moved.csv that --move-to writes")
+    for _, r in rows:
         if os.path.exists(r["is now at"]) and not os.path.exists(r["was at"]):
             os.makedirs(os.path.dirname(r["was at"]), exist_ok=True)
             shutil.move(r["is now at"], r["was at"])

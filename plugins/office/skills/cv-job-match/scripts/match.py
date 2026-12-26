@@ -49,7 +49,7 @@ JOINED = [("Japanese", "[\u3040-\u30ff]", "janome"), ("Chinese", "[\u3400-\u9fff
 def form(path, text):
     """What the programs of employers often lose or cannot find in this CV."""
     kind, z, _ = load(path)
-    out, mail, phone = [], re.compile(r"[\w.+%-]+@[\w-]+\.\w"), re.compile(r"\+?\(?\d(?:[ ().\-/]{0,2}\d){7,14}")
+    out, mail, phone = [], re.compile(r"[\w.+%-]{1,64}@[\w-]+\.\w"), re.compile(r"\+?\(?\d(?:[ ().\-/]{0,2}\d){7,14}")
     if kind == "docx":
         xml = z.read("word/document.xml").decode("utf-8", "replace")
         body = re.sub(r"<[^>]+>", "", xml.replace("</w:p>", "\n"))

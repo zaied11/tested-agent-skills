@@ -28,7 +28,7 @@ runs the program and explains the result. You can read all of it: nothing is com
 
 ## What it runs, sends and stores
 
-- It runs its own Python programs. They need Python 3.9 or later and no packages, unless it says so below.
+- It runs its own Python programs, and `pdftotext` for a PDF if that is installed. They need Python 3.9 or later and no packages, unless it says so below.
 - It sends nothing. The programs make no network connections, and nothing is collected.
 - It reads only the files you name, and writes a new file only when the task needs one. Your original stays as it is.
 - `env-file-check` runs `git ls-files` to see whether a secret file is tracked. It prints names, never values.
@@ -38,7 +38,8 @@ runs the program and explains the result. You can read all of it: nothing is com
 ## If something goes wrong
 
 - `python` is not found: use `python3`, or install Python 3.9 or later.
-- "The file is not UTF-8 text": save it again as UTF-8. In Excel choose CSV UTF-8.
+- Letters look wrong in a result: the file is in an old encoding that was guessed wrong. Save it as .xlsx or as CSV UTF-8.
+- A PDF needs `pdftotext` or `pip install pypdf`, an old .xls file `pip install xlrd`. The programs say so when it comes up.
 - On Windows, cron need `pip install tzdata` once, because Windows has no time zone data for Python.
 - Anything else: [open an issue](https://github.com/zaied11/tested-agent-skills/issues/new) and paste the message. Leave out private data. To report a security
   problem, write only that you found one, and you will get a private way to send the details.

@@ -1,8 +1,8 @@
 {
   "name": "tested-shop-tools",
   "displayName": "Tested Shop Tools",
-  "version": "1.1.0",
-  "description": "Break-even and discounts, invoice arithmetic, price lists with clean rounding, reorder points, fair shift plans, SMS length and bank number checks for small shops anywhere. Offline scripts.",
+  "version": "1.2.0",
+  "description": "Invoices in 35 languages, invoice checks, break-even, price lists with clean rounding, reorder points, fair shift plans, SMS length and bank number checks for small shops anywhere. Offline.",
   "author": {
     "name": "zaied11",
     "url": "https://github.com/zaied11"

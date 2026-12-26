@@ -1,8 +1,8 @@
 {
   "name": "tested-study-tools",
   "displayName": "Tested Study Tools",
-  "version": "1.1.0",
-  "description": "Flashcards for Anki, study plans with reviews, vocabulary from films in about 50 languages, self-marking quiz pages, citation checks and sample sizes for user tests. Offline scripts.",
+  "version": "1.2.0",
+  "description": "Flashcards for Anki or your phone, study plans for several exams, vocabulary from films and books in about 50 languages, self-marking quizzes, citation checks and sample sizes. Offline.",
   "author": {
     "name": "zaied11",
     "url": "https://github.com/zaied11"

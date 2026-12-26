@@ -1,6 +1,6 @@
 """Compare the scripts with well-known libraries on random cases. Not needed for normal use.
 
-  pip install numpy scipy numpy-financial pillow icalendar recurring-ical-events tzdata croniter schwifty hijridate statsmodels wcag-contrast-ratio num2words
+  pip install numpy scipy numpy-financial pillow icalendar recurring-ical-events openpyxl tzdata croniter schwifty hijridate statsmodels wcag-contrast-ratio num2words
   python tests/compare_with_libraries.py
 """
 import csv
@@ -195,9 +195,36 @@ def calendars():
     return "calendar-file-maker", "icalendar", n, "appointments in 8 time zones", bad
 
 
+def excel():
+    """Workbooks written by openpyxl and read by shared/files.py, and the other way round."""
+    import openpyxl
+    from conftest import load as shared
+    files, rng, n, bad = shared("shared/files.py"), random.Random(11), 0, 0
+    with tempfile.TemporaryDirectory() as folder:
+        for k in range(12):
+            rows = []
+            for _ in range(80):
+                rows.append([rng.choice((None, "Zoë 漢字 شاي", "007", "a\nb", True, rng.randrange(-10 ** 9, 10 ** 9), rng.randrange(1, 10 ** 7) / 1000, date(1901, 3, 1) + timedelta(rng.randrange(70000)), datetime(2026, 1, 1) + timedelta(minutes=rng.randrange(10 ** 6)))) for _ in range(12)])
+            book = openpyxl.Workbook()
+            for r in rows:
+                book.active.append(r)
+            book.save(f"{folder}/{k}.xlsx")
+            got = {line: cells for line, cells in files.rows(f"{folder}/{k}.xlsx")}
+            for y, r in enumerate(rows, 1):
+                for x, v in enumerate(r):
+                    want = "" if v is None else str(v).upper() if v is True else files.plain(repr(v)) if isinstance(v, (int, float)) else (f"{v:%Y-%m-%d %H:%M}".replace(" 00:00", "") if isinstance(v, datetime) else str(v))
+                    n, bad = n + 1, bad + (([*got.get(y, []), *[""] * 12][x]) != want)
+            files.save(f"{folder}/w.xlsx", [[f"c{i}" for i in range(12)], *[["" if v is True else v for v in r] for r in rows]])
+            for r, there in zip(rows, openpyxl.load_workbook(f"{folder}/w.xlsx").active.iter_rows(min_row=2, max_col=12, values_only=True)):
+                for v, w in zip(r, there):
+                    same = w is None if v in (None, True) else w.date() == v if type(v) is date else abs((w - v).total_seconds()) < 1 if isinstance(v, datetime) else w == v if isinstance(v, (str, int)) else abs(w - v) < 1e-9
+                    n, bad = n + 1, bad + (not same)
+    return "Excel files", "openpyxl", n, "cells, read and written", bad
+
+
 if __name__ == "__main__":
     failed = 0
-    for job in (loans, ibans, crons, hijri, workdays, ab_tests, pilots, contrast, words, photos, calendars):
+    for job in (loans, ibans, crons, hijri, workdays, ab_tests, pilots, contrast, words, photos, calendars, excel):
         skill, library, n, what, bad = job()
         failed += bad
         print(f"{skill:40} {library:20} {n:7,} {what:38} different: {bad}", flush=True)
