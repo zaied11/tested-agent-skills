@@ -148,7 +148,7 @@ def clock(text):
     """Minutes after midnight of 18:30, 18.30, 18h30, 1830, 6:30 PM, 6pm, ٦:٣٠ م, 下午6:30 or 午後6時30分, or None. 24:00 is 1440."""
     t = unicodedata.normalize("NFKC", str(text or "")).casefold().strip()
     n = re.findall(r"\d+", t)
-    if not n or len(n) > 3:
+    if not n or len(n) > 3 or re.search(r"\d\s*[/-]\s*\d", t) or len(n) == 3 and not re.search("[:：h時时시]", t):  # 05/01/27 and 05.01.27 are dates
         return None
     if len(n) == 1 and len(n[0]) in (3, 4):
         n = [n[0][:-2], n[0][-2:]]

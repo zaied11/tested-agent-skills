@@ -15,7 +15,6 @@ import unicodedata
 import zipfile
 from bisect import bisect_right
 from collections import Counter
-from decimal import Decimal
 from html import unescape
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -230,8 +229,7 @@ def sheet(path, names, columns, dates):
     whole = "".join(whole)
     spans, values, count = find(whole, names, given, dates)
     place = iter(starts)
-    real = lambda c: Decimal(c) if re.fullmatch(r"-?(0|[1-9]\d{0,14})(\.\d+)?", c) else c  # numbers stay numbers in Excel
-    return whole, [[real(swap(c, next(place), spans)) for c in r] for r in lines], values, count
+    return whole, [[swap(c, next(place), spans) for c in r] for r in lines], values, count
 
 
 def main():
@@ -267,7 +265,7 @@ def main():
     elif form == "xlsx" or a.column or kind in ("xlsx", "ods", "xls"):
         _, lines, values, kinds = sheet(a.file, names, a.column, a.dates)
         save(a.out, lines, "Table")
-        safe = "\n".join("\t".join(map(str, r)) for r in lines)
+        safe = "\n".join("\t".join(r) for r in lines)
         if kind in ("xlsx", "ods", "xls"):
             note("the new file holds the values of one sheet only. Formulas, comments, hidden sheets and the name of the author are gone")
     else:

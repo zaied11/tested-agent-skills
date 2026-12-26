@@ -36,6 +36,11 @@ def docx(*paragraphs):
 SRT = "1\n00:00:00,000 --> 00:00:03,000\nThe lighthouse was dark\n\n2\n00:01:10,000 --> 00:01:12,500\nThe lighthouse keeper went home\n"
 API = {"openapi": "3.0.0", "info": {"title": "t", "version": "1"}, "paths": {"/items": {"get": {"responses": {"200": {"description": "ok"}}}}}}
 SAMPLES = {
+    "invoice-maker": {"items.csv": "description,qty,unit_price\nLogo,1,450.00\nCards,500,0.085\n", "me.txt": "Ana Silva\nLisboa\nNIF 123456789\n"},
+    "list-matcher": {"members.csv": "name,fee\nAna Silva,50\nBen Meyer,50\n", "guests.csv": "name\nSILVA Ana\n", "statement.csv": "date,text,amount\n2027-01-05,Payment Ana Silva 2027,50\n"},
+    "mail-merge": {"letter.docx": docx("{street}", "Dear {name},", "please pay {amount|1,234.50}."), "mail.txt": "Dear {name},\nplease pay {amount}.\n", "people.csv": "name,street,amount\nAna,Ring 7,1250.5\nBen,,7\n"},
+    "spending-summary": {"statement.csv": "date,description,amount\n2026-11-03,LIDL 123,-20.50\n2026-12-03,NETFLIX.COM,-9.99\n", "rules.txt": "lidl = Food\nnetflix = Subscriptions\n"},
+    "timesheet-calculator": {"times.csv": "date,start,end,break\n2027-01-05,08:30,17:00,30\n2027-01-06,22:00,06:00,\n"},
     "sms-length-check": {"message.txt": "Hi {name}, your order is ready\n", "customers.csv": "name,phone\nAna,1\nZoë,2\n"},
     "calendar-file-maker": {"events.csv": "title,start,duration,repeat,until,remind\nCourse,2027-01-05 18:30,90,weekly,2027-03-01,30\n"},
     "citation-checker": {"paper.docx": docx("Sleep helps memory (Smith, 2020).", "References", "Smith, J. (2020). Sleep. Journal, 1, 1-9.")},

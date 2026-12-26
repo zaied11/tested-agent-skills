@@ -440,23 +440,15 @@ def paragraphs(z, kind, notes_last=True):
     return "\n".join(out).strip("\n") + "\n"
 
 
-def edit_word(source, target, change):
-    """A copy of a Word file with change(text) in place of the text of every paragraph, also in headers and footnotes. Fonts, tables and pictures stay as
-    they are. Gives back the number of changed paragraphs, or None when the source is no Word file."""
-    kind, z, _ = load(source)
-    if kind != "docx":
-        return None
-    changed = 0
-
+def change_paragraphs(xml, change):
+    """The XML of a Word file with change(text) in place of the text of every paragraph. Every letter keeps the form of its place."""
     def paragraph(m):
-        nonlocal changed
         parts = [(p.start(2), p.end(2), unescape(p[2]), p[1]) if p[1] else (p.start(), p.start(), "\t" if "tab" in p[0] else "\n", None)
                  for p in re.finditer(r"(<w:t(?: [^>]*)?>)([^<]*)</w:t>|<w:(?:tab|br|cr)\b(?![^>]*w:pos)[^>]*/>", m[0])]
         old = "".join(p[2] for p in parts)
         new = change(old)
         if new == old:
             return m[0]
-        changed += 1
         steps, out, done, at = SequenceMatcher(None, old, new, autojunk=False).get_opcodes(), [], 0, 0
         last = max((i for i, p in enumerate(parts) if p[3]), default=0)
         for i, (start, end, text, tag) in enumerate(parts):
@@ -473,12 +465,29 @@ def edit_word(source, target, change):
                 out += [m[0][done:start - len(parts[i][3])], tag, text]
                 done = end
         return "".join(out) + m[0][done:]
+    return re.sub(r"<w:p[ >](?:(?!<w:p[ >]).)*?</w:p>", paragraph, xml, flags=re.S)
+
+
+TEXTS = re.compile(r"word/(header\d*|document|footnotes|endnotes|footer\d*)\.xml")  # the parts of a Word file with text
+
+
+def edit_word(source, target, change):
+    """A copy of a Word file with change(text) in place of the text of every paragraph, also in headers and footnotes. Fonts, tables and pictures stay as
+    they are. Gives back the number of changed paragraphs, or None when the source is no Word file."""
+    kind, z, _ = load(source)
+    if kind != "docx":
+        return None
+    changed = 0
+
+    def counted(text):
+        nonlocal changed
+        new = change(text)
+        changed += new != text
+        return new
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as new_file:
         for item in z.infolist():
             data = z.read(item)
-            if re.fullmatch(r"word/(header\d*|document|footnotes|endnotes|footer\d*)\.xml", item.filename):
-                data = re.sub(r"<w:p[ >](?:(?!<w:p[ >]).)*?</w:p>", paragraph, data.decode("utf-8"), flags=re.S).encode("utf-8")
-            new_file.writestr(item.filename, data)
+            new_file.writestr(item.filename, change_paragraphs(data.decode("utf-8"), counted).encode("utf-8") if TEXTS.fullmatch(item.filename) else data)
     return changed
 
 
@@ -701,7 +710,8 @@ def fields(path, need, columns="", encoding=None):
 
 
 def save(path, lines, sheet="Table", mark=","):
-    """Writes rows. Numbers and dates become real numbers and dates in Excel. mark: what separates the cells of a CSV file."""
+    """Writes rows. Numbers and dates become real numbers and dates in Excel, also a text such as 12.5, but not 007, 1.250 or a phone number.
+    mark: what separates the cells of a CSV file."""
     lines = [list(r) for r in lines]
     if not str(path).lower().endswith(".xlsx"):
         with open(path, "w", encoding="utf-8-sig", newline="") as f:  # Excel needs the sign at the start to show the letters
@@ -713,6 +723,8 @@ def save(path, lines, sheet="Table", mark=","):
     for y, r in enumerate(lines, 1):
         cells = []
         for x, v in enumerate(r):
+            if isinstance(v, str) and y > 1 and re.fullmatch(r"-?(0|[1-9]\d{0,9})(\.\d{1,2}|\.\d{4,6})?", v):
+                v = Decimal(v)
             if isinstance(v, (date, datetime)):
                 days = (v if isinstance(v, datetime) else datetime(v.year, v.month, v.day)) - datetime(1899, 12, 30)
                 cells.append(f'<c r="{letters(x)}{y}" s="{3 if isinstance(v, datetime) else 2}"><v>{days.days + days.seconds / 86400}</v></c>')

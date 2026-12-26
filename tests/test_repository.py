@@ -9,7 +9,7 @@ PLUGINS = sorted(p for p in (ROOT / "plugins").iterdir() if p.is_dir())
 
 
 def test_every_skill_is_listed():
-    assert len(SKILLS) == len(list(ROOT.glob("plugins/*/skills/*/SKILL.md"))) == 50
+    assert len(SKILLS) == len(list(ROOT.glob("plugins/*/skills/*/SKILL.md"))) == 55
     for page in ("README.md", "README.ar.md"):
         text = (ROOT / page).read_text(encoding="utf-8")
         for n, folder in SKILLS.items():
