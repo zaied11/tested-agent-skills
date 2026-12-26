@@ -1,0 +1,20 @@
+{
+  "name": "tested-study-tools",
+  "displayName": "Tested Study Tools",
+  "version": "1.0.0",
+  "description": "Flashcards for Anki, study plans with reviews, vocabulary from films and texts, self-marking quiz pages, citation checks and sample sizes for user tests. Offline scripts, no account.",
+  "author": {
+    "name": "zaied11",
+    "url": "https://github.com/zaied11"
+  },
+  "homepage": "https://github.com/zaied11/tested-agent-skills/tree/main/plugins/study",
+  "repository": "https://github.com/zaied11/tested-agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "study",
+    "anki",
+    "quiz",
+    "vocabulary",
+    "citations"
+  ]
+}

@@ -12,7 +12,7 @@ import zipfile
 import pytest
 from conftest import SKILLS
 
-ALL = sorted(p for p in SKILLS.iterdir() if p.is_dir())
+ALL = list(SKILLS.values())
 JPEG = base64.b64decode(  # 1 x 1 pixel
     "/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////"
     "wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=")
@@ -89,7 +89,7 @@ def test_command_in_the_instructions(name, command, tmp_path):
             pytest.skip("needs ffmpeg")
         subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc=duration=2:size=320x240:rate=10", str(tmp_path / "talk.mp4")], check=True)
     words = shlex.split(command)
-    r = subprocess.run([sys.executable, str(SKILLS / name / words[1]), *words[2:]], cwd=tmp_path, capture_output=True, text=True, encoding="utf-8", timeout=120)
+    r = subprocess.run([sys.executable, str(SKILLS[name] / words[1]), *words[2:]], cwd=tmp_path, capture_output=True, text=True, encoding="utf-8", timeout=120)
     out = r.stdout + r.stderr
     assert r.returncode in (0, 1) and out.strip(), out
     if '"TEXT"' not in command:

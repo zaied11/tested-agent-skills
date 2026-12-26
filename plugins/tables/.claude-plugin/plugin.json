@@ -1,0 +1,20 @@
+{
+  "name": "tested-table-tools",
+  "displayName": "Tested Table Tools",
+  "version": "1.0.0",
+  "description": "Find what breaks a CSV import and write a clean copy, compare two versions of a table cell by cell, and find broken links in Markdown files. Offline scripts, no account.",
+  "author": {
+    "name": "zaied11",
+    "url": "https://github.com/zaied11"
+  },
+  "homepage": "https://github.com/zaied11/tested-agent-skills/tree/main/plugins/tables",
+  "repository": "https://github.com/zaied11/tested-agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "csv",
+    "data-cleaning",
+    "diff",
+    "markdown",
+    "links"
+  ]
+}

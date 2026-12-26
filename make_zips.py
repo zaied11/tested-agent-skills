@@ -15,7 +15,7 @@ def contents(skill):
 
 if __name__ == "__main__":
     (ROOT / "downloads").mkdir(exist_ok=True)
-    for skill in sorted(p for p in (ROOT / "skills").iterdir() if p.is_dir()):
+    for skill in sorted(p for p in ROOT.glob("plugins/*/skills/*") if p.is_dir()):
         with zipfile.ZipFile(ROOT / "downloads" / f"{skill.name}.zip", "w") as z:
             for name, path in contents(skill).items():
                 info = zipfile.ZipInfo(name, (2026, 1, 1, 0, 0, 0))

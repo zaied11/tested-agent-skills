@@ -15,10 +15,10 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).parent))
+from conftest import SKILLS  # noqa: E402
 from test_everyday import load  # noqa: E402
 
 R = random.Random(2026)
-ROOT = Path(__file__).resolve().parent.parent
 
 
 def loans():
@@ -112,7 +112,7 @@ def pilots():
 
 def workdays():
     import numpy as np
-    script, bad = ROOT / "skills/workday-calculator/scripts/workdays.py", 0
+    script, bad = SKILLS["workday-calculator"] / "scripts/workdays.py", 0
     names = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
     for _ in range(150):
         a, off = date(2026, 1, 1) + timedelta(R.randrange(900)), R.sample(range(7), R.randint(1, 3))
@@ -187,7 +187,7 @@ def calendars():
                 want |= {(f"Event {i}", (first + timedelta(7 * k)).replace(tzinfo=tz).astimezone(timezone.utc), minutes) for k in range(weeks + 1)}
             with open(source, "w", newline="") as f:
                 csv.writer(f).writerows(rows)
-            subprocess.run([sys.executable, str(ROOT / "skills/calendar-file-maker/scripts/make_ics.py"), str(source), "--tz", zone, "-o", str(target)], check=True, capture_output=True)
+            subprocess.run([sys.executable, str(SKILLS["calendar-file-maker"] / "scripts/make_ics.py"), str(source), "--tz", zone, "-o", str(target)], check=True, capture_output=True)
             seen = recurring_ical_events.of(Calendar.from_ical(target.read_bytes())).between(date(2027, 1, 1), date(2028, 6, 1))
             got = {(str(e["SUMMARY"]), e["DTSTART"].dt.astimezone(timezone.utc), int((e["DTEND"].dt - e["DTSTART"].dt).total_seconds() // 60)) for e in seen}
             bad += len(want ^ got)

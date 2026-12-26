@@ -1,0 +1,20 @@
+{
+  "name": "tested-office-tools",
+  "displayName": "Tested Office Tools",
+  "version": "1.0.0",
+  "description": "Meeting times across time zones, working days with any weekend, weighted decisions, CV and job ad comparison, and A/B test verdicts. Offline scripts, no account.",
+  "author": {
+    "name": "zaied11",
+    "url": "https://github.com/zaied11"
+  },
+  "homepage": "https://github.com/zaied11/tested-agent-skills/tree/main/plugins/office",
+  "repository": "https://github.com/zaied11/tested-agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "meetings",
+    "workdays",
+    "decisions",
+    "cv",
+    "ab-testing"
+  ]
+}

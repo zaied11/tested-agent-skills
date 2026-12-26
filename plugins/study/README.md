@@ -1,0 +1,53 @@
+# Tested Study Tools
+
+For students, teachers and people who learn alone. Claude writes and explains, and small programs plan the days, count
+the words, match the citations and build the files.
+
+## Skills
+
+- **flashcard-builder**: Good flashcards, ready for Anki
+- **study-planner**: A day-by-day plan with reviews, up to the exam
+- **vocabulary-miner**: The words worth learning from a film or text you like
+- **quiz-page-builder**: A quiz as one web page that marks itself
+- **citation-checker**: Sources that are missing, unused or have the wrong year
+- **pilot-size-planner**: How many testers it takes to prove a success rate
+
+## Try asking
+
+- "Turn these notes into flashcards for Anki."
+- "My exam is on 15 February and I have two hours a day. Make a plan."
+- "Make a quiz page from this chapter that my students can open on their phones."
+- "Do all citations in this paper appear in the reference list?"
+
+## How it works
+
+Every skill is a page of instructions and a small Python program. Claude reads the instructions, prepares your text or file,
+runs the program and explains the result. You can read all of it: nothing is compiled or hidden.
+
+## What it runs, sends and stores
+
+- It runs its own Python programs. They need Python 3.9 or later and no packages.
+- It sends nothing. The programs make no network connections, and nothing is collected.
+- It reads only the files you name, and writes a new file only when the task needs one. Your original stays as it is.
+
+## Good to know
+
+- Quiz pages hold their answers, so use them for practice and not for graded exams.
+
+## If something goes wrong
+
+- `python` is not found: use `python3`, or install Python 3.9 or later.
+- "The file is not UTF-8 text": save it again as UTF-8. In Excel choose CSV UTF-8.
+- Anything else: [open an issue](https://github.com/zaied11/tested-agent-skills/issues/new) and paste the message. Leave out private data. To report a security
+  problem, write only that you found one, and you will get a private way to send the details.
+
+## Install in Claude Code
+
+```
+/plugin install tested-study-tools --marketplace zaied11/tested-agent-skills
+```
+
+## License
+
+MIT. This is independent work, not affiliated with Anthropic. "Tested" means tested by the author: the tests are in the
+[repository](https://github.com/zaied11/tested-agent-skills).

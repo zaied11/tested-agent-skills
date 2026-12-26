@@ -23,7 +23,7 @@ def test_rtl(code, kinds):
 
 
 def test_rtl_example():
-    code = (SKILLS / "flutter-rtl-check" / "examples" / "product_card.dart").read_text(encoding="utf-8")
+    code = (SKILLS["flutter-rtl-check"] / "examples" / "product_card.dart").read_text(encoding="utf-8")
     assert [f["line"] for f in load("flutter-rtl-check/scripts/flutter_rtl_check.py").check(code)] == [14, 15, 16, 17]
 
 

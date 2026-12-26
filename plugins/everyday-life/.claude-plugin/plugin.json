@@ -1,0 +1,20 @@
+{
+  "name": "tested-everyday-tools",
+  "displayName": "Tested Everyday Tools",
+  "version": "1.0.0",
+  "description": "Split shared costs, find forgotten subscriptions, plan loans, scale recipes, make calendar files, clean photos of hidden data, find duplicate files and hide private data. Offline scripts.",
+  "author": {
+    "name": "zaied11",
+    "url": "https://github.com/zaied11"
+  },
+  "homepage": "https://github.com/zaied11/tested-agent-skills/tree/main/plugins/everyday-life",
+  "repository": "https://github.com/zaied11/tested-agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "expenses",
+    "subscriptions",
+    "loans",
+    "recipes",
+    "privacy"
+  ]
+}

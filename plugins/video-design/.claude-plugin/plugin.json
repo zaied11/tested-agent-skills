@@ -1,0 +1,20 @@
+{
+  "name": "tested-video-design-tools",
+  "displayName": "Tested Video and Design Tools",
+  "version": "1.0.0",
+  "description": "Repair subtitles, fit videos under a size limit, make YouTube chapters, check print size and color contrast, build palettes and check page basics for search engines. Offline scripts.",
+  "author": {
+    "name": "zaied11",
+    "url": "https://github.com/zaied11"
+  },
+  "homepage": "https://github.com/zaied11/tested-agent-skills/tree/main/plugins/video-design",
+  "repository": "https://github.com/zaied11/tested-agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "subtitles",
+    "video",
+    "youtube",
+    "contrast",
+    "seo"
+  ]
+}

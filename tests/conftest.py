@@ -4,7 +4,8 @@ from pathlib import Path
 
 import pytest
 
-SKILLS = Path(__file__).resolve().parent.parent / "skills"
+ROOT = Path(__file__).resolve().parent.parent
+SKILLS = {p.name: p for p in sorted(ROOT.glob("plugins/*/skills/*"), key=lambda p: p.name) if p.is_dir()}
 
 
 @pytest.fixture
@@ -16,7 +17,7 @@ def run(tmp_path):
             f.parent.mkdir(parents=True, exist_ok=True)
             f.write_bytes(text if isinstance(text, bytes) else text.encode("utf-8"))
         skill, name = script.split("/")
-        r = subprocess.run([sys.executable, str(SKILLS / skill / "scripts" / name), *map(str, args)],
+        r = subprocess.run([sys.executable, str(SKILLS[skill] / "scripts" / name), *map(str, args)],
                            cwd=tmp_path, capture_output=True, text=True, encoding="utf-8", timeout=120)
         out = r.stdout + r.stderr
         assert "Traceback" not in out, out

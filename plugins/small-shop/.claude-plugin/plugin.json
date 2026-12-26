@@ -1,0 +1,20 @@
+{
+  "name": "tested-shop-tools",
+  "displayName": "Tested Shop Tools",
+  "version": "1.0.0",
+  "description": "Break-even and discounts, invoice arithmetic, price lists with clean rounding, reorder points, fair shift plans, SMS length and IBAN checks for small shops. Offline scripts, no account.",
+  "author": {
+    "name": "zaied11",
+    "url": "https://github.com/zaied11"
+  },
+  "homepage": "https://github.com/zaied11/tested-agent-skills/tree/main/plugins/small-shop",
+  "repository": "https://github.com/zaied11/tested-agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "shop",
+    "pricing",
+    "invoice",
+    "inventory",
+    "iban"
+  ]
+}

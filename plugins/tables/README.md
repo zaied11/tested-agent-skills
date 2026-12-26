@@ -1,0 +1,49 @@
+# Tested Table Tools
+
+For files that have to be right before they go somewhere else. The programs look at every row, cell and link, and
+Claude explains what they found.
+
+## Skills
+
+- **csv-doctor**: Finds what breaks a CSV import and writes a clean copy
+- **csv-compare**: Every change between two versions of a table
+- **doc-link-check**: Broken links, headings and images in Markdown files
+
+## Try asking
+
+- "This CSV file fails to import. What is wrong with it?"
+- "What changed between last month's price list and this one?"
+- "Check the links in my docs folder before I publish it."
+
+## How it works
+
+Every skill is a page of instructions and a small Python program. Claude reads the instructions, prepares your text or file,
+runs the program and explains the result. You can read all of it: nothing is compiled or hidden.
+
+## What it runs, sends and stores
+
+- It runs its own Python programs. They need Python 3.9 or later and no packages.
+- It sends nothing. The programs make no network connections, and nothing is collected.
+- It reads only the files you name, and writes a new file only when the task needs one. Your original stays as it is.
+
+## Good to know
+
+- The original file is never changed. A clean copy gets its own name.
+
+## If something goes wrong
+
+- `python` is not found: use `python3`, or install Python 3.9 or later.
+- "The file is not UTF-8 text": save it again as UTF-8. In Excel choose CSV UTF-8.
+- Anything else: [open an issue](https://github.com/zaied11/tested-agent-skills/issues/new) and paste the message. Leave out private data. To report a security
+  problem, write only that you found one, and you will get a private way to send the details.
+
+## Install in Claude Code
+
+```
+/plugin install tested-table-tools --marketplace zaied11/tested-agent-skills
+```
+
+## License
+
+MIT. This is independent work, not affiliated with Anthropic. "Tested" means tested by the author: the tests are in the
+[repository](https://github.com/zaied11/tested-agent-skills).

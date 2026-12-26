@@ -6,118 +6,44 @@
   "description": "50 free skills, each with a small tested program.",
   "plugins": [
     {
-      "name": "everyday-life",
-      "source": "./",
-      "strict": false,
-      "description": "Everyday life: 8 skills",
-      "skills": [
-        "./skills/shared-expenses-settler",
-        "./skills/recurring-charges-finder",
-        "./skills/loan-planner",
-        "./skills/recipe-scaler",
-        "./skills/calendar-file-maker",
-        "./skills/photo-privacy-cleaner",
-        "./skills/duplicate-file-finder",
-        "./skills/private-data-redactor"
-      ]
+      "name": "tested-everyday-tools",
+      "source": "./plugins/everyday-life",
+      "description": "Split shared costs, find forgotten subscriptions, plan loans, scale recipes, make calendar files, clean photos of hidden data, find duplicate files and hide private data. Offline scripts."
     },
     {
-      "name": "small-shop",
-      "source": "./",
-      "strict": false,
-      "description": "Small shops: 7 skills",
-      "skills": [
-        "./skills/break-even-planner",
-        "./skills/invoice-math-check",
-        "./skills/price-list-updater",
-        "./skills/reorder-planner",
-        "./skills/shift-planner",
-        "./skills/sms-length-check",
-        "./skills/iban-check"
-      ]
+      "name": "tested-shop-tools",
+      "source": "./plugins/small-shop",
+      "description": "Break-even and discounts, invoice arithmetic, price lists with clean rounding, reorder points, fair shift plans, SMS length and IBAN checks for small shops. Offline scripts, no account."
     },
     {
-      "name": "study",
-      "source": "./",
-      "strict": false,
-      "description": "Study and research: 6 skills",
-      "skills": [
-        "./skills/flashcard-builder",
-        "./skills/study-planner",
-        "./skills/vocabulary-miner",
-        "./skills/quiz-page-builder",
-        "./skills/citation-checker",
-        "./skills/pilot-size-planner"
-      ]
+      "name": "tested-study-tools",
+      "source": "./plugins/study",
+      "description": "Flashcards for Anki, study plans with reviews, vocabulary from films and texts, self-marking quiz pages, citation checks and sample sizes for user tests. Offline scripts, no account."
     },
     {
-      "name": "office",
-      "source": "./",
-      "strict": false,
-      "description": "Office and jobs: 5 skills",
-      "skills": [
-        "./skills/meeting-time-finder",
-        "./skills/workday-calculator",
-        "./skills/decision-matrix",
-        "./skills/cv-job-match",
-        "./skills/ab-test-judge"
-      ]
+      "name": "tested-office-tools",
+      "source": "./plugins/office",
+      "description": "Meeting times across time zones, working days with any weekend, weighted decisions, CV and job ad comparison, and A/B test verdicts. Offline scripts, no account."
     },
     {
-      "name": "tables",
-      "source": "./",
-      "strict": false,
-      "description": "Tables and documents: 3 skills",
-      "skills": [
-        "./skills/csv-doctor",
-        "./skills/csv-compare",
-        "./skills/doc-link-check"
-      ]
+      "name": "tested-table-tools",
+      "source": "./plugins/tables",
+      "description": "Find what breaks a CSV import and write a clean copy, compare two versions of a table cell by cell, and find broken links in Markdown files. Offline scripts, no account."
     },
     {
-      "name": "video-design",
-      "source": "./",
-      "strict": false,
-      "description": "Video and design: 7 skills",
-      "skills": [
-        "./skills/subtitle-fixer",
-        "./skills/video-size-planner",
-        "./skills/youtube-chapters",
-        "./skills/print-size-check",
-        "./skills/color-contrast-fixer",
-        "./skills/brand-palette-maker",
-        "./skills/page-seo-check"
-      ]
+      "name": "tested-video-design-tools",
+      "source": "./plugins/video-design",
+      "description": "Repair subtitles, fit videos under a size limit, make YouTube chapters, check print size and color contrast, build palettes and check page basics for search engines. Offline scripts."
     },
     {
-      "name": "developers",
-      "source": "./",
-      "strict": false,
-      "description": "Developers: 8 skills",
-      "skills": [
-        "./skills/env-file-check",
-        "./skills/cron-explainer",
-        "./skills/regex-tester",
-        "./skills/openapi-breaking-changes",
-        "./skills/migration-risk-check",
-        "./skills/log-summary",
-        "./skills/hidden-character-scan",
-        "./skills/flutter-rtl-check"
-      ]
+      "name": "tested-developer-tools",
+      "source": "./plugins/developers",
+      "description": "Compare .env files, explain cron, test regular expressions, find breaking OpenAPI changes and risky PostgreSQL migrations, condense logs, find hidden characters and right-to-left layout bugs."
     },
     {
-      "name": "arabic",
-      "source": "./",
-      "strict": false,
-      "description": "Arabic: 6 skills",
-      "skills": [
-        "./skills/amount-in-words",
-        "./skills/hijri-date-converter",
-        "./skills/arabic-text-cleaner",
-        "./skills/arabic-plural-check",
-        "./skills/arabic-search-fold",
-        "./skills/zatca-qr-reader"
-      ]
+      "name": "tested-arabic-tools",
+      "source": "./plugins/arabic",
+      "description": "Amounts in Arabic words (tafqeet), Hijri dates, clean Arabic punctuation, plural checks for app translations, Arabic search and Saudi invoice QR codes. Offline scripts, no account."
     }
   ]
 }

@@ -6,7 +6,8 @@ from conftest import SKILLS
 
 
 def load(path):
-    spec = importlib.util.spec_from_file_location(path.replace("/", "_"), SKILLS / path)
+    skill, rest = path.split("/", 1)
+    spec = importlib.util.spec_from_file_location(path.replace("/", "_"), SKILLS[skill] / rest)
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
     return m

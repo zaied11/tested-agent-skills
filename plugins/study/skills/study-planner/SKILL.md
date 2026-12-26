@@ -18,5 +18,5 @@ and the last days kept for mixed practice. Python 3.9+, no packages.
    hours, fewer topics, or less time per topic. Do not squeeze the plan silently.
 5. Tell the user how to review: close the book, write down what they remember, then check.
 
-`--csv plan.csv` writes `title,start,notes`, which the calendar-file-maker skill can turn into a calendar.
+`--csv plan.csv` writes `title,start,notes`. If the calendar-file-maker skill is installed too, it turns that into a calendar file.
 When a day is missed, change the start with `--start`, remove finished topics and run it again.
