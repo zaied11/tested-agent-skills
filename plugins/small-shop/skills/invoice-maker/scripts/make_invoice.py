@@ -96,6 +96,7 @@ td{padding:2mm;border-bottom:.5pt solid #d5dae1;vertical-align:top;overflow-wrap
 .sum{width:auto;min-width:78mm;margin:4mm 0 9mm auto;break-inside:avoid}[dir=rtl] .sum{margin:4mm auto 9mm 0}
 .sum td{border:0;padding:1mm 2mm}.sum .big td{font-size:13pt;font-weight:700;border-top:1.5pt solid @COLOR@;padding-top:2mm}
 .end{display:flex;gap:10mm;break-inside:avoid}.end>div{flex:1}
+@media print{article{padding:0;max-width:none}}
 @media(max-width:700px){article{padding:6mm 4mm}.who,.end,header{flex-wrap:wrap;gap:5mm}.who>div,.end>div{flex-basis:100%}td,th{padding:1.5mm 1mm}}
 </style>
 </head>
