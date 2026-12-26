@@ -36,6 +36,8 @@ for 2 seconds, and the table allows 40. Shorter: "I don't think we should go ton
 - For children take 15 characters a second in most languages.
 - Film distributors ask for less in Japanese: 4 characters a second and 13 in a line. If the film goes to one, ask for its
   own rules.
+- Arabic, Hebrew, Persian and Urdu: write the period and the question mark where the sentence ends. If a player shows them on
+  the wrong side, that is a fault of the player, and moving them by hand breaks the text in every other one.
 - Subtitles for deaf viewers also name sounds and speakers, such as [door closes], and need that room too.
 
 ## Limits

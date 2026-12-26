@@ -21,6 +21,7 @@ Capital and small letters make no difference in the beginnings with a colon.
 | `https://id.gs1.org/01/` | a product number | the digits after /01/, then /10/ batch, /21/ serial number, ?17= use by |
 | `upi://pay` | a payment, India | pa: UPI ID, pn: name, am: amount. Nobody has to scan or enter a PIN to receive money |
 | `upi://mandate` | repeated payments, India | warn: it is not a single payment |
+| `wxp://`, `https://qr.alipay.com/` | a payment in WeChat or Alipay, China | only the app shows who gets the money: read the name there |
 | `000201` | a payment code of a shop or person, many countries | see `payment-codes.md` |
 | `BCD` | a bank transfer in euros | see `payment-codes.md` |
 | `SPC` | a Swiss QR bill | see `payment-codes.md` |

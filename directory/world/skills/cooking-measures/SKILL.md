@@ -12,7 +12,8 @@ off.
 
 1. Find out where the recipe comes from: the language, the website, °F, words such as "stick", カップ or su bardağı. If it
    stays open, say which country you assumed.
-2. Look the measure up in `references/cups-and-spoons.md` to get milliliters.
+2. Look the measure up in `references/cups-and-spoons.md` to get milliliters. Packets, cubes and blocks, such as "1 Päckchen
+   Backpulver" or "1 paket maya", are there with their weight.
 3. Liquids stay in milliliters. For dry things and fats take the grams from `references/weights-oven-pans.md`. If an
    ingredient is not listed, give milliliters and say so; do not invent a weight.
 4. Turn the oven temperature into what the user's oven shows. With a fan take 20 °C less than for top and bottom heat.

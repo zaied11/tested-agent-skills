@@ -49,7 +49,8 @@ In contracts, tickets and messages between countries write the month as a word: 
 - Copy the pattern of the country in `references/countries.md`: signs, spaces, order of the date.
 - The digit after the currency is the usual number of decimals: none for JPY or CLP, three for KWD.
 - Words for large numbers do not match. A billion in English is a thousand millions, but `un billón` in Spanish and
-  `eine Billion` in German are a million millions. Translate them with `references/large-numbers.md`, never by sound.
+  `eine Billion` in German are a million millions. Short forms are worse: 10 mil is ten thousand in Mexico and ten
+  million in Prague. Translate both with `references/large-numbers.md`, never by sound.
 
 ## Limits
 

@@ -68,6 +68,32 @@ A tablespoon is 15 ml, in Australia 20 ml. A teaspoon is 5 ml everywhere. A dess
 Easy to mix up: TL and tl are teaspoons, T is a tablespoon. Swedish krm is 1 ml. Turkish tatlı kaşığı, Portuguese colher de
 sobremesa and Spanish cucharada de postre are 10 ml.
 
+## Packets, cubes and blocks
+
+| In the recipe | Where | Weight |
+|---|---|---|
+| packet of dry yeast, Päckchen Trockenhefe | United States, Germany, Austria | 7 g, for about 500 g of flour |
+| cube of fresh yeast, Würfel Hefe | Germany, Austria | 42 g, as strong as 2 packets of dry yeast |
+| Päckchen Backpulver (baking powder) | Germany, Austria | 16 g, for 500 g of flour |
+| bustina di lievito per dolci (baking powder, often with vanilla) | Italy | 16 g, for 500 g of flour |
+| sachet de levure chimique (baking powder) | France | 7 to 11 g, by brand |
+| paket kabartma tozu (baking powder) | Turkey | 10 g |
+| Päckchen Vanillezucker (vanilla sugar) | Germany, Austria | 8 g |
+| paket vanilin (vanilla powder) | Turkey | 5 g |
+| block of butter, Stück Butter, plaquette de beurre | United Kingdom, Germany, France | 250 g |
+| kostka masła (butter) | Poland | 200 g |
+| stick of butter | United States | 113 g |
+
+If the user has the packet, what is printed on it counts.
+
+## Amounts without a number
+
+- A pinch (Prise, pincée, pizzico, pizca, щепотка, رشة, ひとつまみ) is what two or three fingers hold.
+- A knob of butter (noix de beurre) is 10 to 15 g.
+- "q.b." in Italian, "al gusto" in Spanish, "nach Belieben" in German, "по вкусу" in Russian, "حسب الرغبة" in Arabic, 適量 in
+  Japanese and Chinese and "aldığı kadar" in Turkish mean as much as you like or as the dough takes. Say so and do not invent
+  a number.
+
 ## Eggs
 
 A large egg in the United States has about 57 g with its shell, which is size M in Europe (53 to 63 g). Without the shell it

@@ -29,7 +29,7 @@ PARTS = {
     "America/Denver": "Colorado, Montana, New Mexico, Utah, Wyoming, Idaho (most), El Paso", "America/Phoenix": "Arizona (most)", "America/Los_Angeles": "California, Nevada (most), Oregon (most), Washington State",
     "America/Anchorage": "Alaska (most)", "Pacific/Honolulu": "Hawaii",
     "America/Toronto": "Ontario (most), Quebec (most), Ottawa, Montreal", "America/Winnipeg": "Manitoba", "America/Regina": "Saskatchewan (most)", "America/Edmonton": "Alberta, Northwest Territories", "America/Vancouver": "British Columbia (most)",
-    "America/Whitehorse": "Yukon", "America/Halifax": "Nova Scotia, Prince Edward Island", "America/Moncton": "New Brunswick", "America/St_Johns": "Newfoundland",
+    "America/Whitehorse": "Yukon", "America/Iqaluit": "Nunavut (east)", "America/Rankin_Inlet": "Nunavut (center)", "America/Cambridge_Bay": "Nunavut (west)", "America/Goose_Bay": "Labrador (most)", "America/Halifax": "Nova Scotia, Prince Edward Island", "America/Moncton": "New Brunswick", "America/St_Johns": "Newfoundland",
     "America/Mexico_City": "Mexico (most)", "America/Cancun": "Quintana Roo", "America/Hermosillo": "Sonora", "America/Mazatlan": "Sinaloa, Nayarit, Baja California Sur", "America/Tijuana": "Baja California", "America/Chihuahua": "Chihuahua (most)", "Pacific/Kiritimati": "Line Islands (Kiribati)", "Pacific/Chuuk": "Yap",
     "America/Sao_Paulo": "Brazil (most), Brasilia, Rio de Janeiro, Minas Gerais, Parana, Santa Catarina, Rio Grande do Sul, Goias", "America/Manaus": "Amazonas (most)", "America/Cuiaba": "Mato Grosso", "America/Campo_Grande": "Mato Grosso do Sul",
     "America/Rio_Branco": "Acre", "America/Noronha": "Fernando de Noronha",
@@ -193,7 +193,7 @@ def countries():
     from babel import Locale, UnknownLocaleError
     from babel.core import get_global
     from babel.dates import format_date
-    from babel.numbers import format_decimal, get_currency_precision, get_territory_currencies
+    from babel.numbers import format_compact_decimal, format_decimal, get_currency_precision, get_territory_currencies
     english, source = Locale("en"), f"Unicode CLDR, taken from babel {metadata.version('babel')}"
     clean = lambda x: re.sub("[\u200e\u200f\u061c]", "", x).replace("\u00a0", " ").replace("\u202f", " ")
     rows, day = [], date(2027, 12, 31)
@@ -227,10 +227,28 @@ def countries():
         kinds = here.compact_decimal_formats["long" if "long" in here.compact_decimal_formats and here.compact_decimal_formats["long"] else "short"]
         name = lambda size: re.sub("^0 (?!0)", "", clean(str((kinds.get("one") or kinds["other"]).get(size, kinds["other"][size]).pattern)).split(";")[0].strip())
         big.append((english.languages[here.language] + (" (Portugal)" if language == "pt_PT" else " (Brazil)" if language == "pt" else ""), name("1000000000"), name("1000000000000")))
+    short = []
+    for language, name in (("en", "English"), ("en_IN", "English in India"), ("es_MX", "Spanish, America"), ("es", "Spanish, Spain"), ("pt", "Portuguese, Brazil"), ("pt_PT", "Portuguese, Portugal"), *((x, "") for x in
+                           "fr de it nl pl cs sk hu ro bg ru uk el tr sv nb da fi ar fa ur hi bn id ms vi zh ja ko".split())):
+        cells = [clean(format_compact_decimal(5 * 10 ** n, format_type="short", locale=language)) for n in (3, 6, 9, 12)]
+        short.append((name or english.languages[language], *cells))
     folder = OUT + "numbers-dates-money/references/"
     return {folder + "countries.md": text,
-            folder + "large-numbers.md": f"# Names of large numbers\n\n{source}. Zeros stand for digits before the word: with `00 खरब` a trillion is 10 खरब, with `0兆` it is 1兆.\n\n"
-            + table(("Language", "1,000,000,000", "1,000,000,000,000"), big) + "\n"}
+            folder + "large-numbers.md": f"# Large numbers\n\n{source}.\n\n## Names\n\nZeros stand for digits before the word: with `00 खरब` a trillion is 10 खरब, with `0兆` it is 1兆.\n\n"
+            + table(("Language", "1,000,000,000", "1,000,000,000,000"), big)
+            + "\n\n## Short forms\n\nHow the numbers 5,000, 5,000,000, 5,000,000,000 and 5,000,000,000,000 are shortened.\n\n"
+            + table(("Language", "5 thousand", "5 million", "5 thousand million", "5 million million"), short)
+            + "\n\nThe same letters mean different numbers:\n\n"
+              "- **mil** is a thousand in Spanish and Portuguese, but **mil.** is a million in Czech, Slovak and Romanian.\n"
+              "- **M** is a million in most languages and a thousand million in Indonesian. In older English finance texts M is a thousand and MM a million, and in Chile\n"
+              "  M$ is a thousand pesos and MM$ a million.\n"
+              "- **B** is a thousand million in English, a thousand in Turkish (bin) and a million million in Spanish.\n"
+              "- **bn** is a thousand million in English, but a million million in Swedish, like **bln** in Italian, Dutch and Polish.\n"
+              "- **T** is a million million in English and a thousand million in Vietnamese (tỷ).\n"
+              "- **Tsd.** is a thousand in German.\n"
+              "- **lakh** (L) is 100,000 and **crore** (Cr) 10,000,000 in India, Pakistan, Bangladesh and Nepal: 1,00,000 and 1,00,00,000.\n"
+              "- **万**, 萬, 만 is 10,000 and **亿**, 億, 억 is 100,000,000 in Chinese, Japanese and Korean.\n"
+              "\nIf the document does not say which one is meant, look for a total that settles it, or name the reading you took.\n"}
 
 
 def calendars():

@@ -189,6 +189,18 @@ def test_written_rules_for_numbers():
     assert money["Bulgaria"] == "EUR 2" and money["Croatia"] == "EUR 2" and money["Japan"] == "JPY 0" and money["Kuwait"] == "KWD 3" and money["Chile"] == "CLP 0"
 
 
+def test_short_forms_of_large_numbers(generator):
+    names, short = all_rows(book("numbers-dates-money", "large-numbers"))
+    text, form = book("numbers-dates-money", "large-numbers"), {r[0]: r[1:] for r in short}
+    place = {"thousand": 0, "million": 1, "thousand million": 2, "million million": 3}
+    for language, written, size in (("Spanish, Spain", "5 mil", "thousand"), ("Portuguese, Brazil", "5 mil", "thousand"), ("Czech", "5 mil.", "million"), ("Slovak", "5 mil.", "million"), ("Romanian", "5 mil.", "million"),
+                                    ("Indonesian", "5 M", "thousand million"), ("English", "5B", "thousand million"), ("Turkish", "5 B", "thousand"), ("Spanish, Spain", "5 B", "million million"), ("English", "5T", "million million"),
+                                    ("Vietnamese", "5 T", "thousand million"), ("Swedish", "5 bn", "million million"), ("Italian", "5 Bln", "million million"), ("Dutch", "5 bln.", "million million"), ("Polish", "5 bln", "million million"),
+                                    ("English in India", "50L", "million"), ("English in India", "500Cr", "thousand million"), ("Japanese", "500万", "million"), ("Korean", "50억", "thousand million")):
+        assert form[language][place[size]] == written, (language, written, form[language])
+    assert len(short) == 35 and len(names) == 35 and sum(f"**{x}**" in text for x in ("mil", "mil.", "M", "B", "T", "bn", "bln", "lakh", "crore", "万", "亿")) == 11
+
+
 def test_digits_and_calendars():
     digits, others, iran = all_rows(book("numbers-dates-money", "digits-and-calendars"))
     for r in digits:
@@ -298,6 +310,7 @@ SAMPLES = {  # the beginning on the page: (a code, what the program says)
     "https://discord.com/ra/": ("https://discord.com/ra/AbCdEf", "a sign-in"), "https://s.team/q/": ("https://s.team/q/1/123456789", "a sign-in"), "tg://login": ("tg://login?token=abc", "a sign-in"),
     "sgnl://linkdevice": ("sgnl://linkdevice?uuid=1", "a sign-in"), "FIDO:/": ("FIDO:/0123456789", "a sign-in"), "HC1:": ("HC1:6BFOXN", "a health certificate"), "shc:/": ("shc:/5676290952", "a health certificate"),
     "M1": ("M1SILVA/ANA           EABC123 LISMADTP 1024 075Y012A0001 100", "a boarding pass"), "https://id.gs1.org/01/": ("https://id.gs1.org/01/09506000134352/10/ABC123?17=271231", "a link"),
+    "wxp://": ("wxp://f2f0AbCdEf123456", "a payment in WeChat"), "https://qr.alipay.com/": ("https://qr.alipay.com/fkx12345", "a link"),
     "upi://pay": ("upi://pay?pa=ravi@okbank&pn=Ravi&am=250", "a UPI payment"), "upi://mandate": ("upi://mandate?pa=ravi@okbank&pn=Ravi&am=250", "a UPI payment"), "000201": ("0002015802BR5909ANA SILVA6009SAO PAULO63041234", "a payment code"),
     "BCD": ("BCD\n002\n1\nSCT\n\nAna\nDE89370400440532013000\nEUR12.50", "a bank transfer in euros"), "SPC": ("SPC\n0200\n1\nCH4431999123000889012", "a Swiss QR bill"),
     "SPD*": ("SPD*1.0*ACC:CZ6508000000192000145399*AM:450.00*CC:CZK", "a bank transfer, Czech"), "UPNQR": ("\n".join(["UPNQR", *[""] * 4, "Ana", "", "", "00000001250", "", "", "OTHR", "Rent", "", "SI56020170014356205", "SI00", "Ana", "Ulica 1", "Ljubljana"]), "a bank transfer, Slovenia"),

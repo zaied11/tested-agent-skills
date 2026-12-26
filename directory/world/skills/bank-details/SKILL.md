@@ -11,7 +11,8 @@ description: "Says which bank details a payer needs for an account in each count
 2. Is the country in `references/iban-by-country.md`? Then the payer needs the name of the account holder and the IBAN. From
    outside the euro payment area also the BIC (SWIFT code) of the bank.
 3. Otherwise take the line of the country in `references/other-countries.md`. From abroad the BIC and the name and town of
-   the bank come on top of it.
+   the bank come on top of it. A payer in the same country often uses a shorter form, also in countries with an IBAN: see
+   the end of that page.
 4. Give a list with the names the bank of the payer uses, ready to be filled in, in the language of the reader.
 
 Nobody needs a card number, a PIN, a password or a code from a text message to pay someone. If a form or a message asks for

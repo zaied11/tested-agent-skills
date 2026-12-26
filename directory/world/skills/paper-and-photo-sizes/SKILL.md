@@ -30,6 +30,11 @@ description: "Finds the paper, photo, envelope and card sizes of a country, whet
 - **Passport photo.** 35 x 45 mm in many countries, 2 x 2 inches in the United States, 33 x 48 mm in China, 50 x 70 mm in Canada.
   The rules for size and background change: look them up on the page of the authority before anything is printed.
 
+## Which envelope
+
+A4 fits flat into C4, folded once into C5, folded twice into C6, and folded in three into DL. Letter folded in three fits into
+the American no. 10. A C envelope takes the A sheet with the same number.
+
 ## Example
 
 A phone picture of 4032 x 3024 pixels on A3, lying.

@@ -13,8 +13,9 @@ The tables hold from 26 December 2026 to 31 December 2028.
 ## Steps
 
 1. Find both places in `references/time-zones.md`. Search for the name; do not read the whole file. For a place that is
-   not there take its country. In a country with several times ask for the nearest big city. Some names exist twice,
-   such as Birmingham, Valencia or San Jose: say which one you took.
+   not there take its country. The states of the United States and Australia and the provinces of Canada are listed too;
+   in other countries with several times ask for the nearest big city. Some names exist twice, such as Birmingham,
+   Valencia or San Jose: say which one you took.
 2. Does the line say "all year"? Then that is the offset. If it gives one offset for January and one for July, open
    `references/clock-changes.md`, find the rule that the line names, and see which of the two holds on that day. On the day
    of a change one hour is missing or comes twice: if the time falls into it, say so.
