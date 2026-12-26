@@ -1,5 +1,6 @@
 """Every command written in a SKILL.md is run as it stands, on small sample files."""
 import base64
+import csv
 import io
 import json
 import re
@@ -8,9 +9,11 @@ import shutil
 import subprocess
 import sys
 import zipfile
+from datetime import date
+from decimal import Decimal
 
 import pytest
-from conftest import SKILLS
+from conftest import ROOT, SKILLS, load
 
 ALL = list(SKILLS.values())
 JPEG = base64.b64decode(  # 1 x 1 pixel
@@ -33,20 +36,21 @@ def docx(*paragraphs):
 SRT = "1\n00:00:00,000 --> 00:00:03,000\nThe lighthouse was dark\n\n2\n00:01:10,000 --> 00:01:12,500\nThe lighthouse keeper went home\n"
 API = {"openapi": "3.0.0", "info": {"title": "t", "version": "1"}, "paths": {"/items": {"get": {"responses": {"200": {"description": "ok"}}}}}}
 SAMPLES = {
+    "sms-length-check": {"message.txt": "Hi {name}, your order is ready\n", "customers.csv": "name,phone\nAna,1\nZoë,2\n"},
     "calendar-file-maker": {"events.csv": "title,start,duration,repeat,until,remind\nCourse,2027-01-05 18:30,90,weekly,2027-03-01,30\n"},
     "citation-checker": {"paper.docx": docx("Sleep helps memory (Smith, 2020).", "References", "Smith, J. (2020). Sleep. Journal, 1, 1-9.")},
-    "color-contrast-fixer": {"pairs.csv": "name,text,background,kind\nnote,#8a8a8a,#ffffff,\nbody,#222222,#ffffff,\n"},
+    "color-contrast-fixer": {"pairs.csv": "name,text,background,kind\nnote,#8a8a8a,#ffffff,\nbody,#222222,#ffffff,\n", "style.css": "body{color:#222}.note{color:#999}\n"},
     "csv-compare": {"old.csv": "id,name,price\n1,Pen,2\n2,Cup,5\n", "new.csv": "id,name,price\n1,Pen,3\n3,Bag,9\n"},
     "csv-doctor": {"data.csv": "id;name;price\n1;Pen;2,5\n2;Cup\n"},
     "cv-job-match": {"cv.docx": docx("Shop assistant since 2020", "Excel, customer service"), "job.txt": "Requirements:\n- Excel\n- customer service\n- Photoshop\n"},
     "decision-matrix": {"matrix.csv": "criterion,weight,better,A,B\nprice,5,low,100,150\nquality,3,,6,9\n"},
     "doc-link-check": {"README.md": "# Start\n[there](docs/a.md) [here](#start)\n", "docs/a.md": "# A\n"},
-    "duplicate-file-finder": {"FOLDER/a.txt": "same", "FOLDER/b.txt": "same"},
+    "duplicate-file-finder": {"FOLDER/a.txt": "same", "FOLDER/b.txt": "same", "COPIES/moved.csv": "was at,is now at\nx,y\n"},
     "env-file-check": {".env": "API_URL=http://localhost\n", ".env.example": "API_URL=\nPORT=3000\n", "app.js": "listen(process.env.PORT, process.env.API_URL)\n"},
     "flashcard-builder": {"cards.txt": "In which year did the first man walk on the moon? | 1969 | history\n"},
     "flutter-rtl-check": {"PROJECT/lib/main.dart": "final a = Padding(padding: EdgeInsets.only(left: 8));\n"},
     "arabic-plural-check": {"PATH/app_ar.arb": '{"files": "{n, plural, one{ملف} other{{n} ملفات}}"}'},
-    "arabic-text-cleaner": {"text.txt": "مرحبا , كيف حالك ?\n"},
+    "arabic-text-cleaner": {"text.txt": "مرحبا , كيف حالك ?\n", "letter.docx": docx("مرحبا , كيف حالك ?")},
     "hidden-character-scan": {"FILE_OR_FOLDER/a.py": "x = 1\u200b\n", "file.txt": "a\u200bb\n"},
     "iban-check": {"customers.csv": "name,iban\nA,DE89370400440532013000\nB,DE88370400440532013000\n"},
     "invoice-math-check": {"lines.csv": "description,qty,unit_price\nChair,2,50\nTable,1,100\n"},
@@ -57,7 +61,8 @@ SAMPLES = {
     "photo-privacy-cleaner": {"photo.jpg": JPEG, "photos/a.jpg": JPEG},
     "price-list-updater": {"prices.csv": "name,price\nShoes,25000\nLaces,1000\n"},
     "print-size-check": {"photo.jpg": JPEG},
-    "private-data-redactor": {"letter.txt": "Ana Silva (ana@example.com) wrote to Acme GmbH and 王小明.\n"},
+    "private-data-redactor": {"letter.txt": "Ana Silva (ana@example.com) wrote to Acme GmbH and 王小明.\n", "contract.docx": docx("Between Ana Silva and Acme GmbH"),
+                              "names.txt": "Ana Silva\nAcme GmbH\n", "customers.csv": "name,phone\nAna,+49 30 1234567\n"},
     "qr-code-explainer": {"photo.png": QR},
     "quiz-page-builder": {"quiz.csv": "question,correct,wrong1,wrong2,explanation\n2 + 2?,4,3,5,Two pairs make four.\n"},
     "recipe-scaler": {"recipe.txt": "1 1/2 cups flour\n0,5 l Milch\nmezzo bicchiere d'olio\nМука: 200 г\n醤油 大さじ2\n"},
@@ -66,12 +71,19 @@ SAMPLES = {
     "shared-expenses-settler": {"expenses.csv": "paid_by,amount,for,note\nAna,90,,dinner\nBen,30,Ana;Ben,taxi\nMei,0.01,,\n"},
     "shift-planner": {"team.csv": "name,max_shifts,days_off,shifts\n" + "".join(f"{n},,,\n" for n in ("Ana", "Ben", "Mei", "Omar", "Priya"))},
     "study-planner": {"topics.csv": "topic,hours,difficulty\nAlgebra,4,3\nGeometry,3,1\n"},
-    "subtitle-fixer": {"film.srt": SRT},
+    "subtitle-fixer": {"film.srt": SRT, "texts.es.txt": "1| El faro estaba oscuro\n2| El farero se fue a casa\n"},
     "vocabulary-miner": {"film.srt": SRT, "known.txt": "dark\n"},
     "video-size-planner": {},
-    "workday-calculator": {"holidays.txt": "2027-01-06\n"},
+    "workday-calculator": {"holidays.txt": "2027-01-06\n", "leave.csv": "name,start,end\nAna,2027-01-04,2027-01-08\n"},
     "youtube-chapters": {"video.srt": SRT, "chapters.txt": "0:00 Start\n2:15 Why the first try failed\n5:00 What worked\n"},
 }
+
+
+def excel(text, path):
+    """The table of a CSV sample as an Excel file, with real numbers and dates."""
+    def value(v):
+        return date.fromisoformat(v) if re.fullmatch(r"\d{4}-\d\d-\d\d", v) else Decimal(v) if re.fullmatch(r"-?(0|[1-9]\d*)(\.\d+)?", v) else v
+    load("shared/files.py").save(path, [[value(v) for v in row] for row in csv.reader(io.StringIO(text))])
 
 
 def commands(skill):
@@ -88,6 +100,8 @@ def test_command_in_the_instructions(name, command, tmp_path):
         f = tmp_path / file
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_bytes(text if isinstance(text, bytes) else text.encode("utf-8"))
+        if file.endswith(".csv") and file[:-4] + ".xlsx" in command:
+            excel(text, f.with_suffix(".xlsx"))
     if "talk.mp4" in command:
         if not shutil.which("ffmpeg"):
             pytest.skip("needs ffmpeg")
@@ -110,6 +124,8 @@ def test_format(skill):
     assert commands(skill) and len(body.splitlines()) < 80
     for script in (skill / "scripts").glob("*.py"):
         code = script.read_text(encoding="utf-8")
+        if (ROOT / "shared" / script.name).exists():
+            continue
         assert code.startswith("#!/usr/bin/env python3\n") and script.name in body
         for option in set(re.findall(r"(?<![\w-])--[a-z][\w-]*", body)) - {"--help"}:
             assert option in code, f"{option} is in the instructions but not in {script.name}"

@@ -16,6 +16,8 @@ description: "Scales a recipe to more or fewer servings or another pan size, in 
    - `python scripts/scale.py recipe.txt --servings 4 10`
    - `python scripts/scale.py recipe.txt --pan 20 26` for round pans by diameter, or `--pan 20x30 25x35`
    - `python scripts/scale.py recipe.txt --factor 0.5`
+   - `python scripts/scale.py recipe.txt --metric` for an American recipe: cups, ounces, pounds, inches and °F in ml, g, cm
+     and °C. It can stand together with one of the others.
 3. Give the user the new list. Repeat the warnings: strong seasonings and raising agents do not scale evenly, so start
    lower and adjust.
 4. Say that oven temperature stays the same and that the time changes with thickness, not with the number of servings.
@@ -24,5 +26,6 @@ Pan sizes can be in centimeters or inches, as long as both are the same. Decimal
 
 ## Limits
 
-Lines without an amount are kept as they are and marked. Pan scaling assumes the same depth. It does not convert between
-weight and volume, because that depends on the ingredient, and a cup is not the same size in every country.
+Lines without an amount are kept as they are and marked. Pan scaling assumes the same depth. A cup of flour becomes 240 ml
+and not grams, because the weight depends on the ingredient; look it up when the user wants to weigh. `--metric` takes a cup
+as 240 ml (USA). A Japanese cup is 200 ml, a British or Australian one 250 ml.

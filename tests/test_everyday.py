@@ -91,7 +91,7 @@ def test_calendar(run):
     text = raw.replace(b"\r\n ", b"").decode()
     assert "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU" in text and "UNTIL=20270414T215959Z" in text
     assert "DTEND;VALUE=DATE:20270502" in text and "TRIGGER:-PT30M" in text and "a\\;b\\nc" in text
-    assert "line 2" in run("calendar-file-maker/make_ics.py", "b.csv", "--tz", "Asia/Baghdad", ok=1, files={"b.csv": "title,start\nX,05/01/2027\n"})[1]
+    assert "05/01/2027 can be read in two ways" in run("calendar-file-maker/make_ics.py", "b.csv", "--tz", "Asia/Baghdad", ok=1, files={"b.csv": "title,start\nX,05/01/2027\n"})[1]
     assert "unknown time zone" in run("calendar-file-maker/make_ics.py", "e.csv", "--tz", "Baghdad", ok=1)[1]
 
 

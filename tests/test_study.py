@@ -27,7 +27,7 @@ def test_study_plan(run):
     assert (date.fromisoformat(first) - date.fromisoformat(done)).days <= 2 and "mixed practice" in days[-1][2] and days[-1][1] == "2027-01-30"
     assert (run.dir / "p.csv").read_text(encoding="utf-8-sig").splitlines()[-1] == "EXAM,2027-01-31,"
     _, out = run("study-planner/plan_study.py", "t.csv", "--start", "2027-01-24", "--exam", "2027-01-31", "--hours", 1, ok=1)
-    assert "does not fit" in out and re.search(r"[\d.]+ hours a day would be enough", out)
+    assert "does not fit" in out and re.search(r"[\d.]+ hours more on every study day would be enough", out)
 
 
 def test_vocabulary(run):

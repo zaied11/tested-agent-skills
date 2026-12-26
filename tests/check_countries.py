@@ -13,7 +13,7 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from conftest import SKILLS  # noqa: E402
+from conftest import SKILLS, load as shared  # noqa: E402
 from test_everyday import load  # noqa: E402
 
 R = random.Random(2026)
@@ -148,7 +148,7 @@ def phones():
 def encodings():
     """Names of countries and languages in old encodings: is the first reading the right one?"""
     from babel import Locale
-    guesses, share, pairs = load("csv-doctor/scripts/csv_doctor.py").guesses, {}, 0
+    guesses, share, pairs = shared("shared/files.py").guesses, {}, 0
     for code, languages in ENCODINGS.items():
         for language in languages.split():
             pairs += 1

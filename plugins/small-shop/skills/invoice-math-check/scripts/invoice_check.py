@@ -4,74 +4,19 @@
   python invoice_check.py lines.csv --tax 15 --subtotal 200.00 --tax-amount 30.00 --total 230.00
   python invoice_check.py lines.csv --tax 9+9 --total 236.00        two taxes, as in India or Canada
 
-Columns: description, qty, unit_price, and optionally discount (5.00 or 10%), tax (rate of the line, or 9+9), line_total
+Columns of the Excel, OpenDocument or CSV file: description, qty, unit_price, and optionally discount (5.00 or 10%), tax (rate of the line, or 9+9), line_total
 """
 import argparse
-import csv
-import io
 import re
 import sys
 from collections import defaultdict
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+from pathlib import Path
 
-sys.stdout.reconfigure(encoding="utf-8")
-
-
-def table(f):
-    """Rows of a CSV file. Semicolons and tabs work too, and a short row gets empty cells."""
-    text = f.read()
-    return csv.DictReader(io.StringIO(text, newline=""), delimiter=max(",;\t", key=text.split("\n", 1)[0].count), restval="")
-
-
-SIGNS = str.maketrans({"٫": ".", "٬": "'", "．": ".", "，": ",", "،": ",", "⹁": ",", "’": "'", "´": "'", "\u00a0": " ", "\u202f": " ", "\u2009": " ", "−": "-", "–": "-", "—": "-"})
-FIGURE = re.compile(r"(?:^|(?<=[\s(+$€£¥₹-]))[.,]\d+|\d(?:.*\d)?", re.S)
-SHORT = re.compile(r"\s*(?:[万萬만億亿억千천]|(?:k|tsd|mil|mio|mln|million|thousand|lakh|lac|crore|bin|milyon|ribu|rb|juta|jt|тыс|млн|nghìn|ngàn|triệu|ألف|مليون|هزار|میلیون|हज़ार|लाख|करोड़|হাজার|লাখ|কোটি|พัน|หมื่น|แสน|ล้าน)(?![^\W\d_]))", re.I)
-MILS = re.compile(r"KWD|BHD|OMR|JOD|TND|LYD|\b(?:[KB]D|DT)\b|د\.? ?[كبأاتل]|ر\.? ?ع", re.I)  # currencies with three decimals
-UNIT = re.compile(r"%|(?<![^\W\d_])(?:k?g|kilo\w*|l|lit\w*|t|k?m|cm|mm|oz|lb|кг|г|л)(?![^\W\d_])", re.I)
-
-
-def decimal_comma(values, mark):
-    """Does this column write two and a half as 2,5? mark: what separates the columns."""
-    votes, open_, small, large = [], [], 0, 0
-    for v in (str(x or "").translate(SIGNS) for x in values):
-        m = FIGURE.search(v)
-        t, rest = (re.sub(r"[ ']", "", m[0]), v[:m.start()] + " " + v[m.end():]) if m else ("", "")
-        signs = re.findall("[.,]", t)
-        if not signs:
-            small, large = small + (0 < len(t) < 4), large + (len(t) > 3)
-        elif len(set(signs)) == 2 or len(signs) == 1 and (re.match(r"0*[.,]", t) or not re.search(r"[.,]\d{3}$", t)):
-            votes.append(signs[-1])
-        elif len(signs) == 1 and MILS.search(rest):
-            votes.append(signs[0])
-        elif len(signs) > 1 or re.search(r"[^\s\d.,:;()'+\u061c\u200e\u200f-]", rest) and not UNIT.search(rest):  # money like $1,250
-            votes.append("," if signs[0] == "." else ".")
-        else:
-            open_.append(signs[0])
-    if not votes and open_ and small and not large:  # 1.200 next to 900: the sign marks thousands
-        votes = ["," if open_[0] == "." else "."]
-    return votes.count(",") > votes.count(".") if votes else mark == ";"
-
-
-def number(text, comma=False):
-    """1,250.50 and 1.250,50 and 1'250.50 and 1,25,000 and १२५० and Rs. 500 and 80.- all work; comma decides the unclear case 1,250."""
-    t = str("" if text is None else text).translate(SIGNS)
-    m = FIGURE.search(t)
-    if not m or SHORT.match(t, m.end()):
-        raise InvalidOperation
-    before, after, t = t[:m.start()], t[m.end():], re.sub(r"(?<=\d)[ '](?=\d{3}(?!\d))", "", m[0])
-    signs = re.findall("[.,]", t)
-    if re.search(r"[^\d.,]", t) or len(signs) > 1 and signs[0] == signs[-1] and not re.search(r"[.,]\d{3}$", t):
-        raise InvalidOperation
-    if len(set(signs)) == 2 or re.match(r"0*[.,]", t):
-        point = signs[-1]
-    elif len(signs) > 1:
-        point = "." if signs[0] == "," else ","
-    elif signs and not re.search(r"[.,]\d{3}$", t):
-        point = signs[0]
-    else:
-        point = "," if comma else "."
-    minus = re.search(r"-[^\w-]*$|^\s*-", before) or re.match(r"\s*-\s*$", after)
-    return Decimal(("-" if minus else "") + t.replace("." if point == "," else ",", "").replace(point, "."))
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from figures import decimal_comma, number
+from files import fields
 
 
 def plain(text):
@@ -96,19 +41,21 @@ def main():
     p.add_argument("--tax-amount", type=plain)
     p.add_argument("--total", type=plain)
     p.add_argument("--decimals", type=int, default=2)
+    p.add_argument("--columns", help='other column names in the file, such as "qty=Menge, unit_price=Einzelpreis, line_total=Summe"')
     a = p.parse_args()
     cent = Decimal(1).scaleb(-a.decimals)
     r = lambda v: v.quantize(cent, ROUND_HALF_UP)
     money = lambda v: f"{v:,.{a.decimals}f}"
     problems, lines, by_rate = [], [], defaultdict(Decimal)
-    with open(a.file, encoding="utf-8-sig", newline="") as f:
-        reader = table(f)
-        rows = [(n, x) for n, x in enumerate(reader, 2) if any((v or "").strip() for v in x.values() if isinstance(v, str))]
-    mark = reader.reader.dialect.delimiter
+    rows = fields(a.file, ("qty", "unit_price"), a.columns)
+    mark = rows.mark
     money_comma = decimal_comma([x.get(k) for _, x in rows for k in ("unit_price", "line_total", "discount") if x.get(k)], mark)
     count_comma = decimal_comma([x.get("qty") for _, x in rows], mark)
     for n, row in rows:
-        get = lambda k: (row.get(k) or "").strip()
+        get = lambda k: row.get(k, "")
+        if not get("qty") and not get("unit_price"):  # a heading or a sum inside the table
+            print(f"left out line {n}: {' '.join(filter(None, row.values()))[:60]}")
+            continue
         try:
             gross = number(get("qty"), count_comma) * number(get("unit_price"), money_comma)
             cut = get("discount")
@@ -186,9 +133,4 @@ def main():
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except (UnicodeDecodeError, csv.Error):
-        sys.exit("error: the file is not UTF-8 text. Save it again as UTF-8 (in Excel: CSV UTF-8)")
-    except OSError as e:
-        sys.exit(f"error: {e.strerror or e}: {e.filename or ''}")
+    main()

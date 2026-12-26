@@ -15,8 +15,11 @@ description: "Works out loan payments, total interest, the effect of paying extr
 2. Run it:
    - `python scripts/loan.py --amount 10000 --rate 8 --months 36`
    - `--flat` for a flat rate, `--fee 150` for money kept back or paid at the start
+   - `python scripts/loan.py --payment 300 --rate 8 --months 36` when the user asks how much they can borrow, and
+     `python scripts/loan.py --payment 300 --rate 8 --amount 10000` when they ask how long it takes
    - `--extra 50` to see what paying more every month saves
-   - `--schedule` for every month, `--decimals 0` for money without cents
+   - `--schedule` prints every month, `--out plan.xlsx --start 2027-02-01` saves them as a table with dates
+   - `--decimals 0` for money without cents
 3. For two offers, run it twice and compare the **true yearly rate** and the total paid, not the monthly payment alone.
 
 Report the numbers and what drives them. Whether to borrow is the user's decision; say that you are not a financial advisor.

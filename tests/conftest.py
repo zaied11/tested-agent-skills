@@ -1,3 +1,4 @@
+import importlib.util
 import subprocess
 import sys
 from pathlib import Path
@@ -6,6 +7,14 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = {p.name: p for p in sorted(ROOT.glob("plugins/*/skills/*"), key=lambda p: p.name) if p.is_dir()}
+
+
+def load(path):
+    """The module in a file of the repository, such as "shared/files.py"."""
+    spec = importlib.util.spec_from_file_location("test_" + str(path).replace("/", "_").replace(".", "_"), ROOT / path)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
 
 
 @pytest.fixture

@@ -1,4 +1,5 @@
 import csv
+import re
 from collections import Counter, defaultdict
 from datetime import date, timedelta
 
@@ -66,7 +67,7 @@ def test_iban(run):
     for bad, why in (("DE89 3704 0044 0532 0130 01", "check digits"), ("DE89 3704 0044 0532 0130 0", "too few"), ("ZZ12 3456 7890 1234", "not a country"), ("DE89 3704 0044 0532 013O 00", "wrong place")):
         assert why in run(s, bad, ok=1)[1]
     _, out = run(s, "c.csv", ok=1, files={"c.csv": "id;iban\n1;DE89370400440532013000\n2;DE89370400440532013001\n3;DE89 3704 0044 0532 0130 00\n4;\n"})
-    assert "line 3: DE89...01" in out and "line 4: same number as line 2" in out and "4 rows, 1 wrong, 1 empty" in out
+    assert "line 3: DE89...01" in out and re.search("line 4: .* same number as line 2", out) and "4 rows, 1 wrong, 1 empty" in out
 
 
 def test_sms(run):

@@ -10,7 +10,8 @@ description: "Makes chapter timestamps for a YouTube video from its subtitles, i
 ## Steps
 
 1. With subtitles: `python scripts/chapters.py outline video.srt` prints the text in blocks with their start times. YouTube
-   Studio can export the subtitles.
+   Studio can export the subtitles. Without a file, let the user open "Show transcript" under the video, copy all of it with
+   the times and save it as `transcript.txt`; the script reads that too.
 2. Read the outline and choose the places where the topic really changes. Five to ten chapters suit most videos.
 3. Write one line per chapter: `2:15 Why the first try failed`. Titles say what the viewer gets, in under 50 characters, in
    the language of the video, without numbering.

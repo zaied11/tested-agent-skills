@@ -43,7 +43,7 @@ RULES = {"Europe/Berlin": "Europe", "America/New_York": "North America", "Austra
 
 
 def load(skill, script):
-    [path] = ROOT.glob(f"plugins/*/skills/{skill}/scripts/{script}.py")
+    [path] = ROOT.glob(f"plugins/*/skills/{skill}/scripts/{script}.py") if skill else [ROOT / "shared" / f"{script}.py"]
     spec = importlib.util.spec_from_file_location(script, path)
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
@@ -253,7 +253,7 @@ def countries():
 
 def calendars():
     """Digits of other scripts, and years of other calendars."""
-    m = load("recurring-charges-finder", "recurring")
+    m = load("", "figures")
     scripts = {"Arabic": (0x660, "Egypt, Iraq, Sudan, Saudi Arabia and others"), "Persian and Urdu": (0x6F0, "Iran, Afghanistan, Pakistan"), "Devanagari": (0x966, "Hindi, Marathi, Nepali"), "Bengali": (0x9E6, "Bangladesh, West Bengal"),
                "Gurmukhi": (0xA66, "Punjab"), "Gujarati": (0xAE6, "Gujarat"), "Odia": (0xB66, "Odisha"), "Tamil": (0xBE6, "Tamil Nadu"), "Telugu": (0xC66, "Andhra Pradesh, Telangana"), "Kannada": (0xCE6, "Karnataka"), "Malayalam": (0xD66, "Kerala"),
                "Thai": (0xE50, "Thailand"), "Lao": (0xED0, "Laos"), "Tibetan": (0xF20, "Tibet, Bhutan"), "Burmese": (0x1040, "Myanmar"), "Khmer": (0x17E0, "Cambodia"), "Full width": (0xFF10, "Japan, China, Korea")}

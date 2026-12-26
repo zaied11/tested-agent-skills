@@ -1,9 +1,31 @@
 #!/usr/bin/env python3
-"""Rebuild downloads/*.zip, the files people upload to Claude on the web. Run it after changing a skill."""
+"""Put the shared files into the skills and rebuild downloads/*.zip, the files people upload to Claude on the web.
+
+Every skill must work alone, so a program that needs a file of shared/ gets a copy of it. Change shared/, never the copies.
+Run it after changing a skill or a shared file.
+"""
+import re
+import shutil
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+
+
+def copies():
+    """{file in a skill: file in shared/ that it must equal}"""
+    shared = {p.stem: p for p in (ROOT / "shared").glob("*.py")}
+    needs = lambda p: {n for n in re.findall(r"^\s*(?:from|import) (\w+)", p.read_text(encoding="utf-8"), re.M) if n in shared}
+    out = {}
+    for program in ROOT.glob("plugins/*/skills/*/scripts/*.py"):
+        if program.stem not in shared:
+            todo = needs(program)
+            while todo:
+                name = todo.pop()
+                if program.with_name(f"{name}.py") not in out:
+                    out[program.with_name(f"{name}.py")] = shared[name]
+                    todo |= needs(shared[name])
+    return out
 
 
 def contents(folder):
@@ -21,6 +43,11 @@ def packages():
 
 
 if __name__ == "__main__":
+    wanted = copies()
+    for stale in (p for p in ROOT.glob("plugins/*/skills/*/scripts/*.py") if (ROOT / "shared" / p.name).exists() and p not in wanted):
+        stale.unlink()
+    for copy, original in wanted.items():
+        shutil.copyfile(original, copy)
     (ROOT / "downloads").mkdir(exist_ok=True)
     for package, files in packages().items():
         with zipfile.ZipFile(ROOT / "downloads" / f"{package}.zip", "w") as z:

@@ -178,6 +178,8 @@ def main():
     if "paths" not in d.old or "paths" not in d.new:
         sys.exit("error: both files need a 'paths' section")
     n = d.run()
+    if not n and not d.breaks and not d.added:
+        sys.exit("error: the files name no endpoints, so there is nothing to compare. Is 'paths' in another file?")
     breaks, risks = list(dict.fromkeys(d.breaks)), list(dict.fromkeys(d.risks))
     print(f"{n} endpoints compared: {len(breaks)} changes break apps, {len(risks)} are a risk, {len(d.added)} new endpoints\n")
     print("\n".join([f"BREAKS  {x}" for x in breaks] + [f"RISK    {x}" for x in risks] + [f"new     {x}" for x in d.added]) or "No differences that matter to apps.")

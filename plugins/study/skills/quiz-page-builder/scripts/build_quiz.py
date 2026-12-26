@@ -1,20 +1,24 @@
 #!/usr/bin/env python3
-"""Build a self-marking multiple-choice quiz as one HTML file.
+"""Build a self-marking multiple-choice quiz as one HTML file, and the same quiz on paper.
 
-  python build_quiz.py quiz.csv -o quiz.html --title "Chapter 3" --lang en
+  python build_quiz.py quiz.xlsx -o quiz.html --title "Chapter 3" --lang en
+  python build_quiz.py quiz.csv --lang es --paper paper.html                 to print: a sheet for the class and a page with the answers
   python build_quiz.py quiz.csv --lang cy --words "Gwirio|Eto|yn gywir|Ateb cywir:|Atebwch bob cwestiwn yn gyntaf."      any other language
 
-Columns: question, correct, wrong1, wrong2, wrong3 (more are allowed), explanation
+Columns of the Excel, OpenDocument or CSV file: question, correct, wrong1, wrong2, wrong3 (more are allowed), explanation
 """
 import argparse
-import csv
 import html
-import io
 import json
+import random
 import re
 import sys
+from pathlib import Path
 
-sys.stdout.reconfigure(encoding="utf-8")
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from files import fields
+
 WORDS = {
     "en": ["Check answers", "Try again", "right", "Right answer:", "Answer every question first."],
     "ar": ["تحقق من الإجابات", "حاول مرة أخرى", "صحيحة", "الإجابة الصحيحة:", "أجب عن كل الأسئلة أولًا."],
@@ -52,6 +56,7 @@ WORDS = {
     "zh": ["检查答案", "再试一次", "题正确", "正确答案：", "请先回答所有问题。"],
     "zh-Hant": ["檢查答案", "再試一次", "題正確", "正確答案：", "請先回答所有問題。"],
 }
+LETTERS = {"ar": "أبجدهوزح", "fa": "الف ب ج د ه و ز ح", "he": "אבגדהוזח", "el": "ΑΒΓΔΕΖΗΘ", "ru": "АБВГДЕЖЗ", "uk": "АБВГДЕЖЗ", "bg": "АБВГДЕЖЗ", "th": "กขคงจฉชซ", "hi": "कखगघङचछज", "bn": "কখগঘঙচছজ", "ja": "アイウエオカキク"}
 RTL = {"ar", "he", "fa", "ur", "ps", "sd", "ug", "yi", "ckb", "dv"}
 PAGE = """<!DOCTYPE html>
 <html lang="@LANG@" dir="@DIR@">
@@ -77,6 +82,7 @@ input{margin:.35rem 0 0;flex:none;width:1.1rem;height:1.1rem;accent-color:var(--
 button{font:inherit;font-weight:600;padding:.7rem 1.4rem;border-radius:10px;border:2px solid var(--main);background:var(--main);color:var(--card);cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--main);outline-offset:3px}
 #result{font-size:1.2rem;font-weight:600;min-height:2rem;margin:1rem 0}
+@media print{button{display:none}fieldset{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -96,11 +102,11 @@ function start() {
   done = false; form.replaceChildren(); result.textContent = ""; go.textContent = words[0];
   mix(items).forEach((q, n) => {
     const box = el("fieldset"); box.item = q;
-    box.append(el("legend", (n + 1) + ". " + q.q));
+    const head = el("legend", (n + 1) + ". "); head.append(el("bdi", q.q)); box.append(head);
     mix([q.a, ...q.w]).forEach(text => {
       const label = el("label"), input = el("input");
       input.type = "radio"; input.name = "q" + n; input.value = text;
-      label.append(input, el("span", text)); box.append(label);
+      label.append(input, el("bdi", text)); box.append(label);
     });
     form.append(box);
   });
@@ -113,7 +119,7 @@ go.onclick = () => {
   boxes.forEach(b => {
     const ok = b.querySelector(":checked").value === b.item.a; right += ok;
     const note = el("p", "", "note " + (ok ? "good" : "bad"));
-    note.append(el("strong", ok ? "✓ " : "✗ " + words[3] + " " + b.item.a), ...(ok ? [] : [el("br")]), b.item.e);
+    note.append(el("strong", ok ? "✓ " : "✗ " + words[3] + " "), ...(ok ? [] : [el("bdi", b.item.a), el("br")]), el("bdi", b.item.e));
     b.append(note); b.querySelectorAll("input").forEach(i => i.disabled = true);
   });
   done = true; result.textContent = right + " / " + items.length + " " + words[2]; go.textContent = words[1];
@@ -125,10 +131,44 @@ start();
 """
 
 
-def table(f):
-    """Rows of a CSV file. Semicolons and tabs work too, and a short row gets empty cells."""
-    text = f.read()
-    return csv.DictReader(io.StringIO(text, newline=""), delimiter=max(",;\t", key=text.split("\n", 1)[0].count), restval="")
+PAPER = """<!DOCTYPE html>
+<html lang="@LANG@" dir="@DIR@">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@TITLE@</title>
+<style>
+body{max-width:46rem;margin:auto;padding:1rem;color:#000;background:#fff;font:12pt/1.5 system-ui,"Segoe UI",Tahoma,sans-serif}
+h1{font-size:16pt}h1+hr{margin:1.2rem 0 1.5rem;border:0;border-top:1px solid #000}
+section{break-inside:avoid;margin:0 0 1.1rem}p{margin:0 0 .3rem;font-weight:600}
+ol{list-style:none;margin:0;padding-inline-start:1.6rem}li{margin:.15rem 0}b{display:inline-block;min-width:2rem}
+#key{break-before:page;margin-top:3rem}#key li{margin:.4rem 0}@page{margin:18mm}
+</style>
+</head>
+<body>
+<h1>@TITLE@</h1><hr>
+@QUESTIONS@
+<div id="key"><h1>@KEY@</h1><ol>
+@ANSWERS@
+</ol></div>
+</body>
+</html>
+"""
+
+
+def paper(items, title, lang, words):
+    """The quiz for printing. The order of the answers is random, and the same again for the same questions."""
+    letters, rng, questions, answers = LETTERS.get(lang.split("-")[0], "ABCDEFGH"), random.Random(str(items)), [], []
+    letters = letters.split() if " " in letters else letters
+    for n, i in enumerate(items, 1):
+        mixed = rng.sample([i["a"], *i["w"]], len(i["w"]) + 1)
+        questions.append(f"<section><p>{n}. <bdi>{html.escape(i['q'])}</bdi></p><ol>" + "".join(f"<li><b>{k})</b><bdi>{html.escape(x)}</bdi></li>" for k, x in zip(letters, mixed)) + "</ol></section>")
+        answers.append(f"<li>{n}. <b>{letters[mixed.index(i['a'])]}</b> <bdi>{html.escape(i['a'])}</bdi>" + (f"<br><bdi>{html.escape(i['e'])}</bdi>" if i["e"] else "") + "</li>")
+    page = PAPER
+    for k, v in (("@LANG@", lang), ("@DIR@", "rtl" if lang.split("-")[0] in RTL else "ltr"), ("@KEY@", html.escape(words[3].rstrip(" :："))), ("@TITLE@", html.escape(title)),
+                 ("@QUESTIONS@", "\n".join(questions)), ("@ANSWERS@", "\n".join(answers))):
+        page = page.replace(k, v)
+    return page
 
 
 def main():
@@ -138,28 +178,28 @@ def main():
     p.add_argument("--title", default="Quiz")
     p.add_argument("--lang", default="en", help="language of the buttons, such as " + ", ".join(WORDS))
     p.add_argument("--words", help="for any other language: the five English texts above, translated and joined with |")
+    p.add_argument("--paper", metavar="FILE", help="also write the quiz for printing, with the answers on the last page")
+    p.add_argument("--columns", help='other column names in the file, such as "question=Frage, correct=Richtig"')
     a = p.parse_args()
     words = [w.strip() for w in a.words.split("|")] if a.words else WORDS.get("zh-Hant" if re.match("zh-(Hant|TW|HK|MO)", a.lang) else a.lang) or WORDS.get(a.lang.split("-")[0])
     if not re.fullmatch(r"[a-z]{2,3}(-[A-Za-z0-9]{2,8})*", a.lang) or not words or len(words) != 5 or not all(words):
         sys.exit("error: this language needs --lang CODE and --words with five texts joined by |: " + " | ".join(WORDS["en"]))
-    with open(a.file, encoding="utf-8-sig", newline="") as f:
-        rows = list(table(f))
-    if not rows or not {"question", "correct"} <= set(rows[0]):
-        sys.exit("error: the file needs the columns question, correct, wrong1, wrong2 and explanation")
     items, errors, longest, seen = [], [], 0, set()
-    for n, r in enumerate(rows, 2):
-        q, right = (r["question"] or "").strip(), (r["correct"] or "").strip()
-        wrong = [v.strip() for k, v in r.items() if k and k.startswith("wrong") and v and v.strip()]
+    for n, r in fields(a.file, ("question", "correct"), a.columns):
+        q, right = r["question"], r["correct"]
+        wrong = [v for k, v in r.items() if k.startswith("wrong") and v]
         texts = [x.lower() for x in (right, *wrong)]
         if not q or not right or not wrong:
             errors.append(f"line {n}: needs a question, a correct answer and at least one wrong answer")
+        elif len(texts) > 8:
+            errors.append(f"line {n}: more than eight answers")
         elif len(set(texts)) != len(texts):
             errors.append(f"line {n}: two answers are the same")
         elif q.lower() in seen:
             errors.append(f"line {n}: this question appears twice")
         seen.add(q.lower())
         longest += bool(wrong) and len(right) > 1.15 * max(map(len, wrong), default=0)
-        items.append({"q": q, "a": right, "w": wrong, "e": (r.get("explanation") or "").strip()})
+        items.append({"q": q, "a": right, "w": wrong, "e": r.get("explanation", "")})
     if errors:
         sys.exit("not written, please fix:\n  " + "\n  ".join(errors))
     safe = lambda v: json.dumps(v, ensure_ascii=False).replace("<", "\\u003c").replace("\u2028", "\\u2028")
@@ -169,6 +209,10 @@ def main():
     with open(a.out, "w", encoding="utf-8") as f:
         f.write(page)
     print(f"{len(items)} questions written to {a.out}")
+    if a.paper:
+        with open(a.paper, "w", encoding="utf-8") as f:
+            f.write(paper(items, a.title, a.lang, words))
+        print(f"to print: {a.paper}, with the answers on the last page")
     if len(items) >= 4 and longest > len(items) / 2:
         print(f"warning: in {longest} of {len(items)} questions the right answer is clearly the longest, so it can be guessed")
     missing = sum(not i["e"] for i in items)
@@ -177,9 +221,4 @@ def main():
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except (UnicodeDecodeError, csv.Error):
-        sys.exit("error: the file is not UTF-8 text. Save it again as UTF-8 (in Excel: CSV UTF-8)")
-    except OSError as e:
-        sys.exit(f"error: {e.strerror or e}: {e.filename or ''}")
+    main()

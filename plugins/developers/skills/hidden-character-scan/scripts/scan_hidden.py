@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Find invisible and look-alike characters.
 
-  python scan_hidden.py FILE_OR_FOLDER
+  python scan_hidden.py FILE_OR_FOLDER              code, text, Word and OpenDocument files
   python scan_hidden.py file.txt --clean clean.txt
+  python scan_hidden.py letter.docx --clean clean.docx
 """
 import argparse
 import re
@@ -10,7 +11,10 @@ import sys
 import unicodedata
 from pathlib import Path
 
-sys.stdout.reconfigure(encoding="utf-8")
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from files import edit_word, read
+
 SKIP = {".git", "node_modules", "venv", ".venv", "build", "dist", ".dart_tool", "__pycache__", "target"}
 REORDER = dict(zip("\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069", "LRE RLE PDF LRO RLO LRI RLI FSI PDI".split()))
 NOTHING = "\u200b\u2060\u00ad\u180e\u2061\u2062\u2063\u2064\ufeff"
@@ -70,6 +74,12 @@ def scan(text):
     return sorted(out)
 
 
+def cleaned(text, hits=None):
+    """The text without the odd characters; the dangerous ones stay for a person."""
+    spots = {i for i, k, _ in (scan(text) if hits is None else hits) if k == "odd"}
+    return "".join((" " if c in SPACES and c not in "\u2028\u2029\u0085" else "\n" if c in "\u2028\u2029\u0085" else "") if i in spots else c for i, c in enumerate(text))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("path", type=Path)
@@ -80,16 +90,17 @@ def main():
     if a.clean and a.path.is_dir():
         sys.exit("error: --clean works on one file")
     files = [f for f in sorted(a.path.rglob("*")) if f.is_file() and not SKIP & set(f.relative_to(a.path).parts)] if a.path.is_dir() else [a.path]
-    read = danger = odd = 0
+    seen = danger = odd = 0
     for f in files:
-        raw = f.read_bytes() if f.stat().st_size < 20_000_000 else b"\0"
+        document = f.suffix.lower() in (".docx", ".odt")
+        raw = b"" if document else f.read_bytes() if f.stat().st_size < 20_000_000 else b"\0"
         try:
             if b"\0" in raw[:4096] and raw[:2] not in (b"\xff\xfe", b"\xfe\xff"):
                 raise ValueError
-            text = raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8")
+            text = read(str(f)) if document else raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8")
         except ValueError:
             continue
-        read += 1
+        seen += 1
         hits = scan(text)
         for i, kind, message in hits[:50]:
             line = text.count("\n", 0, i) + 1
@@ -99,19 +110,16 @@ def main():
         danger += sum(k == "DANGER" for _, k, _ in hits)
         odd += sum(k == "odd" for _, k, _ in hits)
         if a.clean:
-            spots = {i for i, k, _ in hits if k == "odd"}
-            new = "".join((" " if c in SPACES and c not in "\u2028\u2029\u0085" else "\n" if c in "\u2028\u2029\u0085" else "") if i in spots else c for i, c in enumerate(text))
-            with open(a.clean, "w", encoding="utf-8", newline="") as f:
-                f.write(new)
-            print(f"\nwritten to {a.clean}: {len(spots)} characters removed or replaced")
-    print(f"\n{read} text files, {danger} dangerous and {odd} odd characters")
+            if a.clean.lower().endswith(".docx"):
+                if edit_word(str(f), a.clean, cleaned) is None:
+                    sys.exit("error: only a Word file can become a Word file")
+            else:
+                with open(a.clean, "w", encoding="utf-8", newline="") as new:
+                    new.write(cleaned(text, hits))
+            print(f"\nwritten to {a.clean}: {sum(k == 'odd' for _, k, _ in hits)} characters removed or replaced")
+    print(f"\n{seen} text files, {danger} dangerous and {odd} odd characters")
     sys.exit(1 if danger or odd else 0)
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except UnicodeDecodeError:
-        sys.exit("error: the file is not UTF-8 text. Save it again as UTF-8 (in Excel: CSV UTF-8)")
-    except OSError as e:
-        sys.exit(f"error: {e.strerror or e}: {e.filename or ''}")
+    main()

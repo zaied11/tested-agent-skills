@@ -4,12 +4,20 @@
   python loan.py --amount 10000 --rate 8 --months 36
   python loan.py --amount 10000 --rate 6 --months 36 --flat --fee 150
   python loan.py --amount 10000 --rate 8 --months 36 --extra 50 --schedule
+  python loan.py --payment 300 --rate 8 --months 36                                    how much can I borrow for 300 a month?
+  python loan.py --payment 300 --rate 8 --amount 10000 --out plan.xlsx --start 2027-02-01      how long does it take? With the plan as a table
 """
 import argparse
+import calendar
 import sys
-from decimal import Decimal, InvalidOperation, ROUND_HALF_UP, getcontext
+from datetime import date
+from decimal import Decimal, InvalidOperation, ROUND_CEILING, ROUND_DOWN, ROUND_HALF_UP, getcontext
+from pathlib import Path
 
-sys.stdout.reconfigure(encoding="utf-8")
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from files import save
+
 getcontext().prec = 40
 
 
@@ -58,17 +66,39 @@ def true_rate(received, payments):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    for name, needed, default in (("amount", True, None), ("rate", True, None), ("extra", False, 0), ("fee", False, 0)):
-        p.add_argument(f"--{name}", type=number, required=needed, default=Decimal(default or 0))
-    p.add_argument("--months", type=int, required=True)
+    p.add_argument("--amount", type=number)
+    p.add_argument("--rate", type=number, required=True, help="percent a year")
+    p.add_argument("--months", type=int)
+    p.add_argument("--payment", type=number, help="what can be paid each month, instead of the amount or the months")
+    p.add_argument("--extra", type=number, default=Decimal(0))
+    p.add_argument("--fee", type=number, default=Decimal(0))
     p.add_argument("--flat", action="store_true", help="the rate is charged on the first amount for the whole term")
     p.add_argument("--decimals", type=int, default=2)
-    p.add_argument("--schedule", action="store_true")
+    p.add_argument("--schedule", action="store_true", help="print every month")
+    p.add_argument("--out", help="save every month as .xlsx or .csv")
+    p.add_argument("--start", type=date.fromisoformat, help="date of the first payment, for the plan")
     a = p.parse_args()
-    if a.amount <= 0 or a.months < 1 or a.rate < 0 or a.extra < 0 or not 0 <= a.fee < a.amount:
-        sys.exit("error: check the numbers: amount and months above zero, fee below the amount")
+    if [a.amount, a.months, a.payment].count(None) != 1:
+        sys.exit("error: give two of these three: --amount, --months, --payment")
+    if any(x is not None and x <= 0 for x in (a.amount, a.months, a.payment)) or a.rate < 0 or a.extra < 0:
+        sys.exit("error: check the numbers: amount, months and payment above zero")
     cent = Decimal(1).scaleb(-a.decimals)
     money = lambda v: f"{v:,.{a.decimals}f}"
+    if a.payment:
+        m = a.rate / 1200
+        if a.amount is None:
+            a.amount = a.payment * a.months / (1 + m * a.months) if a.flat else a.payment * (1 - (1 + m) ** -a.months) / m if m else a.payment * a.months
+            a.amount = a.amount.quantize(cent, ROUND_DOWN)
+            print(f"{money(a.payment)} a month for {a.months} months pays for a loan of {money(a.amount)}\n")
+        else:
+            left = a.amount * m / a.payment
+            if left >= 1:
+                sys.exit(f"error: {money(a.payment)} a month does not cover the interest of {money(a.amount * m)} in the first month")
+            exact = a.amount / (a.payment - a.amount * m) if a.flat else -(1 - left).ln() / (1 + m).ln() if m else a.amount / a.payment
+            a.months = int((exact - Decimal("1e-9")).to_integral_value(ROUND_CEILING))
+            print(f"{money(a.payment)} a month pays off {money(a.amount)} in {a.months} months\n")
+    if not 0 <= a.fee < a.amount:
+        sys.exit("error: the fee must be below the amount")
     if a.flat:
         interest = (a.amount * a.rate / 100 * a.months / 12).quantize(cent, ROUND_HALF_UP)
         each = ((a.amount + interest) / a.months).quantize(cent, ROUND_HALF_UP)
@@ -93,6 +123,14 @@ def main():
         print(f"\npaying {money(a.extra)} more each month: done in {len(rows)} months instead of {len(pays)}, saves {money(saved)}")
     elif a.extra:
         print("\nnote: with a flat rate, paying more early saves interest only if the contract says so")
+    if a.out and rows:
+        def day(n):
+            y, k = divmod(12 * a.start.year + a.start.month - 1 + n, 12)
+            return date(y, k + 1, min(a.start.day, calendar.monthrange(y, k + 1)[1]))
+        save(a.out, [["month", *["date"] * bool(a.start), "payment", "interest", "principal", "still owed"], *([n, *([day(n - 1)] if a.start else []), *rest] for n, *rest in rows)], "Plan")
+        print(f"\nevery month is in {a.out}")
+    elif a.out:
+        print("\nnote: a plan for every month is only made for loans without a flat rate")
     if a.schedule and rows:
         print("\nmonth | payment | interest | principal | still owed")
         for row in rows:
@@ -100,9 +138,4 @@ def main():
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except UnicodeDecodeError:
-        sys.exit("error: the file is not UTF-8 text. Save it again as UTF-8 (in Excel: CSV UTF-8)")
-    except OSError as e:
-        sys.exit(f"error: {e.strerror or e}: {e.filename or ''}")
+    main()

@@ -17,7 +17,7 @@ names every such character with its line and column. Python 3.9+, no packages.
    - **odd**: zero-width characters, unusual spaces and stray byte-order marks. They break comparisons, searches, passwords
      and `if` conditions without any visible reason.
 3. To clean a text: `python scripts/scan_hidden.py file.txt --clean clean.txt`. It removes or replaces the **odd** ones and
-   leaves the DANGER ones for a person.
+   leaves the DANGER ones for a person. Word files work the same way and keep their form: `letter.docx --clean clean.docx`.
 
 Characters that belong there are left alone: joiners inside emoji and in Persian, Urdu and Indian scripts, breaks between
 Thai or Khmer words, the wide space of Japanese and Chinese, the fixed space of French, and direction marks next to Arabic or

@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
 """Outline a subtitle file, and check YouTube chapters.
 
-  python chapters.py outline video.srt --every 45
+  python chapters.py outline video.srt --every 45          .srt, .vtt, .sbv, or the transcript copied from the page of a video
   python chapters.py check chapters.txt --length 12:30
 """
 import argparse
 import re
 import sys
+from pathlib import Path
 
-sys.stdout.reconfigure(encoding="utf-8")
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from files import read
+
 STAMP = re.compile(r"^\s*[(\[]?((?:\d{1,2}:)?\d{1,3}:\d{2})[)\]]?\s*(?:[-–—:|.]\s*)?(.*)$")
 
 
@@ -24,10 +28,15 @@ def show(t, long=False):
 
 
 def outline(path, every):
-    text = open(path, encoding="utf-8-sig", errors="replace").read().replace("\r\n", "\n")
-    cues = re.findall(r"(?:(\d+):)?(\d{1,2}):(\d{2})[,.]\d+\s*-->\s*(?:(\d+):)?(\d{1,2}):(\d{2})[,.]\d+[^\n]*\n(.*?)(?=\n\s*\n|\Z)", text, re.S)
+    text = read(path)
+    cues = re.findall(r"(?:(\d+):)?(\d{1,2}):(\d{2})[,.]\d+\s*(?:-->|,)\s*(?:(\d+):)?(\d{1,2}):(\d{2})[,.]\d+[^\n]*\n(.*?)(?=\n\s*\n|\Z)", text, re.S)
+    if not cues:  # a transcript: a time, then the words, on the same line or below
+        parts = re.split(r"(?m)^\s*[(\[]?((?:\d{1,2}:)?\d{1,3}:\d{2})[)\]]?(?=\s|$)", text)
+        times = [divmod(seconds(t), 60) for t in parts[1::2]]
+        ends = [*times[1:], times[-1]] if times else []
+        cues = [(0, m, s, 0, *end, re.sub(r"^\s*\d+ (?:hours?|minutes?|seconds?)(?:, \d+ \w+)*", "", words)) for (m, s), end, words in zip(times, ends, parts[2::2])]
     if not cues:
-        sys.exit("error: no subtitles found; export an .srt or .vtt file")
+        sys.exit("error: no subtitles found. Export an .srt or .vtt file, or copy the transcript with its times into a text file")
     block, start, last, end = [], None, "", 0
     for h, m, s, h2, m2, s2, words in cues:
         at = int(h or 0) * 3600 + int(m) * 60 + int(s)
@@ -49,7 +58,7 @@ def outline(path, every):
 
 def check(path, length):
     found = []
-    for line in open(path, encoding="utf-8-sig"):
+    for line in read(path).splitlines():
         if m := STAMP.match(re.sub(r"(?<=\d)：(?=\d)", ":", line)):
             found.append((seconds(m[1]), m[2].strip()))
     bad, tips = [], []
@@ -96,9 +105,4 @@ def main():
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except UnicodeDecodeError:
-        sys.exit("error: the file is not UTF-8 text. Save it again as UTF-8 (in Excel: CSV UTF-8)")
-    except OSError as e:
-        sys.exit(f"error: {e.strerror or e}: {e.filename or ''}")
+    main()

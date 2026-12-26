@@ -3,14 +3,21 @@
 
   python clean_ar.py text.txt                      show what would change
   python clean_ar.py text.txt -o clean.txt --digits western
+  python clean_ar.py letter.docx -o clean.docx     a Word file keeps its fonts, tables and pictures
+
+Reads text in any encoding, Word, OpenDocument, web pages and PDF.
 """
 import argparse
 import re
 import sys
 import unicodedata
 from collections import Counter
+from pathlib import Path
 
-sys.stdout.reconfigure(encoding="utf-8")
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from files import edit_word, read
+
 AR = "\u0621-\u063a\u0641-\u064a\u066e-\u06d3\u06d5\u06fa-\u06fc"
 MARK = "\u064b-\u065f\u0670\u06d6-\u06ed"
 KEEP = re.compile(r"`[^`\n]*`|(?:https?://|www\.)[^\s\u0600-\u06ff]+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|<[^>\n]+>|\{[^}\n]*\}"
@@ -93,10 +100,9 @@ def main():
     p.add_argument("--digits", choices=("western", "arabic"))
     p.add_argument("--no-harakat", action="store_true", help="remove vowel marks")
     a = p.parse_args()
-    try:
-        text = open(a.file, encoding="utf-8-sig", newline="").read().replace("\r\n", "\n")
-    except UnicodeDecodeError:
-        sys.exit("error: the file is not UTF-8; save it again as UTF-8")
+    if a.out and Path(a.out).resolve() == Path(a.file).resolve():
+        sys.exit("error: give the clean copy another name, so that the original stays")
+    text = read(a.file)
     new, count, examples = clean(text, a.digits, not a.no_harakat, a.file.lower().endswith(".md"))
     for label, n in count.most_common():
         where = f"   (line {examples[label][0]}: {examples[label][1]})" if label in examples else ""
@@ -106,7 +112,12 @@ def main():
     plain = KEEP.sub("", new)
     if not a.digits and re.search(f"[{EAST}]", plain) and re.search(r"\d", re.sub(f"[{EAST}{PERSIAN}]", "", plain)):
         print("note: both 123 and ١٢٣ are used; choose one with --digits")
-    if a.out:
+    if a.out and a.out.lower().endswith(".docx"):
+        changed = edit_word(a.file, a.out, lambda t: clean(t, a.digits, not a.no_harakat)[0])
+        if changed is None:
+            sys.exit("error: only a Word file can become a Word file. Write -o clean.txt")
+        print(f"\n{changed} paragraphs changed, written to {a.out}")
+    elif a.out:
         with open(a.out, "w", encoding="utf-8", newline="\n") as f:
             f.write(new)
         print(f"\nwritten to {a.out}")
@@ -114,9 +125,4 @@ def main():
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except UnicodeDecodeError:
-        sys.exit("error: the file is not UTF-8 text. Save it again as UTF-8 (in Excel: CSV UTF-8)")
-    except OSError as e:
-        sys.exit(f"error: {e.strerror or e}: {e.filename or ''}")
+    main()

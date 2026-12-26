@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """Compare the citations in a paper with its list of references, in any language.
 
-  python check_citations.py paper.docx        (also .md and .txt)
+  python check_citations.py paper.docx        (also .odt, .pdf, .md and .txt)
 """
 import argparse
 import re
 import sys
 import unicodedata
-import zipfile
-from xml.etree import ElementTree
+from pathlib import Path
 
-sys.stdout.reconfigure(encoding="utf-8")
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from files import read
+
 MARKS = "".join(c for c in map(chr, range(0x300, 0x1E950)) if unicodedata.category(c)[0] == "M") + "\u200c\u200d"  # vowel signs, which \w leaves out
 TITLES = """references|reference list|bibliography|works cited|literature cited|literature|sources|literaturverzeichnis|literatur|quellenverzeichnis|quellen|références|références bibliographiques|bibliographie|sources citées
 referencias|referencias bibliográficas|bibliografía|obras citadas|fuentes|referências|referências bibliográficas|bibliografia|riferimenti|riferimenti bibliografici|fonti|literatuurlijst|literatuur|referenties|bronnen|bronnenlijst
@@ -28,17 +30,6 @@ OTHERS = r"et al|et coll|y col|y cols|e col|u\. ?a|и др|та ін|і ін|i i
 JOINED = re.compile("[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\u0e00-\u0eff]")  # scripts that write names without a space before the next word
 YEAR = r"(?:1[6-9]|20)\d\d[a-z]?|n\.d\.|s\.f\.|s\.d\.|o\. ?J\.|б\. ?г\.|in press|en prensa|im Druck|sous presse|no prelo|в печати"
 NAME = rf"[^\W\d_](?:[\w'’\-]|[{MARKS}])*"
-W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
-
-
-def read(path):
-    if path.lower().endswith(".docx"):
-        try:
-            root = ElementTree.fromstring(zipfile.ZipFile(path).read("word/document.xml"))
-        except (zipfile.BadZipFile, KeyError, ElementTree.ParseError):
-            sys.exit(f"error: {path} is not a readable Word file. An old .doc must be saved as .docx first")
-        return ["".join(t.text or "" if t.tag == W + "t" else " " for t in p.iter() if t.tag in (W + "t", W + "tab", W + "br")) for p in root.iter(W + "p")]
-    return open(path, encoding="utf-8-sig").read().splitlines()
 
 
 def norm(name):
@@ -95,7 +86,7 @@ def main():
     p.add_argument("file")
     a = p.parse_args()
     global YEAR
-    lines = [unicodedata.normalize("NFC", x).translate(PLAIN) for x in read(a.file)]
+    lines = [unicodedata.normalize("NFC", x).translate(PLAIN) for x in read(a.file, notes_last=False).splitlines()]  # the list of references must stay at the end
     whole = "".join(lines)
     if re.search("[\u0e00-\u0e7f]", whole):
         YEAR = r"25\d\d|" + YEAR  # Buddhist years
@@ -170,9 +161,4 @@ def main():
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except UnicodeDecodeError:
-        sys.exit("error: the file is not UTF-8 text. Save it again as UTF-8 (in Excel: CSV UTF-8)")
-    except OSError as e:
-        sys.exit(f"error: {e.strerror or e}: {e.filename or ''}")
+    main()

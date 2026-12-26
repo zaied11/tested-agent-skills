@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
-"""List what a job ad asks for and what a CV already shows, in any language.
+"""List what a job ad asks for and what a CV already shows, in any language, and what a program can miss in the CV.
 
-  python match.py cv.docx job.txt
+  python match.py cv.docx job.txt          Word, OpenDocument, PDF, a saved web page or text
 """
 import argparse
 import re
 import sys
 import unicodedata
 import warnings
-import zipfile
 from collections import Counter
 from pathlib import Path
-from xml.etree import ElementTree
 
-sys.stdout.reconfigure(encoding="utf-8")
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from files import load, read
+
 MARKS = "".join(c for c in map(chr, range(0x300, 0x1E950)) if unicodedata.category(c)[0] == "M") + "\u200c\u200d"  # vowel signs, which \w leaves out
 COMMON = {k: set(w.split()) for k, w in (line.split(": ", 1) for line in Path(__file__).with_name("common_words.txt").read_text(encoding="utf-8").splitlines())}
 # words that every job ad uses, so they say nothing about this job
@@ -45,17 +46,25 @@ ENDS = ("ations", "ation", "ments", "ment", "ings", "ing", "ers", "ies", "ed", "
 JOINED = [("Japanese", "[\u3040-\u30ff]", "janome"), ("Chinese", "[\u3400-\u9fff]", "jieba"), ("Thai", "[\u0e00-\u0e7f]", "pythainlp")]
 
 
-def read(path):
-    if path.lower().endswith(".docx"):
-        w = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
-        try:
-            root = ElementTree.fromstring(zipfile.ZipFile(path).read("word/document.xml"))
-        except (zipfile.BadZipFile, KeyError, ElementTree.ParseError):
-            sys.exit(f"error: {path} is not a readable Word file. An old .doc must be saved as .docx first")
-        return "\n".join("".join(t.text or "" for t in p.iter(w + "t")) for p in root.iter(w + "p"))
-    if path.lower().endswith(".pdf"):
-        sys.exit("error: PDF is not supported; export it as Word or copy the text into a .txt file")
-    return open(path, encoding="utf-8-sig").read()
+def form(path, text):
+    """What the programs of employers often lose or cannot find in this CV."""
+    kind, z, _ = load(path)
+    out, mail, phone = [], re.compile(r"[\w.+%-]+@[\w-]+\.\w"), re.compile(r"\+?\(?\d(?:[ ().\-/]{0,2}\d){7,14}")
+    if kind == "docx":
+        xml = z.read("word/document.xml").decode("utf-8", "replace")
+        body = re.sub(r"<[^>]+>", "", xml.replace("</w:p>", "\n"))
+        for what, pattern in (("email address", mail), ("phone number", phone)):
+            if pattern.search(text) and not pattern.search(body):
+                out.append(f"the {what} stands in the header or footer, which many programs skip; put it into the text")
+        boxes = re.sub(r"<[^>]+>", " ", " ".join(re.findall(r"<w:txbxContent>(.*?)</w:txbxContent>", xml, re.S))).split()
+        if boxes:
+            out.append(f"text boxes hold {len(boxes)} words, such as '{' '.join(boxes[:5])}'; many programs do not read them")
+        if xml.count("<w:tbl>") and len(re.findall(r"\w+", re.sub(r"<[^>]+>", " ", " ".join(re.findall(r"<w:tbl>.*?</w:tbl>", xml, re.S))))) > 0.3 * len(re.findall(r"\w+", body)):
+            out.append("much of the text stands in tables, which some programs read in the wrong order")
+    for what, pattern in (("email address", mail), ("phone number", phone)):
+        if not pattern.search(text):
+            out.append(f"no {what} found")
+    return out
 
 
 def spaced(text):
@@ -102,7 +111,8 @@ def main():
     p.add_argument("job")
     p.add_argument("--top", type=int, default=25)
     a = p.parse_args()
-    cv, job = (spaced(unicodedata.normalize("NFC", read(x))) for x in (a.cv, a.job))
+    whole = read(a.cv)
+    cv, job = (spaced(unicodedata.normalize("NFC", x)) for x in (whole, read(a.job)))
     words = Counter(w.casefold() for w in TOKEN.findall(job))
     share = {k: sum(n for w, n in words.items() if w in ws) for k, ws in COMMON.items()}
     language = max(share, key=share.get)
@@ -142,12 +152,9 @@ def main():
     for word, line in missing[:a.top]:
         print(f"  {word}  <- {line[:110]}")
     print("\nalready there: " + (", ".join(found[:40]) or "nothing"))
+    if notes := form(a.cv, whole):
+        print("\nform of the CV:", *(f"  {x}" for x in notes), sep="\n")
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except UnicodeDecodeError:
-        sys.exit("error: the file is not UTF-8 text. Save it again as UTF-8 (in Excel: CSV UTF-8)")
-    except OSError as e:
-        sys.exit(f"error: {e.strerror or e}: {e.filename or ''}")
+    main()

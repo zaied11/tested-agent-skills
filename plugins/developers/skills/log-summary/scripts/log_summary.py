@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 """Condense a log file into its repeating messages.
 
-  python log_summary.py app.log --top 20
+  python log_summary.py app.log --top 20                          several files, .gz files and logs in JSON work too
   python log_summary.py app.log --since "2026-12-26 14:00"
   python log_summary.py app.log --around "connection refused"
 """
 import argparse
 import gzip
+import json
 import re
 import sys
 from collections import Counter, deque
-from datetime import datetime
+from datetime import datetime, timezone
 
 sys.stdout.reconfigure(encoding="utf-8")
 TIMES = [
@@ -34,11 +35,44 @@ LEVELS = [("ERROR", re.compile(r"\b(?:FATAL|CRITICAL|EMERG|PANIC|ERROR|ERR|SEVER
           ("WARN", re.compile(r"\bWARN(?:ING)?\b|\" 4\d\d ", re.I))]
 
 
-def lines(path):
-    f = gzip.open(path, "rt", encoding="utf-8", errors="replace") if path.endswith(".gz") else open(path, encoding="utf-8", errors="replace")
-    with f:
-        for line in f:
-            yield line.rstrip("\r\n")
+def lines(paths):
+    for path in paths:
+        f = gzip.open(path, "rt", encoding="utf-8", errors="replace") if path.endswith(".gz") else open(path, encoding="utf-8", errors="replace")
+        with f:
+            for line in f:
+                yield line.rstrip("\r\n")
+
+
+def unpack(line):
+    """(message, level or None, time or None) of a line in JSON, as Docker, journald and many libraries write it. Other lines come back as they are."""
+    try:
+        d = {k.lower().lstrip("@_"): v for k, v in json.loads(line).items()} if line.startswith("{") else {}
+    except (ValueError, AttributeError):
+        d = {}
+    text = next((d[k].strip() for k in ("message", "msg", "event", "log", "text", "body") if isinstance(d.get(k), str) and d[k].strip()), None)
+    if not text:
+        return line, None, None
+    error = next((d[k] for k in ("err", "error", "exception", "exc_info", "stack") if d.get(k)), None)
+    error = (error.get("message") or error.get("type")) if isinstance(error, dict) else error
+    if isinstance(error, str) and error.strip() and error[:80] not in text:
+        text += " | " + error.strip().split("\n")[-1 if "Traceback" in error else 0][:200]
+    said = next((d[k] for k in ("level", "severity", "lvl", "levelname", "log.level", "loglevel", "priority") if d.get(k) is not None), None)
+    if isinstance(said, dict):
+        said = said.get("name") or said.get("value")
+    if str(said).isdigit():
+        n = int(said)
+        level = ("ERROR" if n < 4 else "WARN" if n == 4 else "other") if "priority" in d and n < 8 else "ERROR" if n >= 50 or 40 <= n and "levelname" in d else "WARN" if n >= 40 else "other"
+    else:
+        level = None if said is None else "ERROR" if re.match(r"e|fatal|crit|panic|alert|severe", str(said), re.I) else "WARN" if re.match("w", str(said), re.I) else "other"
+    at = next((d[k] for k in ("time", "timestamp", "ts", "datetime", "date", "asctime", "realtime_timestamp") if d.get(k) is not None), None)
+    if isinstance(at, (int, float)) or str(at).isdigit():
+        at = float(at)
+        while at > 1e11:  # milliseconds, microseconds or nanoseconds
+            at /= 1000
+        at = datetime.fromtimestamp(at, timezone.utc).replace(tzinfo=None, microsecond=0) if at > 1e8 else None
+    else:
+        at = when(str(at)) if at else None
+    return text, level, at
 
 
 def when(line):
@@ -58,7 +92,7 @@ def shape(line):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("file")
+    p.add_argument("file", nargs="+")
     p.add_argument("--top", type=int, default=15, help="messages to show for each level")
     p.add_argument("--since", type=datetime.fromisoformat, help="mark what is new after this time")
     p.add_argument("--around", help="show the lines around the first match of this text")
@@ -82,14 +116,17 @@ def main():
         return
     count, first, last, level, late, total, now, per_hour = Counter(), {}, {}, {}, Counter(), 0, None, Counter()
     for line in lines(a.file):
+        line, said, at = unpack(line)
         if not line.strip() or (line[0] in " \t" or line.startswith(("Caused by", "... "))) and total:
             continue
         total += 1
-        now = when(line) or now
+        now = at or when(line) or now
         k = shape(line)
         if k not in count:
             first[k] = now
-            level[k] = next((name for name, rx in LEVELS if rx.search(line)), "other")
+            level[k] = "other"
+        here = said or next((name for name, rx in LEVELS if rx.search(line)), "other")
+        level[k] = min(level[k], here, key=("ERROR", "WARN", "other").index)  # the same text can come with several levels; the worst counts
         count[k] += 1
         last[k] = now
         if a.since and now and now >= a.since:
@@ -97,7 +134,7 @@ def main():
         if level[k] == "ERROR" and now:
             per_hour[now.replace(minute=0, second=0)] += 1
     if not total:
-        sys.exit("error: the file is empty")
+        sys.exit("error: the file is empty" + (". It is a packed file; unpack it first" if a.file[0].endswith((".zip", ".bz2", ".xz", ".zst")) else ""))
     print(f"{total:,} messages of {len(count):,} kinds" + (f", {min(t for t in first.values() if t)} to {max(t for t in last.values() if t)}" if any(first.values()) else ", without readable times"))
     if a.since:
         print(f"since {a.since}: {sum(late.values()):,} messages")

@@ -9,9 +9,10 @@ description: "Recalculates an invoice line by line (quantities, discounts, one o
 
 ## Steps
 
-1. Copy the lines into a CSV: `description, qty, unit_price`, and if the invoice shows them `discount` (an amount, or
-   `10%`), `tax` (a rate per line) and `line_total`. Read the numbers twice from a photo or PDF; a misread digit looks
-   like an invoice error.
+1. If the invoice is an Excel or CSV file, use it as it is and name its columns:
+   `--columns "qty=Menge, unit_price=Einzelpreis"`. Otherwise copy the lines into a CSV: `description, qty, unit_price`, and
+   if the invoice shows them `discount` (an amount, or `10%`), `tax` (a rate per line) and `line_total`. Read the numbers
+   twice from a photo or PDF; a misread digit looks like an invoice error.
 2. Run it with the totals that are printed on the invoice:
    `python scripts/invoice_check.py lines.csv --tax 15 --subtotal 200.00 --tax-amount 30.00 --total 230.00`.
    - `--tax 9+9` for two taxes that are rounded separately, such as CGST and SGST in India or GST and PST in Canada

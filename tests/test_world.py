@@ -5,7 +5,7 @@ from importlib import resources
 from pathlib import Path
 
 import pytest
-from conftest import ROOT, SKILLS
+from conftest import ROOT, SKILLS, load as load_file
 from test_everyday import load
 
 GENERAL = {n: f for n, f in SKILLS.items() if f.parts[-3] != "arabic"}
@@ -19,9 +19,19 @@ def test_instructions_speak_to_everybody():
         assert all(ord(c) < 0x250 for c in description), name
 
 
-@pytest.mark.parametrize("mark", ["def number(text, comma=False)", "def dates(", "def guesses(", "NEW = {", "def outdated("])
-def test_shared_functions_are_the_same_everywhere(mark):
-    """Each skill stands alone, so a few functions are copied into several programs. A repair must reach all copies."""
+def test_shared_files_are_copied():
+    """Each skill stands alone, so it has its own copy of what it needs from shared/. A repair must reach all copies: python3 make_zips.py"""
+    m = load_file("make_zips.py")
+    wanted = m.copies()
+    assert len(wanted) > 30
+    for copy, original in wanted.items():
+        assert copy.exists() and copy.read_bytes() == original.read_bytes(), f"{copy} is old. Run: python3 make_zips.py"
+    here = {f for f in ROOT.glob("plugins/*/skills/*/scripts/*.py") if (ROOT / "shared" / f.name).exists()}
+    assert here == set(wanted), here - set(wanted)
+
+
+@pytest.mark.parametrize("mark", ["NEW = {", "def outdated("])
+def test_repeated_functions_are_the_same_everywhere(mark):
     found = {}
     for f in ROOT.glob("plugins/*/skills/*/scripts/*.py"):
         text = f.read_text(encoding="utf-8")

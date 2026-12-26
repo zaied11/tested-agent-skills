@@ -5,8 +5,8 @@ description: "Compares a CV with a job ad in the same language, in about 50 lang
 
 # CV and job match
 
-`scripts/match.py` finds what the ad asks for and what the CV already shows. It reads `.docx`, `.txt` and `.md`.
-Python 3.9+, no packages except for Chinese (`pip install jieba`), Japanese (`janome`) and Thai (`pythainlp`).
+`scripts/match.py` finds what the ad asks for and what the CV already shows. It reads Word, OpenDocument, PDF, saved web pages
+and text. Python 3.9+, no packages except for Chinese (`pip install jieba`), Japanese (`janome`) and Thai (`pythainlp`).
 
 ## Steps
 
@@ -19,7 +19,8 @@ Python 3.9+, no packages except for Chinese (`pip install jieba`), Japanese (`ja
    - not done: leave it out. Name it in the cover letter only as something they are learning, if that is true
 3. Rewrite only the lines this affects. Put the most relevant experience first. Follow the custom of the country the job is
    in: whether a photo, a birth date or two pages are usual differs; ask or look it up.
-4. Run it again and show what changed.
+4. Fix what it names under "form of the CV", such as a phone number in the header or text in boxes, because the programs of
+   employers often lose it. Then run it again and show what changed.
 
 **Never add a skill, job, date, degree or number the user did not confirm.** Do not hide keywords in the document; software
 and people notice, and it ends applications.

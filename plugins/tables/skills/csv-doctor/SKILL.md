@@ -5,7 +5,7 @@ description: "Finds what is broken in a CSV file from any country (old encodings
 
 # CSV doctor
 
-`scripts/csv_doctor.py` examines a table and can write a clean copy. Python 3.9+, no packages.
+`scripts/csv_doctor.py` examines a table (CSV, Excel or OpenDocument) and can write a clean copy. Python 3.9+, no packages.
 
 ## Steps
 
@@ -14,8 +14,13 @@ description: "Finds what is broken in a CSV file from any country (old encodings
    user which line shows real words, and add `--encoding` with the name beside it when it is another one.
 3. Explain the findings in the order they are printed: things that lose data first. Name the lines.
 4. For a clean copy run `python scripts/csv_doctor.py data.csv --fix clean.csv`. This only does what cannot change the
-   meaning: UTF-8, commas as the separator, no spaces around values, no empty rows or columns, unique column names.
-5. Ask the user before anything else, such as choosing between 03/04 as March or April, or removing duplicate rows.
+   meaning: UTF-8, commas as the separator, no spaces around values, no empty rows or columns, unique column names, no
+   title lines above the table. With `--fix clean.xlsx` it writes an Excel file.
+5. Offer the rest, and add only what the user wants:
+   - `--plain-dates` writes every date as 2026-12-31. When 03/04 can be April or March, the script stops: ask, then add
+     `--day-first` or `--month-first`.
+   - `--plain-numbers` writes 1.250,50 € as 1250.50. Codes that start with 0 stay text.
+   - `--drop-copies` keeps one of several rows that are exactly the same. Show the number first; two equal sales can be real.
 
 Never overwrite the original, and never "repair" a value by guessing.
 

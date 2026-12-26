@@ -1,112 +1,85 @@
 #!/usr/bin/env python3
 """Settle shared expenses with the fewest transfers.
 
-  python settle.py expenses.csv
-  python settle.py expenses.csv --decimals 0      for money without cents, such as JPY or KRW
+  python settle.py expenses.xlsx
+  python settle.py expenses.csv --decimals 0              for money without cents, such as JPY or KRW
+  python settle.py trip.csv --rate TRY=0.021 --rate USD=0.92      costs in several currencies, everything settled in one
+  python settle.py trip.csv --people "Dina;Emil"          people who paid nothing and are not named in the table
 
-CSV columns
+Columns of the table (Excel, OpenDocument or CSV)
   paid_by   who paid
   amount    how much
-  for       who shares it: "Ana;Ben", with weights "Ana:2;Ben:1", or empty for everyone
+  for       who shares it: "Ana;Ben" or "Ana, Ben", with weights "Ana:2;Ben:1", or empty for everyone
+  currency  only when --rate is used; empty means the currency in which everything is settled
   note      optional
 """
 import argparse
-import csv
-import io
 import re
 import sys
-import unicodedata
-from decimal import Decimal, InvalidOperation
+from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
+from difflib import SequenceMatcher
 from fractions import Fraction
+from pathlib import Path
 
-sys.stdout.reconfigure(encoding="utf-8")
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from figures import decimal_comma, number
+from files import fields, save
+
 EXACT_LIMIT = 14
 
 
-def table(f):
-    """Rows of a CSV file. Semicolons and tabs work too, and a short row gets empty cells."""
-    text = unicodedata.normalize("NFC", f.read())  # José typed on a Mac and on Windows is one person
-    return csv.DictReader(io.StringIO(text, newline=""), delimiter=max(",;\t", key=text.split("\n", 1)[0].count), restval="")
+def rates(given):
+    """{currency: value of one unit}, from "TRY=0.021"."""
+    out = {}
+    for text in given:
+        name, _, value = text.partition("=")
+        try:
+            out[name.strip().upper()] = Decimal(value.strip().replace(",", "."))
+        except InvalidOperation:
+            sys.exit(f"error: write a rate like USD=0.92, not {text}")
+        if out[name.strip().upper()] <= 0:
+            sys.exit(f"error: the rate of {name} must be more than 0")
+    return out
 
 
-SIGNS = str.maketrans({"٫": ".", "٬": "'", "．": ".", "，": ",", "،": ",", "⹁": ",", "’": "'", "´": "'", "\u00a0": " ", "\u202f": " ", "\u2009": " ", "−": "-", "–": "-", "—": "-"})
-FIGURE = re.compile(r"(?:^|(?<=[\s(+$€£¥₹-]))[.,]\d+|\d(?:.*\d)?", re.S)
-SHORT = re.compile(r"\s*(?:[万萬만億亿억千천]|(?:k|tsd|mil|mio|mln|million|thousand|lakh|lac|crore|bin|milyon|ribu|rb|juta|jt|тыс|млн|nghìn|ngàn|triệu|ألف|مليون|هزار|میلیون|हज़ार|लाख|करोड़|হাজার|লাখ|কোটি|พัน|หมื่น|แสน|ล้าน)(?![^\W\d_]))", re.I)
-MILS = re.compile(r"KWD|BHD|OMR|JOD|TND|LYD|\b(?:[KB]D|DT)\b|د\.? ?[كبأاتل]|ر\.? ?ع", re.I)  # currencies with three decimals
-UNIT = re.compile(r"%|(?<![^\W\d_])(?:k?g|kilo\w*|l|lit\w*|t|k?m|cm|mm|oz|lb|кг|г|л)(?![^\W\d_])", re.I)
+def names_in(cell):
+    """The people in a cell. "Ana;Ben" and "Ana, Ben" both mean two."""
+    cell = cell.replace("：", ":")
+    return [p.strip() for p in re.split("[;؛；、\n]" if re.search("[;؛；、\n]", cell) else "[,،，+&]", cell) if p.strip()]
 
 
-def decimal_comma(values, mark):
-    """Does this column write two and a half as 2,5? mark: what separates the columns."""
-    votes, open_, small, large = [], [], 0, 0
-    for v in (str(x or "").translate(SIGNS) for x in values):
-        m = FIGURE.search(v)
-        t, rest = (re.sub(r"[ ']", "", m[0]), v[:m.start()] + " " + v[m.end():]) if m else ("", "")
-        signs = re.findall("[.,]", t)
-        if not signs:
-            small, large = small + (0 < len(t) < 4), large + (len(t) > 3)
-        elif len(set(signs)) == 2 or len(signs) == 1 and (re.match(r"0*[.,]", t) or not re.search(r"[.,]\d{3}$", t)):
-            votes.append(signs[-1])
-        elif len(signs) == 1 and MILS.search(rest):
-            votes.append(signs[0])
-        elif len(signs) > 1 or re.search(r"[^\s\d.,:;()'+\u061c\u200e\u200f-]", rest) and not UNIT.search(rest):  # money like $1,250
-            votes.append("," if signs[0] == "." else ".")
-        else:
-            open_.append(signs[0])
-    if not votes and open_ and small and not large:  # 1.200 next to 900: the sign marks thousands
-        votes = ["," if open_[0] == "." else "."]
-    return votes.count(",") > votes.count(".") if votes else mark == ";"
-
-
-def number(text, comma=False):
-    """1,250.50 and 1.250,50 and 1'250.50 and 1,25,000 and १२५० and Rs. 500 and 80.- all work; comma decides the unclear case 1,250."""
-    t = str("" if text is None else text).translate(SIGNS)
-    m = FIGURE.search(t)
-    if not m or SHORT.match(t, m.end()):
-        raise InvalidOperation
-    before, after, t = t[:m.start()], t[m.end():], re.sub(r"(?<=\d)[ '](?=\d{3}(?!\d))", "", m[0])
-    signs = re.findall("[.,]", t)
-    if re.search(r"[^\d.,]", t) or len(signs) > 1 and signs[0] == signs[-1] and not re.search(r"[.,]\d{3}$", t):
-        raise InvalidOperation
-    if len(set(signs)) == 2 or re.match(r"0*[.,]", t):
-        point = signs[-1]
-    elif len(signs) > 1:
-        point = "." if signs[0] == "," else ","
-    elif signs and not re.search(r"[.,]\d{3}$", t):
-        point = signs[0]
-    else:
-        point = "," if comma else "."
-    minus = re.search(r"-[^\w-]*$|^\s*-", before) or re.match(r"\s*-\s*$", after)
-    return Decimal(("-" if minus else "") + t.replace("." if point == "," else ",", "").replace(point, "."))
-
-
-def read(path, decimals):
-    with open(path, encoding="utf-8-sig", newline="") as f:
-        reader = table(f)
-        rows = list(reader)
-    if not rows or not {"paid_by", "amount"} <= set(rows[0]):
-        sys.exit("error: the file needs the columns paid_by and amount (for and note are optional)")
-    out, people = [], []
-    comma = decimal_comma([r["amount"] for r in rows], reader.reader.dialect.delimiter)
-    for n, r in enumerate(rows, 2):
-        who = (r["paid_by"] or "").strip()
+def read(path, decimals, rate, others, columns):
+    """(expenses as (who, cents, shares), people, {foreign currency: sum})"""
+    rows = fields(path, ("paid_by", "amount"), columns)
+    money = {r.get("currency", "").upper() for _, r in rows} - {""}
+    if len(money - set(rate)) > 1:
+        sys.exit(f"error: the costs are in {', '.join(sorted(money))}. Choose the one in which everything is settled and give the value of one unit of each other currency in it, such as --rate {sorted(money)[0]}=0.92")
+    out, people, foreign, known = [], [], {}, {}
+    same = lambda name: known.setdefault(re.sub(r"\s+", " ", name).casefold(), name)  # ana and Ana are one person
+    comma = decimal_comma([r["amount"] for _, r in rows], rows.mark)
+    for n, r in rows:
+        who, unit = r["paid_by"], r.get("currency", "").upper()
         if not who:
             sys.exit(f"error: line {n}: paid_by is empty")
         try:
-            units = number(r["amount"], comma) * 10 ** decimals
-            shares = {}
-            for part in filter(None, (p.strip() for p in re.split("[;؛；、]", (r.get("for") or "").replace("：", ":")))):
+            who, amount, shares = same(who), number(r["amount"], comma), {}
+            for part in names_in(r.get("for", "")):
                 name, _, weight = part.partition(":")
-                shares[name.strip()] = Fraction(weight.strip() or "1")
+                shares[same(name.strip())] = Fraction(weight.strip().replace(",", ".") or "1")
         except (InvalidOperation, ValueError):
             sys.exit(f"error: line {n}: cannot read the amount or the shares. Write amounts in full, such as 30000 for 30k or 3万")
-        if units != units.to_integral_value():
+        units = amount * 10 ** decimals
+        if unit in rate:
+            foreign[unit] = foreign.get(unit, 0) + amount
+            units = (units * rate[unit]).quantize(Decimal(1), ROUND_HALF_UP)
+        elif units != units.to_integral_value():
             sys.exit(f"error: line {n}: {r['amount']} has more than {decimals} decimals")
         if any(w < 0 for w in shares.values()) or (shares and not sum(shares.values())):
             sys.exit(f"error: line {n}: weights must be positive")
         out.append((who, int(units), shares))
         people += [who, *shares]
-    return out, list(dict.fromkeys(people))
+    return out, list(dict.fromkeys([*people, *map(same, others)])), foreign
 
 
 def balances(expenses, people):
@@ -172,13 +145,21 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("file")
     p.add_argument("--decimals", type=int, default=2)
+    p.add_argument("--rate", action="append", default=[], metavar="USD=0.92", help="value of one unit of another currency; may be repeated")
+    p.add_argument("--people", default="", metavar="NAMES", help="more people who share the costs that are for everyone")
+    p.add_argument("--columns", help='other column names in the file, such as "paid_by=Zahler, amount=Betrag"')
+    p.add_argument("--out", help="also save the result as .xlsx or .csv")
     a = p.parse_args()
-    expenses, people = read(a.file, a.decimals)
+    rate = rates(a.rate)
+    expenses, people, foreign = read(a.file, a.decimals, rate, names_in(a.people), a.columns)
     money = lambda v: f"{Decimal(v) / 10 ** a.decimals:,.{a.decimals}f}"
     paid, share = balances(expenses, people)
     balance = {n: paid[n] - share[n] for n in people}
     transfers, exact = settle(balance)
-    print(f"{len(expenses)} costs, {money(sum(paid.values()))} in total, {len(people)} people\n")
+    print(f"{len(expenses)} costs, {money(sum(paid.values()))} in total, {len(people)} people: {', '.join(people)}")
+    for unit, amount in foreign.items():
+        print(f"{unit} {amount:,} at {rate[unit]} each")
+    print()
     for who, to, amount in transfers:
         print(f"{who} pays {to} {money(amount)}")
     if not transfers:
@@ -186,14 +167,17 @@ def main():
     print("\nname | paid | share | balance")
     for n in people:
         print(f"{n} | {money(paid[n])} | {money(share[n])} | {'+' if balance[n] > 0 else ''}{money(balance[n])}")
+    if a.out:
+        real = lambda v: Decimal(v) / 10 ** a.decimals
+        save(a.out, [["pays", "to", "amount"], *([w, t, real(v)] for w, t, v in transfers), [], ["name", "paid", "share", "balance"], *([n, real(paid[n]), real(share[n]), real(balance[n])] for n in people)])
+        print(f"\nsaved in {a.out}")
+    for i, x in enumerate(people):
+        for y in people[i + 1:]:
+            if min(len(x), len(y)) > 2 and SequenceMatcher(None, x.casefold(), y.casefold()).ratio() > 0.8:
+                print(f"\nnote: {x} and {y}: two people, or one written in two ways?")
     if not exact:
         print(f"\nnote: more than {EXACT_LIMIT} open balances, so a shorter list may exist")
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except (UnicodeDecodeError, csv.Error):
-        sys.exit("error: the file is not UTF-8 text. Save it again as UTF-8 (in Excel: CSV UTF-8)")
-    except OSError as e:
-        sys.exit(f"error: {e.strerror or e}: {e.filename or ''}")
+    main()

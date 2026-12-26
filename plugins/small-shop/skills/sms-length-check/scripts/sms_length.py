@@ -3,13 +3,20 @@
 
   python sms_length.py "Your order is ready"
   python sms_length.py message.txt --price 0.05 --people 2000
+  python sms_length.py "Hi {name}, your order {order} is ready" --table customers.xlsx --price 0.05 --out messages.xlsx     one message for every row
 """
 import argparse
 import os
+import re
 import sys
 import unicodedata
+from collections import Counter
+from pathlib import Path
 
-sys.stdout.reconfigure(encoding="utf-8")
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from files import read, save, table
+
 GSM = set("@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ !\"#¤%&'()*+,-./0123456789:;<=>?¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§¿abcdefghijklmnopqrstuvwxyzäöñüà")
 TWICE = set("^{}\\[~]|€\f")
 SWAP = {"“": '"', "”": '"', "„": '"', "«": '"', "»": '"', "‘": "'", "’": "'", "‚": "'", "`": "'", "´": "'", "ʼ": "'", "–": "-", "—": "-",
@@ -47,13 +54,43 @@ def parts(text):
     return "plain" if plain else "unicode", size, n, many - used
 
 
+def campaign(text, path, price, out):
+    """Fills {name} and other columns of a table into the text for every row, and counts the parts of each message."""
+    rows, key = table(path), lambda c: re.sub(r"[\s_-]+", "_", c.strip().casefold())
+    names = {key(c): c for c in rows.columns}
+    wanted = re.findall(r"\{([^{}\n]{1,60})\}", text)
+    lost = [w for w in wanted if key(w) not in names]
+    if lost:
+        sys.exit(f"error: the table has no column {lost[0]}. It has: {', '.join(rows.columns)}")
+    made, blank = [], []
+    for n, r in rows:
+        blank += [n] * any(not r[names[key(w)]] for w in wanted)
+        words = unicodedata.normalize("NFC", re.sub(r"\{([^{}\n]{1,60})\}", lambda m: r[names[key(m[1])]], text))
+        made.append((n, r, words, parts(words)))
+    count, total = Counter(p[2] for *_, p in made), sum(p[2] for *_, p in made)
+    print(f"{len(made)} messages, {total} parts" + (f", {total * price:,.2f}" if price else ""))
+    print("; ".join(f"{k} part{'s' if k > 1 else ''}: {c} messages" for k, c in sorted(count.items())))
+    usual = count.most_common(1)[0][0]
+    for n, _, words, p in sorted((m for m in made if m[3][2] > usual), key=lambda m: -m[3][1])[:5]:
+        print(f"  line {n} needs {p[2]}: {p[1]} units in the {p[0]} alphabet  {words[:70]!r}")
+    if blank:
+        print(f"check  a value is missing on lines {', '.join(map(str, blank[:20]))}: {made[[m[0] for m in made].index(blank[0])][2][:70]!r}")
+    if out:
+        save(out, [[*rows.columns, "message", "parts"], *([*r.values(), words, p[2]] for _, r, words, p in made)], "Messages", rows.mark or ",")
+        print(f"saved in {out}")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("text", help="the message in quotes, or a text file")
     p.add_argument("--price", type=float, help="price of one part")
     p.add_argument("--people", type=int, default=1)
+    p.add_argument("--table", help="customers as .xlsx, .ods or .csv; their columns fill the places such as {name}")
+    p.add_argument("--out", help="with --table: save every finished message, as .xlsx or .csv")
     a = p.parse_args()
-    text = unicodedata.normalize("NFC", open(a.text, encoding="utf-8-sig").read().rstrip("\n") if os.path.isfile(a.text) else a.text)
+    text = unicodedata.normalize("NFC", read(a.text).rstrip("\n") if os.path.isfile(a.text) else a.text)
+    if a.table:
+        return campaign(text, a.table, a.price, a.out)
     kind, size, n, free = parts(text)
     if not n:
         sys.exit("error: the message is empty")
@@ -81,9 +118,4 @@ def main():
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except UnicodeDecodeError:
-        sys.exit("error: the file is not UTF-8 text. Save it again as UTF-8 (in Excel: CSV UTF-8)")
-    except OSError as e:
-        sys.exit(f"error: {e.strerror or e}: {e.filename or ''}")
+    main()

@@ -2,17 +2,20 @@
 """Check whether IBANs and other bank numbers are well formed. Nothing leaves this machine.
 
   python iban.py "DE89 3704 0044 0532 0130 00"
-  python iban.py customers.csv --column iban
+  python iban.py customers.xlsx --out checked.xlsx        a list (Excel, OpenDocument or CSV), and a copy of it with the result in every row
 
 Also: US routing numbers (9 digits), CLABE (Mexico, 18 digits), CBU and CVU (Argentina, 22 digits), IFSC (India), BIC/SWIFT codes
 """
 import argparse
-import csv
-import io
+import os
 import re
 import sys
+from pathlib import Path
 
-sys.stdout.reconfigure(encoding="utf-8")
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from files import save, table
+
 # country : length : structure after the check digits (n digits, a capital letters, c letters or digits)
 # A star marks countries that use such numbers without being in the official registry.
 REGISTRY = """
@@ -86,10 +89,11 @@ def check(text):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("what", help="an IBAN in quotes, or a CSV file")
-    p.add_argument("--column", default="iban")
+    p.add_argument("what", help="a bank number in quotes, or a file with a list")
+    p.add_argument("--column", help="the column with the numbers. Found by itself when it is left out")
+    p.add_argument("--out", help="write a copy of the list with the result in every row, as .xlsx or .csv")
     a = p.parse_args()
-    if not a.what.lower().endswith(".csv"):
+    if not os.path.exists(a.what.partition("#")[0]) and not re.search(r"\.(csv|xlsx?|ods|tsv|txt)$", a.what, re.I):
         s, wrong = check(a.what)
         print(f"WRONG: {wrong}" if wrong else f"well formed: {' '.join(s[i:i + 4] for i in range(0, len(s), 4))}")
         if (found := other(s)) and not wrong:
@@ -97,31 +101,34 @@ def main():
         elif not wrong and RULES[s[:2]][2]:
             print(f"note: {s[:2]} is not in the official registry, so some banks refuse it")
         sys.exit(1 if wrong else 0)
-    with open(a.what, encoding="utf-8-sig", newline="") as f:
-        raw = f.read()
-    rows = list(csv.DictReader(io.StringIO(raw, newline=""), delimiter=max(",;\t", key=raw.split("\n", 1)[0].count)))
-    if not rows or a.column not in rows[0]:
-        sys.exit(f"error: no column {a.column!r}; name it with --column")
-    seen, bad, empty = {}, 0, 0
-    for n, r in enumerate(rows, 2):
-        if not (r[a.column] or "").strip():
+    rows = table(a.what)
+    if a.column:
+        column = next((c for c in rows.columns if c.casefold() == a.column.casefold()), None)
+    else:  # the column in which the most cells look like bank numbers
+        right = {c: sum(not check(r[c])[1] for _, r in rows if r[c]) for c in rows.columns}
+        column = max(right, key=lambda c: (right[c], "iban" in c.casefold()))
+        column = column if right[column] or "iban" in column.casefold() else None
+    if not column:
+        sys.exit(f"error: no column {a.column!r}" * bool(a.column) + "error: no column holds bank numbers" * (not a.column) + f". The file has: {', '.join(rows.columns)}. Name one with --column")
+    seen, bad, empty, out = {}, 0, 0, []
+    for n, r in rows:
+        said = "empty"
+        if not r[column]:
             empty += 1
-            continue
-        s, wrong = check(r[a.column])
-        if wrong:
-            bad += 1
-            print(f"line {n}: {s[:4]}...{s[-2:]}  {wrong}")
-        elif s in seen:
-            print(f"line {n}: same number as line {seen[s]}")
-        seen.setdefault(s, n)
-    print(f"\n{len(rows)} rows, {bad} wrong, {empty} empty")
+        else:
+            s, wrong = check(r[column])
+            said = f"WRONG: {wrong}" if wrong else f"same number as line {seen[s]}" if s in seen else "well formed"
+            bad += bool(wrong)
+            if said != "well formed":
+                print(f"line {n}: {s[:4]}...{s[-2:]}  {wrong or said}")
+            seen.setdefault(s, n)
+        out.append([*r.values(), said])
+    print(f"\n{len(rows)} rows, {bad} wrong, {empty} empty (column {column})")
+    if a.out:
+        save(a.out, [[*rows.columns, "result"], *out], "Checked", rows.mark or ",")
+        print(f"saved in {a.out}")
     sys.exit(1 if bad else 0)
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except (UnicodeDecodeError, csv.Error):
-        sys.exit("error: the file is not UTF-8 text. Save it again as UTF-8 (in Excel: CSV UTF-8)")
-    except OSError as e:
-        sys.exit(f"error: {e.strerror or e}: {e.filename or ''}")
+    main()

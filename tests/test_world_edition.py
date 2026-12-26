@@ -169,7 +169,7 @@ def read_number(text):
 
 
 def test_written_rules_for_numbers():
-    page, m = PAGES["numbers-dates-money"], program("recurring-charges-finder", "recurring")
+    page, m = PAGES["numbers-dates-money"], load(ROOT / "shared" / "figures.py")
     [examples] = all_rows(page)
     for written, value, why in examples:
         assert read_number(written) == (None if value == "open" else float(value)), (written, why)

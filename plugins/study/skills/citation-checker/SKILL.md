@@ -5,7 +5,7 @@ description: "Compares the citations in a paper with its reference list, in abou
 
 # Citation checker
 
-`scripts/check_citations.py` reads a Word, Markdown or text file. Python 3.9+, no packages.
+`scripts/check_citations.py` reads a Word, OpenDocument, PDF, Markdown or text file. Python 3.9+, no packages.
 
 ## Steps
 
@@ -22,6 +22,6 @@ Years of the Buddhist, Hijri and Iranian calendars are compared as they are writ
 
 ## Limits
 
-It compares names and years. It cannot tell whether a source supports the sentence. Footnotes in Word are not read, so a
-paper that cites only in footnotes cannot be checked. An author cited in one script and listed in another (Мураками and
-Murakami) counts as missing. Read each finding before you act on it.
+It compares names and years. It cannot tell whether a source supports the sentence. Footnotes in Word are read too, but only
+citations in brackets are found there, so a paper that writes its sources out in footnotes cannot be checked. An author
+cited in one script and listed in another (Мураками and Murakami) counts as missing. Read each finding before you act on it.

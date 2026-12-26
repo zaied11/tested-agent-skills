@@ -4,6 +4,9 @@
   python scale.py recipe.txt --servings 4 10
   python scale.py recipe.txt --pan 20 26          round pans, by diameter; 20x30 is a rectangle
   python scale.py recipe.txt --factor 0.5
+  python scale.py recipe.txt --metric             American cups, ounces and °F in milliliters, grams and °C; also together with one of the above
+
+Reads text, Word, saved web pages and PDF.
 """
 import argparse
 import math
@@ -11,8 +14,12 @@ import re
 import sys
 import unicodedata
 from fractions import Fraction
+from pathlib import Path
 
-sys.stdout.reconfigure(encoding="utf-8")
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from files import read
+
 MARKS = "".join(c for c in map(chr, range(0x300, 0x1E950)) if unicodedata.category(c)[0] == "M") + "\u200c\u200d"  # vowel signs, which \w leaves out
 GLYPH = {"½": "1/2", "⅓": "1/3", "⅔": "2/3", "¼": "1/4", "¾": "3/4", "⅛": "1/8", "⅜": "3/8", "⅝": "5/8", "⅞": "7/8"}
 SHOW = {Fraction(v): k for k, v in GLYPH.items()}
@@ -101,6 +108,35 @@ def nice(v, unit, rest="", comma=False):
     return text, abs(r - v) > v / 20
 
 
+# American measures in milliliters or grams. A dry cup of the kitchen is 240 ml, a teaspoon 5 ml.
+METRIC = [(r"fl(?:uid|\.)?\s*(?:oz|ounces?)\.?", 30, "ml"), (r"cups?|c\.", 240, "ml"), (r"tablespoons?|tbsps?\.?|tbs\.?|tblsp\.?", 15, "ml"), (r"teaspoons?|tsps?\.?", 5, "ml"), (r"pints?|pt\.?", 473, "ml"),
+          (r"quarts?|qt\.?", 946, "ml"), (r"gallons?|gal\.?", 3785, "ml"), (r"sticks?(?= (?:of )?(?:\w+ )?butter)", 113, "g"), (r"pounds?|lbs?\.?", 454, "g"), (r"ounces?|oz\.?", Fraction(2835, 100), "g"), (r"inch(?:es)?", Fraction(254, 100), "cm")]
+
+
+def shown_exactly(v):
+    whole, rest = divmod(v, 1)
+    return f"{whole} {rest}" if whole and rest else str(v)
+
+
+def metric(line):
+    """2 cups flour becomes 480 ml flour, and 350°F becomes 175 °C. Small spoons stay spoons, because every kitchen has them."""
+    celsius = lambda m: f"{round((int(m[1]) - 32) * 5 / 9 / 5) * 5} °C"
+    line = re.sub(r"\b(\d{2,3})\s*(?:°\s*F\b|º\s*F\b|degrees F(?:ahrenheit)?\b|F\b(?=[^\w]|$))", celsius, line)
+
+    def turn(m):
+        for name, size, unit in METRIC:
+            if re.fullmatch(name.split("(?=")[0], m[3].lower()):
+                values = [value(x) * size for x in (m[1], m[2]) if x]
+                if size in (5, 15) and max(values) < 60 or max(values) >= 10000:
+                    return m[0]
+                step = 1 if unit == "cm" else 5 if max(values) < 250 else 10
+                shown = [f"{max(round(v / step) * step, step):g}" for v in map(float, values)]
+                return "-".join(dict.fromkeys(shown)) + f" {unit}"
+        return m[0]
+    names = "|".join(n for n, _, _ in METRIC)
+    return re.sub(rf"(?<![\w./])({NUM})(?:\s*(?:-|–|to)\s*({NUM}))?[\s-]*({names})(?![^\W\d_])", turn, line, flags=re.I)
+
+
 def area(pan):
     sides = [float(x) for x in re.split(r"[x×*]", pan.lower())]
     return math.pi * sides[0] ** 2 / 4 if len(sides) == 1 else sides[0] * sides[1]
@@ -109,31 +145,41 @@ def area(pan):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("file")
-    g = p.add_mutually_exclusive_group(required=True)
+    g = p.add_mutually_exclusive_group()
     g.add_argument("--servings", nargs=2, metavar=("FROM", "TO"))
     g.add_argument("--pan", nargs=2, metavar=("FROM", "TO"))
     g.add_argument("--factor")
+    p.add_argument("--metric", action="store_true", help="turn American cups, ounces, pounds and °F into ml, g and °C")
     a = p.parse_args()
+    if not (a.servings or a.pan or a.factor or a.metric):
+        p.error("say what to do: --servings, --pan, --factor or --metric")
     try:
         factor = (Fraction(a.servings[1]) / Fraction(a.servings[0]) if a.servings else Fraction(a.factor) if a.factor
-                  else Fraction(area(a.pan[1]) / area(a.pan[0])).limit_denominator(1000))
+                  else Fraction(area(a.pan[1]) / area(a.pan[0])).limit_denominator(1000) if a.pan else Fraction(1))
         assert factor > 0
     except (ValueError, ZeroDivisionError, AssertionError):
         sys.exit("error: the sizes must be numbers above zero")
-    print(f"times {float(factor):.2f}\n")
+    say = (lambda x: print(metric(clean(x)))) if a.metric else print
+    print(f"times {float(factor):.2f}\n" if factor != 1 else "")
     careful, rounded, plain = [], [], []
-    recipe = open(a.file, encoding="utf-8-sig").read()
+    recipe = read(a.file)
     comma = bool(re.search(r"\d,\d", recipe)) and not re.search(r"\d\.\d", recipe)  # write 2,5 where the recipe does
     for line in recipe.splitlines():
         m = LINE.match(clean(line))
         parts = (*m.groups(), m[5]) if m else late(clean(line))
-        if not parts:
-            print(line)
-            if line.strip():
+        if not parts or factor == 1:
+            say(line)
+            if line.strip() and not parts and factor != 1:
                 plain.append(line.strip())
             continue
         lead, low, high, space, unit, rest, measure = parts
         texts = [nice(value(x) * factor, measure, rest, comma) for x in (low, high) if x]
+        if a.metric:
+            head, end = f"{lead}{'-'.join(shown_exactly(value(x) * factor) for x in (low, high) if x)}{space}{unit}", metric(rest)
+            if (new := metric(head + rest)) != head + end:  # the amount itself has another unit now
+                print(new)
+                continue
+            rest = end
         print(f"{lead}{'-'.join(t for t, _ in texts)}{space}{unit}{rest}")
         name = f"{unit}{rest}".strip() if m else lead.strip(" :：=-–—*•・")
         if any(off for _, off in texts):
@@ -149,9 +195,4 @@ def main():
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except UnicodeDecodeError:
-        sys.exit("error: the file is not UTF-8 text. Save it again as UTF-8 (in Excel: CSV UTF-8)")
-    except OSError as e:
-        sys.exit(f"error: {e.strerror or e}: {e.filename or ''}")
+    main()

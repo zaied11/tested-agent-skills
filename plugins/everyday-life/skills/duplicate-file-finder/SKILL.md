@@ -11,11 +11,14 @@ description: "Finds files with identical content in a folder, even under differe
 
 1. Run `python scripts/find_duplicates.py FOLDER`. For large folders add `--min-size 1MB` to start with what matters.
 2. Give the total waste first, then the biggest groups. Each group marks one copy as `keep`: the oldest one, and among
-   equals the one with the shortest path.
-3. Let the user decide. If they ask you to delete, show the exact list first and move the files to the bin or to a
-   separate folder rather than deleting them for good.
+   equals the one with the shortest path. When the user has a folder that should win, add `--prefer FOLDER/Photos`.
+   `--out duplicates.xlsx` saves the whole list.
+3. Let the user decide. When they say yes to the list, move the copies away instead of deleting them:
+   `python scripts/find_duplicates.py FOLDER --move-to COPIES`. One file of every group stays, and
+   `python scripts/find_duplicates.py --undo COPIES/moved.csv` puts everything back. The user deletes that folder later.
 
-Never remove a file from a program's own folder, a cloud-sync folder or a backup without asking about that folder by name.
+Never move a file out of a program's own folder, a cloud-sync folder or a backup without asking about that folder by name.
+Folders of programs such as `node_modules`, `AppData` and `Library` are left out of the search.
 
 ## Limits
 

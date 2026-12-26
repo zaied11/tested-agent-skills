@@ -11,7 +11,9 @@ the official registry. Python 3.9+, no packages.
 ## Steps
 
 1. One number: `python scripts/iban.py "DE89 3704 0044 0532 0130 00"`.
-2. A list: `python scripts/iban.py customers.csv --column iban`. Only the first four and last two characters are printed.
+2. A list from Excel, OpenDocument or CSV: `python scripts/iban.py customers.csv --out checked.xlsx`. It finds the column by
+   itself (or `--column Konto`), prints only the first four and last two characters of each number, and writes a copy of the
+   list with the result in every row.
 3. Give the reason the script prints. If a character is wrong, the user must read the number again from the source.
 
 Never repair a number yourself, even when the mistake looks obvious: a repaired number can belong to a stranger.

@@ -10,9 +10,13 @@ description: "Measures whether text is readable on its background by the WCAG ru
 ## Steps
 
 1. One pair: `python scripts/contrast.py "#8a8a8a" "#ffffff"` (text first, then background). Add `--large` for text from 24 px,
-   or from 19 px when bold, and `--ui` for icons and input borders.
-2. Many pairs: a CSV with `name, text, background, kind` (kind is empty, `large` or `ui`), then
-   `python scripts/contrast.py pairs.csv`. Take the colors from the CSS or theme, not from a screenshot.
+   or from 19 px when bold, and `--ui` for icons and input borders. Colors can also be rgb(), hsl(), oklch() or names, with
+   opacity. Write the AARRGGBB of Android and Flutter as `0xFF1A2B3C`.
+2. Many pairs:
+   - `python scripts/contrast.py style.css` tests every rule of a style sheet, or of the styles in an `.html` file, with its
+     variables and its dark theme. It cannot know which box an element lies in, so look at each result before you report it.
+   - `python scripts/contrast.py pairs.csv` tests a table (also Excel) with `name, text, background, kind`; kind is empty,
+     `large` or `ui`. Take the colors from the CSS or theme, not from a screenshot.
 3. Report failing pairs with the ratio and the suggested color. Offer both repairs, changing the text or the background, when
    a brand color must stay.
 4. For text over a photo or a gradient, test the lightest and the darkest spot behind the letters.

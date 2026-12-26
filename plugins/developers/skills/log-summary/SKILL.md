@@ -10,7 +10,8 @@ Python 3.9+, no packages.
 
 ## Steps
 
-1. Run `python scripts/log_summary.py app.log`. Errors and warnings come first. Compressed `.gz` files work too.
+1. Run `python scripts/log_summary.py app.log`. Errors and warnings come first. Several files at once, compressed `.gz` files
+   and logs with one JSON object a line (Docker, journald, pino, structlog) work too.
 2. If the user knows when the trouble began, add `--since "2026-12-26 14:00"` in the time zone of the log, which is often UTC
    and not the user's own. Messages that never appeared before that time are marked NEW; start with them.
 3. Look at the first new error, not the most frequent one: the frequent ones are often consequences.

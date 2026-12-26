@@ -9,7 +9,8 @@ description: "Cleans Arabic text without changing words: Latin commas and questi
 
 ## Steps
 
-1. Run `python scripts/clean_ar.py text.txt` to see what would change, then add `-o clean.txt` to write it.
+1. Run `python scripts/clean_ar.py text.txt` to see what would change, then add `-o clean.txt` to write it. A Word file stays a
+   Word file with its fonts and tables: `python scripts/clean_ar.py letter.docx -o clean.docx`. It also reads PDF and web pages.
 2. Choose only when the user wants it:
    - `--digits western` (123) or `--digits arabic` (١٢٣) to use one kind of digits
    - `--no-harakat` to remove vowel marks. Never do this to Quran verses, poetry or language lessons

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """List the words of a text that are worth learning, most frequent first, in any language.
 
-  python mine_words.py article.txt --known known.txt --top 30
-  python mine_words.py film.srt --csv words.csv
+  python mine_words.py article.docx --known known.txt --top 30
+  python mine_words.py film.srt --out words.xlsx --cards cards.txt
+
+Reads text, subtitles (.srt, .vtt), e-books (.epub), Word, OpenDocument, web pages and PDF, in any encoding.
 """
 import argparse
-import csv
 import re
 import sys
 import unicodedata
@@ -13,7 +14,10 @@ import warnings
 from collections import Counter, defaultdict
 from pathlib import Path
 
-sys.stdout.reconfigure(encoding="utf-8")
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from files import read, save
+
 MARKS = "".join(c for c in map(chr, range(0x300, 0x1E950)) if unicodedata.category(c)[0] == "M") + "\u200c\u200d"  # vowel signs, which \w leaves out
 WORD = re.compile(rf"[^\W\d_](?:[^\W\d_]|[{MARKS}])*(?:['’][^\W\d_](?:[^\W\d_]|[{MARKS}])*)*")
 END = r"(?<=[.!?…؟۔।॥։።])\s+|(?<=[。！？])\s*|\n{2,}"  # the ends of sentences in Latin, Arabic, Urdu, Hindi, Armenian, Ethiopic and Chinese writing
@@ -65,9 +69,10 @@ def main():
     p.add_argument("file")
     p.add_argument("--known", nargs="+", default=[], help="files with words to skip, one per line")
     p.add_argument("--top", type=int, default=30)
-    p.add_argument("--csv", help="also write word, times, example")
+    p.add_argument("--out", "--csv", help="also write word, times and example into an .xlsx or .csv file")
+    p.add_argument("--cards", metavar="FILE", help="also write the sentences with a gap as cards for the flashcard-builder skill")
     a = p.parse_args()
-    text = unicodedata.normalize("NFC", open(a.file, encoding="utf-8-sig", errors="replace").read())
+    text = unicodedata.normalize("NFC", read(a.file))
     if a.file.lower().endswith((".srt", ".vtt")):
         text = re.sub(r"(?m)^\s*(\d+|WEBVTT.*|.*-->.*)\s*$", "", text)
         text = re.sub(r"<[^>]+>|\{[^}]+\}", "", text)
@@ -86,7 +91,7 @@ def main():
     best, second = sorted(share, key=share.get, reverse=True)[:2]
     language = best if share[best] > 0.2 or share[best] > 0.1 and share[best] > 2.5 * share[second] else script
     common = COMMON.get(language, set())
-    known = {small(unicodedata.normalize("NFC", w.strip())) for f in a.known for w in open(f, encoding="utf-8-sig") if w.strip()}
+    known = {small(unicodedata.normalize("NFC", w.strip())) for f in a.known for w in re.split("[\n,;]", read(f)) if w.strip()}
     names, lower, example, seen = Counter(), set(), defaultdict(list), defaultdict(Counter)
     for s, words in zip(sentences, lists):
         for i, w in enumerate(words):
@@ -118,15 +123,19 @@ def main():
           "note: there is no list of common words for this language. Write its 100 most common little words into a file, one per line, and add it with --known.\n")
     for times, base, others, best in fresh[:a.top]:
         print(f"{base}{' (' + ', '.join(others) + ')' if others else ''} | {times}x | {best[:200]}")
-    if a.csv:
-        with open(a.csv, "w", encoding="utf-8-sig", newline="") as f:
-            csv.writer(f).writerows([["word", "times", "example"], *([b, t, s] for t, b, _, s in fresh[:a.top])])
+    if a.out:
+        save(a.out, [["word", "times", "example"], *([b, t, s] for t, b, _, s in fresh[:a.top])], "Words")
+    if a.cards:
+        made = 0
+        with open(a.cards, "w", encoding="utf-8") as f:
+            for _, base, others, s in fresh[:a.top]:
+                there = sorted({base, *others}, key=len, reverse=True)
+                gap = re.sub(rf"(?<![^\W\d_])({'|'.join(map(re.escape, there))})(?![^\W\d_])" if not script else "|".join(map(re.escape, there)), "____", s, flags=re.I)
+                if WORD.search(gap):  # a heading of one word leaves nothing to read
+                    f.write(f"{gap.replace('|', '/')} | {base}\n")
+                    made += 1
+        print(f"\n{made} cards written to {a.cards}")
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except (UnicodeDecodeError, csv.Error):
-        sys.exit("error: the file is not UTF-8 text. Save it again as UTF-8 (in Excel: CSV UTF-8)")
-    except OSError as e:
-        sys.exit(f"error: {e.strerror or e}: {e.filename or ''}")
+    main()

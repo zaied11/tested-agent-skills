@@ -50,7 +50,7 @@ def pixels(path):
                 h, w = struct.unpack(">HH", d[i + 5:i + 9])
                 return (h, w) if turned else (w, h)
             i += 2 + n
-    raise ValueError("not a readable JPEG, PNG, GIF or WebP picture")
+    raise ValueError("not a readable JPEG, PNG, GIF or WebP picture. Export an iPhone photo (HEIC) or a PDF page as JPEG or PNG first")
 
 
 def length(text, default):
