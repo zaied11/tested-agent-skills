@@ -1,0 +1,195 @@
+"""The text edition in directory/: nothing but text and pictures, up to date, and its written rules give what the programs give."""
+import base64
+import importlib.util
+import json
+import random
+import re
+from bisect import bisect_right
+from datetime import date, timedelta
+from decimal import Decimal
+
+from conftest import ROOT, SKILLS
+
+EDITION = ROOT / "directory" / "arabic"
+PAGES = {p.parent.name: p.read_text(encoding="utf-8") for p in EDITION.glob("skills/*/SKILL.md")}
+
+
+def load(path):
+    spec = importlib.util.spec_from_file_location(path.stem, path)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def program(skill, script):
+    return load(SKILLS[skill] / "scripts" / f"{script}.py")
+
+
+def rows(text):
+    """The cells of every table line, without the head and the line under it."""
+    lines = [line.strip().strip("|").split("|") for line in text.splitlines() if line.lstrip().startswith("|")]
+    rule = next(i for i, cells in enumerate(lines) if set("".join(cells)) == {"-"})
+    return [[c.strip() for c in cells] for cells in lines[rule + 1:]]
+
+
+def section(text, title):
+    return re.search(rf"^## {re.escape(title)}\n(.*?)(?=^## |\Z)", text, re.S | re.M)[1]
+
+
+def test_only_text_and_pictures():
+    text = 0
+    for f in (p for p in EDITION.rglob("*") if p.is_file()):
+        data = f.read_bytes()
+        if f.suffix == ".png":
+            continue
+        assert f.suffix in (".md", ".txt", ".json") or f.name == "LICENSE", f
+        assert not data.startswith(b"#!") and b"\0" not in data and data.decode("utf-8"), f
+        text += len(data)
+    assert text < 500_000
+    assert (EDITION / "LICENSE").read_bytes() == (ROOT / "LICENSE").read_bytes()
+    about, other = (json.loads((p / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8")) for p in (EDITION, ROOT / "plugins" / "arabic"))
+    assert about["name"] == other["name"]
+    assert sorted(PAGES) == sorted(p.name for p in (ROOT / "plugins" / "arabic" / "skills").iterdir())
+    for name, page in PAGES.items():
+        front = page.split("---\n")[1]
+        assert re.findall(r"^(\w[\w-]*):", front, re.M) == ["name", "description"] and f"name: {name}\n" in front
+        assert "scripts/" not in page, "the text edition has no programs"
+        for path in re.findall(r"`(references/[^`]+)`", page):
+            assert (EDITION / "skills" / name / path).exists(), path
+
+
+def test_tables_are_up_to_date():
+    for name, text in load(ROOT / "make_tables.py").tables().items():
+        assert (ROOT / name).read_text(encoding="utf-8") == text, "run: python make_tables.py"
+
+
+class Book:
+    """Writes an amount with nothing but the words and rules on the page."""
+
+    def __init__(self):
+        page = PAGES["amount-in-words"]
+        tables = (EDITION / "skills/amount-in-words/references/currencies.md").read_text(encoding="utf-8")
+        numbers = rows(section(page, "Number words").split("- Tens")[0])
+        self.ones = [[w for r in numbers[:3] for w in r[k].split("، ")] for k in (1, 2)]
+        self.teens = [numbers[3][k].split("، ") for k in (1, 2)]  # 11 and 12
+        self.after_tens = [{int(n) % 10: w.split(" و")[0] for r in (numbers[5], numbers[7]) for n, w in zip(re.findall(r"\d+", r[0]), r[k].split("، "))} for k in (1, 2)]
+        self.tens, self.hundreds = (re.search(rf"- {n}: (.*)", page)[1].split("، ") for n in ("Tens", "Hundreds"))
+        self.scales = [(r[0], r[1], r[2].split()[-1], r[3].split()[-1]) for r in rows(section(page, "Number words").split("counted themselves:")[1])]
+        self.money = {r[0]: r[1:] for r in rows(tables.split("## Small units")[0])}
+        self.small = {r[0]: r for r in rows(section(tables, "Small units"))}
+
+    def group(self, n, k):
+        out, r = [self.hundreds[n // 100 - 1]] if n >= 100 else [], n % 100
+        if 1 <= r <= 10:
+            out.append(self.ones[k][r - 1])
+        elif 11 <= r <= 12:
+            out.append(self.teens[k][r - 11])
+        elif 13 <= r <= 19:
+            out.append(f"{self.ones[k][r - 11]} {self.teens[k][0].split()[1]}")
+        elif r:
+            out += [self.after_tens[k].get(r % 10, self.ones[k][r % 10 - 1])] if r % 10 else []
+            out.append(self.tens[r // 10 - 2])
+        return out
+
+    def scaled(self, g, scale):
+        r = g % 100
+        if g > 100 and r in (1, 2):
+            return self.scaled(g - r, scale) + [scale[r - 1]]
+        if g <= 2:
+            return [scale[g - 1]]
+        count = "مئتا" if g == 200 else " و".join(self.group(g, 0))
+        return [f"{count} {scale[0 if not r else 2 if r <= 10 else 3]}"]
+
+    def counted(self, n, forms, k):
+        one, two, few, many = forms
+        if n <= 2:
+            return (f"صفر {one}", f"{one} {self.ones[k][0]}", two)[n]
+        r = n % 100
+        if r in (1, 2):
+            return f"{self.counted(n - r, forms, k)} و{self.counted(r, forms, k)}"
+        parts, left = [], n // 1000
+        for scale in self.scales:
+            parts, left = (self.scaled(left % 1000, scale) if left % 1000 else []) + parts, left // 1000
+        text = " و".join(parts + self.group(n % 1000, k))
+        return f"{text} {few if r <= 10 else many}" if r else f"{re.sub('(?<=ا)ن$|ًا$', '', text)} {one}"
+
+    def write(self, amount, code):
+        *forms, gender, unit = self.money[code]
+        per, name = unit.split(" ", 1)
+        whole, part = divmod(int(amount * int(per)), int(per))
+        *small, small_gender = self.small[name]
+        out = [self.counted(whole, forms, gender == "feminine")] if whole or not part else []
+        out += [self.counted(part, small, small_gender == "feminine")] if part else []
+        return f"فقط {' و'.join(out)} لا غير"
+
+
+def test_written_rules_for_amounts():
+    book, m, rng, done = Book(), program("amount-in-words", "amount_words"), random.Random(1448), 0
+    assert list(book.money) == list(m.MONEY)
+    for code, money in book.money.items():
+        per = int(money[5].split()[0])
+        amounts = [Decimal(n) for n in range(1300)] + [Decimal(n) / per for n in range(per)]
+        for _ in range(1200):
+            n = rng.randrange(10 ** rng.randrange(4, 15))
+            n = n // 1000 * 1000 + rng.choice((0, 1, 2, 100, 200, 101, 202)) if rng.random() < .3 else n
+            n = n // 10 ** 6 * 10 ** 6 + rng.choice((0, 1000, 2000, 101000, 102000, 200000, 202000)) if rng.random() < .3 else n
+            amounts.append(n + Decimal(rng.randrange(per)) / per)
+        for amount in amounts:
+            assert book.write(amount, code) == m.write(amount, code, "ar"), (amount, code)
+        done += len(amounts)
+    assert done > 50_000
+
+
+def test_written_steps_for_dates():
+    h = program("hijri-date-converter", "hijri")
+    folder = EDITION / "skills/hijri-date-converter/references"
+    years = {int(y): [date.fromisoformat(d) for d in days.split()] for y, days in re.findall(r"^- (\d{4}): (.*)$", (folder / "all-years.md").read_text(encoding="utf-8"), re.M)}
+    near = {int(r[0]): [c.split() for c in r[1:]] for r in rows((folder / "years-1445-1460.md").read_text(encoding="utf-8"))}
+    for y, cells in near.items():
+        assert [date.fromisoformat(d) for d, _ in cells] == years[y] and all(f"{date.fromisoformat(d):%a}" == w for d, w in cells)
+    firsts = sorted((d, y, k) for y, days in years.items() for k, d in enumerate(days, 1))
+    starts, day = [f[0] for f in firsts], firsts[0][0]
+    while day <= h.STARTS[-1] - timedelta(1):
+        first, y, k = firsts[bisect_right(starts, day) - 1]  # the latest first day that is not after the date
+        assert h.to_hijri(day) == (y, k, (day - first).days + 1), day
+        day += timedelta(1)
+    for n, names in enumerate(h.MONTHS, 1):
+        assert f"| {n} | {names[0]} | {names[1]} |" in PAGES["hijri-date-converter"]
+
+
+def test_cleaning_examples():
+    m = program("arabic-text-cleaner", "clean_ar")
+    for fault, before, after in rows(PAGES["arabic-text-cleaner"]):
+        assert m.clean(before)[0] == after, fault
+
+
+def test_plural_pattern():
+    m = program("arabic-plural-check", "arabic_plural_check")
+    pattern = re.search(r"`(\{count, plural, .*)`", PAGES["arabic-plural-check"])[1]
+    [(variable, cases)] = m.plurals(pattern)
+    assert list(cases) == [r[0] for r in rows(PAGES["arabic-plural-check"])] and m.problem("files", variable, cases) is None
+
+
+def test_search_function():
+    page = PAGES["arabic-search-fold"]
+    blocks = dict(re.findall(r"^```(ts|python)\n(.*?)^```$", page, re.S | re.M))
+    assert blocks["ts"] == (SKILLS["arabic-search-fold"] / "assets" / "arabicFold.ts").read_text(encoding="utf-8")
+    ours, fold = {}, program("arabic-search-fold", "arabic_fold").fold
+    exec(blocks["python"], ours)
+    pairs = rows(page)
+    assert len(pairs) == 6 and all(ours["fold"](a) == ours["fold"](b) == fold(a) and a != b for a, b in pairs)
+
+
+def test_invoice_example():
+    page = PAGES["zatca-qr-reader"]
+    data, values = base64.b64decode(re.search(r"```text\n(.*)\n```", page)[1]), []
+    while data:
+        assert data[0] == len(values) + 1
+        values.append(data[2:2 + data[1]].decode("utf-8"))
+        data = data[2 + data[1]:]
+    assert ", ".join(values) == re.search(r"must give: (.*)\.\n", page)[1]
+
+
+def test_readme():
+    text = (EDITION / "README.md").read_text(encoding="utf-8")
+    assert all(f"- **{name}**: " in text for name in PAGES)
