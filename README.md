@@ -711,7 +711,17 @@ The tests run the programs on normal, missing, empty and damaged files. Where a 
 
 | المهارة · Skill | قورنت مع · Compared with | الحالات · Cases | الفروق · Differences |
 |---|---|---|---|
-| loan-planner | numpy-financial | 500 loans | 0 |\n| iban-check | schwifty | 3,000 numbers, right and damaged | 0 |\n| cron-explainer | croniter | 2,000 schedules | 0 |\n| hijri-date-converter | hijridate | 48,195 days | 0 |\n| workday-calculator | numpy | 300 deadlines | 0 |\n| pilot-size-planner | scipy | 1,500 test results | 0 |\n| ab-test-judge | statsmodels | 1,000 tests | 0 |\n| color-contrast-fixer | wcag-contrast-ratio | 5,000 color pairs | 0 |\n| amount-in-words | num2words (English) | 5,000 amounts | 0 |\n| photo-privacy-cleaner | Pillow | 48 photos | 0 |\n| calendar-file-maker | icalendar | 1,153 appointments in 8 time zones | 0 |
+| loan-planner | numpy-financial | 500 loans | 0 |
+| iban-check | schwifty | 3,000 numbers, right and damaged | 0 |
+| cron-explainer | croniter | 2,000 schedules | 0 |
+| hijri-date-converter | hijridate | 48,195 days | 0 |
+| workday-calculator | numpy | 300 deadlines | 0 |
+| pilot-size-planner | scipy | 1,500 test results | 0 |
+| ab-test-judge | statsmodels | 1,000 tests | 0 |
+| color-contrast-fixer | wcag-contrast-ratio | 5,000 color pairs | 0 |
+| amount-in-words | num2words (English) | 5,000 amounts | 0 |
+| photo-privacy-cleaner | Pillow | 48 photos | 0 |
+| calendar-file-maker | icalendar | 1,153 appointments in 8 time zones | 0 |
 
 `python -m pytest` · `python tests/compare_with_libraries.py`
 
