@@ -412,11 +412,11 @@ All of them in Claude Code · كلها معًا: `/plugin install tested-office-
 
 [`meeting-time-finder`](plugins/office/skills/meeting-time-finder/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/meeting-time-finder.zip)
 
-Finds meeting times for people in different cities with each person's hours and weekend, and warns about clock changes. It knows about 690 cities and countries, but no public holidays.
+Finds meeting times for people in different cities with each person's hours and weekend, and warns about clock changes. It also tells you when the computer does not know the clock rules that are new since 2026 in Morocco, Cuba and Canada. It knows about 690 cities and countries, but no public holidays.
 
 Example: "A 45-minute call between São Paulo, Mumbai and New York: when?"
 
-تجد أوقاتًا تناسب أشخاصًا في مدن مختلفة حسب ساعات عمل كل منهم وعطلته، وتنبهك إلى تغيير التوقيت الصيفي. تعرف نحو 690 مدينة ودولة، ولا تعرف العطل الرسمية.
+تجد أوقاتًا تناسب أشخاصًا في مدن مختلفة حسب ساعات عمل كل منهم وعطلته، وتنبهك إلى تغيير التوقيت الصيفي. وتنبهك أيضًا إذا كانت بيانات التوقيت في الجهاز أقدم من قواعد 2026 الجديدة في المغرب وكوبا وكندا. تعرف نحو 690 مدينة ودولة، ولا تعرف العطل الرسمية.
 
 مثال: «اجتماع 45 دقيقة بين ساو باولو ومومباي ونيويورك. متى يكون؟»
 

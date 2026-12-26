@@ -125,6 +125,18 @@ def event(row, n, tz):
     return start, end, whole, out + ["END:VEVENT"]
 
 
+NEW = {"Africa/Casablanca": 0, "Africa/El_Aaiun": 0, "America/Havana": -4, "Cuba": -4, "America/Winnipeg": -5, "Canada/Central": -5, "America/Edmonton": -6, "Canada/Mountain": -6,
+       "America/Yellowknife": -6, "America/Inuvik": -6, "America/Vancouver": -7, "Canada/Pacific": -7}  # hours from UTC in January 2027, after the new clock rules of 2026
+
+
+def outdated(zone):
+    """A warning when the time zone data of this computer does not know the new rules, or ''."""
+    if zone.key not in NEW or datetime(2027, 1, 15, tzinfo=zone).utcoffset() == timedelta(hours=NEW[zone.key]):
+        return ""
+    return (f"the time zone data of this computer is older than the new clock rules of {zone.key}, so times there can be an hour off. "
+            'Run: pip install -U tzdata, then repeat the command with PYTHONTZPATH="" in front of it')
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("file")
@@ -163,6 +175,8 @@ def main():
         if not whole and start.replace(tzinfo=zone).astimezone(UTC).astimezone(zone).replace(tzinfo=None) != start:
             print("  warning: this time does not exist, the clocks jump over it that night")
     print(f"\n{len(made)} events written to {a.out}, time zone {a.tz}")
+    if warning := outdated(ZoneInfo(a.tz)):
+        print(f"WARNING: {warning}")
 
 
 if __name__ == "__main__":

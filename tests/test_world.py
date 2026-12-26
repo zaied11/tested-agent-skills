@@ -1,6 +1,8 @@
 """The general skills have to work with the languages, numbers, dates, files and bank codes of every country, not only of one."""
 import re
 import unicodedata
+from importlib import resources
+from pathlib import Path
 
 import pytest
 from conftest import ROOT, SKILLS
@@ -17,7 +19,7 @@ def test_instructions_speak_to_everybody():
         assert all(ord(c) < 0x250 for c in description), name
 
 
-@pytest.mark.parametrize("mark", ["def number(text, comma=False)", "def dates(", "def guesses("])
+@pytest.mark.parametrize("mark", ["def number(text, comma=False)", "def dates(", "def guesses(", "NEW = {", "def outdated("])
 def test_shared_functions_are_the_same_everywhere(mark):
     """Each skill stands alone, so a few functions are copied into several programs. A repair must reach all copies."""
     found = {}
@@ -45,6 +47,29 @@ def test_names_in_any_script(run):
     table = "paid_by；amount；for\n小明；90；小明；\n".replace("；", ",").replace("小明,\n", "小明；田中、José\n") + unicodedata.normalize("NFD", "José") + ",0,José\n"
     out = run("shared-expenses-settler/settle.py", "e.csv", ok=0, files={"e.csv": table})[1]
     assert "3 people" in out and "José pays 小明 30.00" in out and "田中 pays 小明 30.00" in out
+
+
+def test_old_time_zone_data(run, monkeypatch):
+    """Morocco, Cuba and a large part of Canada have new clock rules since 2026. A computer that does not know them must not be trusted silently."""
+    from datetime import datetime, timedelta
+    from zoneinfo import TZPATH
+    m = load("cron-explainer/scripts/cron.py")
+    today = {z: m.ZoneInfo(z) for z in m.NEW if "/" in z}
+    if any(datetime(2027, 1, 15, tzinfo=z).utcoffset() != timedelta(hours=m.NEW[k]) for k, z in today.items()):
+        pytest.skip("this computer itself has old time zone data")
+    meeting = ("meeting-time-finder/find_time.py", "--date", "2027-01-18", "A=Casablanca", "B=London")
+    events = {"e.csv": "title,start\nTea,2027-01-18 10:00\n"}
+    assert "WARNING" not in run(*meeting, ok=0)[1] + run("calendar-file-maker/make_ics.py", "e.csv", "--tz", "America/Havana", ok=0, files=events)[1]
+    for zone, twin in (("Africa/Casablanca", "Africa/Lagos"), ("America/Havana", "America/New_York"), ("Europe/London", "Europe/London")):  # zones with the old rules
+        source = next((f for f in (Path(p) / twin for p in TZPATH) if f.exists()), None)
+        data = source.read_bytes() if source else (resources.files("tzdata") / "zoneinfo" / twin).read_bytes()
+        (run.dir / "old" / zone).parent.mkdir(parents=True, exist_ok=True)
+        (run.dir / "old" / zone).write_bytes(data)
+    monkeypatch.setenv("PYTHONTZPATH", str(run.dir / "old"))
+    assert "older than the new clock rules of Africa/Casablanca" in run(*meeting)[1]
+    assert "older than the new clock rules of America/Havana" in run("calendar-file-maker/make_ics.py", "e.csv", "--tz", "America/Havana", ok=0)[1]
+    assert "older than the new clock rules of America/Havana" in run("cron-explainer/cron.py", "0 9 * * *", "--tz", "America/Havana", ok=0)[1]
+    assert "WARNING" not in run("cron-explainer/cron.py", "0 9 * * *", "--tz", "Europe/London", ok=0)[1]
 
 
 STATEMENTS = {  # country: (encoding, header, line with {m} for the month, monthly price)

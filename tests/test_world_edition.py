@@ -338,6 +338,23 @@ def test_beginnings_of_codes():
     assert len(currencies) == 44 and all(m.CURRENCY[k] == v for k, v in currencies.items())
 
 
+def test_rules_for_links():
+    m, page = program("qr-code-explainer", "qr_explain"), PAGES["qr-code-content"]
+    look = lambda address: m.explain(address)
+    owner = lambda address: dict(look(address).fields).get("belongs to")
+    assert "`mybank.com.pay-secure.example` belongs to `pay-secure.example`" in page and owner("https://mybank.com.pay-secure.example/x") == "pay-secure.example"
+    for ending in re.findall(r"`(\.\w+\.\w+)`", page.split("With endings such as")[1].split("\n\n")[0]):
+        assert owner(f"https://www.shop{ending}/x") == f"shop{ending}"
+    example = re.search(r"`(https://www\.mybank[^`]+)`", page)[1]
+    assert owner(example) == "pay-now.example" and look(example).warn
+    assert "`https://203.0.113.7/pay`" in page and look("https://203.0.113.7/pay").warn
+    for ending in (".apk", ".exe", ".msi", ".dmg", ".mobileconfig"):
+        assert f"`{ending}`" in page and look(f"https://shop.example/get/app{ending}").warn
+    for host in ("bit.ly/x", "t.co/x", "someone.github.io/", "someone.netlify.app/", "sites.google.com/view/x", "forms.gle/x"):
+        r = look(f"https://{host}")
+        assert f"`{host.replace('someone.', '').split('/')[0]}`" in page and r.note and not r.warn, host
+
+
 def test_lines_of_bank_codes():
     m, text = program("qr-code-explainer", "qr_explain"), book("qr-code-content", "payment-codes")
     lines = [f"line {i}" for i in range(1, 32)]

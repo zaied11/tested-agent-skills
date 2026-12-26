@@ -18,7 +18,8 @@ description: "Turns a list of events into a calendar file (.ics) for Google, App
    - `remind`: minutes before the start.
 2. Ask for the city when the time zone is not certain, then run
    `python scripts/make_ics.py events.csv --tz America/Sao_Paulo -o events.ics` with the zone of that city.
-3. Read the printed list back to the user. The weekday in it is the quickest way to notice a wrong date.
+3. Read the printed list back to the user. The weekday in it is the quickest way to notice a wrong date. If it warns about old
+   time zone data, do what it says and make the file again.
 4. Tell them how to open it: tap the file on a phone, or use Import in the calendar's settings on a computer.
 
 ## Limits

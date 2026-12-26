@@ -22,6 +22,18 @@ SEVERAL = "australia brazil canada mexico russia indonesia usa us unitedstates u
 plain = lambda text: re.sub(r"[\W_]+", "", unicodedata.normalize("NFKD", text).lower())  # São Paulo, Sao_Paulo and sao paulo are one
 
 
+NEW = {"Africa/Casablanca": 0, "Africa/El_Aaiun": 0, "America/Havana": -4, "Cuba": -4, "America/Winnipeg": -5, "Canada/Central": -5, "America/Edmonton": -6, "Canada/Mountain": -6,
+       "America/Yellowknife": -6, "America/Inuvik": -6, "America/Vancouver": -7, "Canada/Pacific": -7}  # hours from UTC in January 2027, after the new clock rules of 2026
+
+
+def outdated(zone):
+    """A warning when the time zone data of this computer does not know the new rules, or ''."""
+    if zone.key not in NEW or datetime(2027, 1, 15, tzinfo=zone).utcoffset() == timedelta(hours=NEW[zone.key]):
+        return ""
+    return (f"the time zone data of this computer is older than the new clock rules of {zone.key}, so times there can be an hour off. "
+            'Run: pip install -U tzdata, then repeat the command with PYTHONTZPATH="" in front of it')
+
+
 def zone(name):
     zones = available_timezones()
     if not zones:
@@ -78,6 +90,8 @@ def main():
         start = first + timedelta(minutes=15 * i)
         options.append((start, [stretch(x, start, start + length) for x in team]))
     print("time zones: " + ", ".join(f"{x[0]} {x[1].key}" for x in team) + "\n")
+    for warning in dict.fromkeys(filter(None, (outdated(x[1]) for x in team))):
+        print(f"WARNING: {warning}\n")
     show = lambda t, x: f"{x[0]} {t.astimezone(x[1]):%a %H:%M}"
     good = [s for s, off in options if not any(off)]
     if good:

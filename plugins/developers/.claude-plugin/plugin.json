@@ -1,7 +1,7 @@
 {
   "name": "tested-developer-tools",
   "displayName": "Tested Developer Tools",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Compare .env files, explain cron, test regular expressions, find breaking OpenAPI changes and risky PostgreSQL migrations, condense logs, find hidden characters and right-to-left layout bugs.",
   "author": {
     "name": "zaied11",

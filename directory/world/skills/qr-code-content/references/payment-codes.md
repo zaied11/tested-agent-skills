@@ -60,7 +60,7 @@ If the lengths do not fit, the code was cut off or changed: warn.
 
 ## Codes in lines
 
-**BCD, a transfer in euros.** Line 1 BCD, 2 version 001 or 002, 3 encoding, 4 SCT, 5 BIC, 6 name of the receiver, 7 IBAN, 8 amount
+**BCD, a transfer in euros.** Line 1 BCD, 2 version 001 or 002, 3 encoding, 4 SCT or INST (at once), 5 BIC, 6 name of the receiver, 7 IBAN, 8 amount
 such as EUR12.50, 9 purpose, 10 reference, 11 message, 12 a note. Lines at the end can be missing. The amount is always in
 euros.
 
@@ -80,7 +80,7 @@ postal code and town, country. 19 amount, 20 CHF or EUR. 21 to 27 the payer. 28 
 | `K:PR\|` | Serbia | parts between `\|`: R account of 18 digits, N receiver, I amount such as RSD3596,13, S purpose, RO reference |
 | `ST0001` | Russia | after the sign that divides the parts: Name, PersonalAcc 20 digits, BankName, BIC 9 digits, Sum in kopecks, Purpose |
 
-An IBAN inside a code can be checked for length and check digits like any other IBAN.
+An IBAN inside a code can be checked for its length and check digits like any other: the skill bank-details has the forms.
 
 ## Before the user pays
 

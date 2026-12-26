@@ -104,6 +104,18 @@ def runs(raw, sets, start, zone, count):
     return out, skipped
 
 
+NEW = {"Africa/Casablanca": 0, "Africa/El_Aaiun": 0, "America/Havana": -4, "Cuba": -4, "America/Winnipeg": -5, "Canada/Central": -5, "America/Edmonton": -6, "Canada/Mountain": -6,
+       "America/Yellowknife": -6, "America/Inuvik": -6, "America/Vancouver": -7, "Canada/Pacific": -7}  # hours from UTC in January 2027, after the new clock rules of 2026
+
+
+def outdated(zone):
+    """A warning when the time zone data of this computer does not know the new rules, or ''."""
+    if zone.key not in NEW or datetime(2027, 1, 15, tzinfo=zone).utcoffset() == timedelta(hours=NEW[zone.key]):
+        return ""
+    return (f"the time zone data of this computer is older than the new clock rules of {zone.key}, so times there can be an hour off. "
+            'Run: pip install -U tzdata, then repeat the command with PYTHONTZPATH="" in front of it')
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("expression")
@@ -130,7 +142,7 @@ def main():
     print("Next runs:")
     for t in times:
         print(f"  {t:%a %Y-%m-%d %H:%M}" + ("" if a.tz == "UTC" else f"   ({t.astimezone(timezone.utc):%H:%M} UTC)"))
-    tips = []
+    tips = [x for x in [outdated(zone)] if x]
     if not raw[2].startswith("*") and not raw[4].startswith("*"):
         tips.append("day of the month and weekday are both set: cron runs when EITHER fits, not only when both do")
     for x, size, unit in ((raw[0], 60, "minutes"), (raw[1], 24, "hours")):

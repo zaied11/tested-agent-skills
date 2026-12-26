@@ -14,7 +14,8 @@ description: "Finds meeting times that suit people in different cities and time 
 2. Run, for example:
    `python scripts/find_time.py --date 2027-03-24 --minutes 45 "Ana=Sao Paulo" "Ravi=Mumbai:10-19:sun" "Amira=Dubai" "Sam=New York:8-16"`
    Each person is name=city, then the hours, then the days off. Leave out what is usual.
-3. Check the line that shows which time zone was taken for each city.
+3. Check the line that shows which time zone was taken for each city. If it warns that the time zone data is old, do first what
+   it says: Morocco, Cuba and large parts of Canada have new clock rules since 2026.
 4. Offer two or three options and write each person's own local time, not just one zone.
 5. When nothing fits, the script lists the least uncomfortable times and who has to stretch. For a regular meeting suggest
    taking turns.

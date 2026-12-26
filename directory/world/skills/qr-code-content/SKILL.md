@@ -43,7 +43,7 @@ Mention, without alarm:
 
 ## Example
 
-`https://www.mybank.com@pay-now.example/invoice?id=7`: a link. Everything before the `@` is decoration, and the page belongs
+`https://www.mybank.example@pay-now.example/invoice?id=7`: a link. Everything before the `@` is decoration, and the page belongs
 to `pay-now.example`, not to the bank. Do not enter a password or a card there. If there really is an invoice, it also
 shows in the bank's own app, or on its website when the address is typed by hand.
 
