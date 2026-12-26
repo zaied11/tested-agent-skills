@@ -24,8 +24,7 @@ them from the tables here and check them against the examples. Do not write them
 
 Give the words exactly as built, next to the digits. On a check the words usually count when the two differ.
 
-For more than about five amounts, write a short function from these tables, run it on every line of
-`references/examples.md`, and use it only when all lines match.
+For a long list take one amount at a time, and check each one in the same way.
 
 ## Number words
 

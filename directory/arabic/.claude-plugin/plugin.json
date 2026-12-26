@@ -2,19 +2,21 @@
   "name": "tested-arabic-tools",
   "displayName": "Tested Arabic Tools",
   "version": "1.0.0",
-  "description": "Amounts in Arabic words (tafqeet), Hijri dates, clean Arabic punctuation, plural checks for app translations, Arabic search and Saudi invoice QR codes. Rules, tables and checked examples as plain text.",
+  "description": "Amounts in Arabic words (tafqeet), Hijri dates, clean Arabic punctuation, plural checks for app translations and Arabic search. Rules, tables and checked examples as plain text.",
   "author": {
     "name": "zaied11",
     "url": "https://github.com/zaied11"
   },
   "homepage": "https://github.com/zaied11/tested-agent-skills/tree/main/directory/arabic",
   "repository": "https://github.com/zaied11/tested-agent-skills",
+  "documentationUrl": "https://github.com/zaied11/tested-agent-skills/blob/main/directory/arabic/README.md",
+  "supportUrl": "https://github.com/zaied11/tested-agent-skills/issues",
+  "privacyPolicyUrl": "https://github.com/zaied11/tested-agent-skills/blob/main/directory/arabic/PRIVACY.md",
   "license": "MIT",
   "keywords": [
     "arabic",
     "tafqeet",
     "hijri",
-    "localization",
-    "zatca"
+    "localization"
   ]
 }

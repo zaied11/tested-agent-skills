@@ -17,7 +17,7 @@ before they are compared.
 5. Always display the original text.
 6. Add a test with the pairs at the end of this page. Both words of a pair must give the same result.
 
-For another language port the function and run the same pairs.
+For another language write the same function and use the same pairs.
 
 ## TypeScript or JavaScript
 

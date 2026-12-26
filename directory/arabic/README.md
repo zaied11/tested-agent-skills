@@ -11,7 +11,6 @@ and checked examples, so that it looks things up instead of writing them from me
 - **arabic-text-cleaner**: Commas, spaces, stretched and broken letters
 - **arabic-plural-check**: App translations that say "11 منتجات"
 - **arabic-search-fold**: Search that finds أحمد when people type احمد
-- **zatca-qr-reader**: What is inside a Saudi invoice QR code
 
 ## Try asking
 
@@ -22,26 +21,23 @@ and checked examples, so that it looks things up instead of writing them from me
 
 ## بالعربية
 
-ست مهارات للكتابة والعمل بالعربية: تفقيط المبالغ لإحدى وعشرين عملة، وتحويل التاريخ الهجري والميلادي، وتنظيف علامات الترقيم، وفحص
-صيغ الجمع في ترجمة التطبيقات، وبحث لا تضيع نتائجه بسبب الهمزة، وقراءة رمز الفاتورة السعودية. اطلب بكلماتك العادية:
+خمس مهارات للكتابة والعمل بالعربية: تفقيط المبالغ لإحدى وعشرين عملة، وتحويل التاريخ الهجري والميلادي، وتنظيف علامات الترقيم، وفحص
+صيغ الجمع في ترجمة التطبيقات، وبحث لا تضيع نتائجه بسبب الهمزة. اطلب بكلماتك العادية:
 
 - «اكتب مبلغ 1,250,000 دينار عراقي بالحروف للشيك.»
 - «ما التاريخ الهجري اليوم؟»
 - «نظّف علامات الترقيم والمسافات في هذا النص.»
 
-## What it runs, sends and stores
+## Privacy
 
-- The plugin is text: instructions, tables and examples. It contains no programs, hooks or servers.
-- The search skill shows a short function, as text, for you to put in your own project.
-- It sends nothing, and nothing is collected.
-- For a long list of amounts, or to decode an invoice code, Claude may write a few lines of code of its own and run them,
-  if your app allows that.
+The plugin is text: instructions, tables and examples. It runs nothing, stores nothing and sends nothing, and Claude reads
+only what you give it for the task. The search skill shows a short function for you to put in your own project.
+[Privacy policy](https://github.com/zaied11/tested-agent-skills/blob/main/directory/arabic/PRIVACY.md), also in Arabic.
 
 ## Good to know
 
 - Read an amount once more before you sign or print it.
 - Hijri dates follow the Umm al-Qura calendar. Countries that wait for the moon to be seen can differ by a day.
-- A readable invoice code does not prove that an invoice is genuine.
 
 ## What "tested" means
 

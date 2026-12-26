@@ -1,5 +1,4 @@
 """The text edition in directory/: nothing but text and pictures, up to date, and its written rules give what the programs give."""
-import base64
 import importlib.util
 import json
 import random
@@ -49,11 +48,13 @@ def test_only_text_and_pictures():
     assert (EDITION / "LICENSE").read_bytes() == (ROOT / "LICENSE").read_bytes()
     about, other = (json.loads((p / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8")) for p in (EDITION, ROOT / "plugins" / "arabic"))
     assert about["name"] == other["name"]
-    assert sorted(PAGES) == sorted(p.name for p in (ROOT / "plugins" / "arabic" / "skills").iterdir())
+    assert {p.name for p in (ROOT / "plugins" / "arabic" / "skills").iterdir()} - set(PAGES) == {"zatca-qr-reader"}, "it needs a program"
+    for link in ("documentationUrl", "privacyPolicyUrl"):
+        assert (ROOT / about[link].split("/blob/main/")[1]).exists(), link
     for name, page in PAGES.items():
         front = page.split("---\n")[1]
         assert re.findall(r"^(\w[\w-]*):", front, re.M) == ["name", "description"] and f"name: {name}\n" in front
-        assert "scripts/" not in page, "the text edition has no programs"
+        assert not re.search(r"scripts/|\brun\b|\bexecute\b", page), "the text edition has no programs and runs none"
         for path in re.findall(r"`(references/[^`]+)`", page):
             assert (EDITION / "skills" / name / path).exists(), path
 
@@ -180,16 +181,6 @@ def test_search_function():
     assert len(pairs) == 6 and all(ours["fold"](a) == ours["fold"](b) == fold(a) and a != b for a, b in pairs)
 
 
-def test_invoice_example():
-    page = PAGES["zatca-qr-reader"]
-    data, values = base64.b64decode(re.search(r"```text\n(.*)\n```", page)[1]), []
-    while data:
-        assert data[0] == len(values) + 1
-        values.append(data[2:2 + data[1]].decode("utf-8"))
-        data = data[2 + data[1]:]
-    assert ", ".join(values) == re.search(r"must give: (.*)\.\n", page)[1]
-
-
 def test_readme():
     text = (EDITION / "README.md").read_text(encoding="utf-8")
-    assert all(f"- **{name}**: " in text for name in PAGES)
+    assert re.findall(r"^- \*\*([\w-]+)\*\*: ", text, re.M) and set(re.findall(r"^- \*\*([\w-]+)\*\*: ", text, re.M)) == set(PAGES)
