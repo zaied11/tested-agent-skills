@@ -1,5 +1,7 @@
 # Tested Agent Skills · مهارات مُختبَرة
 
+[![tests](https://github.com/zaied11/tested-agent-skills/actions/workflows/tests.yml/badge.svg)](https://github.com/zaied11/tested-agent-skills/actions/workflows/tests.yml)
+
 50 free skills for Claude and other AI agents. An AI writes well, but it can slip when it has to count, so every skill hands the exact part to a small program. 45 of them are made for every country, language and currency; where a skill knows only some languages, it says so. 5 are for Arabic.
 
 50 مهارة مجانية لـ Claude ولغيره من وكلاء الذكاء الاصطناعي. الذكاء الاصطناعي يكتب جيدًا، لكنه قد يخطئ عندما يعدّ ويحسب، لذلك تعطي كل مهارة الجزء الدقيق لبرنامج صغير. 45 منها مصنوعة لكل بلد ولغة وعملة، وإذا كانت المهارة تعرف لغات محددة ذكرت ذلك. و5 للعربية.
