@@ -139,3 +139,26 @@ def test_hidden_characters(run):
     assert "2 text files, 5 dangerous and 2 odd" in out and "a.py:3:2  U+0430 CYRILLIC SMALL LETTER A hides in the word 'pаypal'" in out and "b.txt" not in out
     run("hidden-character-scan/scan_hidden.py", "d/a.py", "--clean", "c.py", ok=1)
     assert "x = 2" in (run.dir / "c.py").read_text(encoding="utf-8") and "'ab'" in (run.dir / "c.py").read_text(encoding="utf-8")
+
+
+def test_logs_in_json(run):
+    s = "log-summary/log_summary.py"
+    pino = "".join(json.dumps({"level": 50 if i % 3 == 0 else 30, "time": 1798300000000 + i * 1000, "msg": f"db timeout after {i}s" if i % 3 == 0 else f"user {i} logged in", "err": {"message": "gone"} if i % 3 == 0 else None}) + "\n" for i in range(30))
+    docker = '{"log":"2026-12-26 14:03:11 ERROR pool is empty\\n","stream":"stderr","time":"2026-12-26T14:03:11.1Z"}\n{"MESSAGE":"disk full","PRIORITY":"3","__REALTIME_TIMESTAMP":"1798300000000000"}\nplain line\n'
+    out = run(s, "a.log", "b.log", ok=0, files={"a.log": pino, "b.log": docker})[1]
+    errors = out.split("\nERROR")[1].split("\n\n")[0]
+    assert "10x  db timeout after <n>s | gone" in errors and "1x  ERROR pool is empty" in errors and "disk full" in errors and "20x  user <n> logged in" in out.split("\nother")[1] and "2026-12-26" in out
+
+
+def test_hidden_characters_in_word_files(run):
+    from test_docs import docx
+    s = "hidden-character-scan/scan_hidden.py"
+    out = run(s, "a.docx", "--clean", "b.docx", ok=1, files={"a.docx": docx("Hello\u200b world\u2009and pay\u202ement")})[1]
+    assert "1 dangerous and 2 odd" in out
+    out = run(s, "b.docx", ok=1)[1]
+    assert "1 dangerous and 0 odd" in out
+
+
+def test_nothing_to_compare_is_said(run):
+    empty = json.dumps({"openapi": "3.0.0", "paths": {}})
+    assert "name no endpoints" in run("openapi-breaking-changes/openapi_diff.py", "a.json", "a.json", ok=1, files={"a.json": empty})[1]

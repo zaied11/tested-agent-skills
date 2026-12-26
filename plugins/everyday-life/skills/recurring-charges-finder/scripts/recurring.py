@@ -2,6 +2,7 @@
 """List the charges that repeat in a bank or card statement from any country.
 
   python recurring.py statement.xlsx
+  python recurring.py january.csv february.csv march.csv --out subscriptions.xlsx
   python recurring.py statement.csv --date Datum --text Zweck --amount Betrag
 
 Reads Excel (.xlsx), OpenDocument (.ods) and CSV files in any encoding.
@@ -18,7 +19,8 @@ from statistics import median
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from figures import WORD
-from statement import Statement
+from files import save
+from statement import statements
 
 CADENCE = [("weekly", 6, 8, 52, 3), ("monthly", 26, 35, 12, 3), ("quarterly", 85, 97, 4, 3), ("yearly", 350, 380, 1, 2)]
 
@@ -30,14 +32,15 @@ def merchant(text):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("file")
+    p.add_argument("file", nargs="+")
     for k in ("date", "text", "amount"):
         p.add_argument(f"--{k}", help=f"name of the column with the {k}")
     p.add_argument("--month-first", action="store_true", default=None, help="dates are month/day/year")
     p.add_argument("--decimal", choices=[".", ","], help="the sign before the cents, when an amount was read wrong")
     p.add_argument("--encoding", help="only when letters come out wrong, such as cp1251")
+    p.add_argument("--out", help="save the list as .xlsx or .csv")
     a = p.parse_args()
-    s = Statement(a.file, vars(a), a.encoding, a.month_first, a.decimal)
+    s = statements(a.file, vars(a), a.encoding, a.month_first, a.decimal)
     items = s.items
     if not items:
         sys.exit("error: no charges with a date and an amount")
@@ -69,6 +72,9 @@ def main():
     print("merchant | how often | last charge | a year | times | last date | note")
     for year, name, label, last, n, day, note in found:
         print(f"{name} | {label} | {last:,.2f} | {year:,.2f} | {n} | {day} | {note}")
+    if a.out:
+        save(a.out, [["merchant", "how often", "last charge", "a year", "times", "last date", "note"], *([name, label, last, year, n, day, note] for year, name, label, last, n, day, note in found)], "Repeating")
+        print(f"\nsaved in {a.out}")
     if s.unsure:
         print("\nnote: the dates could be day/month or month/day; read as day/month. Check one with the user, and use --month-first if needed.")
     if s.skipped:

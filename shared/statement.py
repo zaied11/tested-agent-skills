@@ -1,6 +1,6 @@
 """Reads a bank or card statement of any country. Used by the program beside it.
 
-  s = Statement("statement.xlsx")
+  s = Statement("statement.xlsx")            or statements(["january.csv", "february.csv"]) for several files as one
   s.items       [(date, text, amount)], what went out as a positive amount
   s.income      the same for what came in, when the file shows it
   s.how         one line that says which columns were taken and how a date and an amount were read
@@ -8,7 +8,7 @@
 import re
 import sys
 import unicodedata
-
+from collections import Counter
 from decimal import InvalidOperation
 
 from figures import MARKS, WORD, dates, decimal_comma, number
@@ -108,3 +108,18 @@ class Statement:
             self.income = [(d, cell(r, "text"), abs(v)) for d, r, v in zip(days, data, amounts([r[extra] for r in data], lines.mark, decimal, arabic)) if d and v]
         d, r, v = next(((d, r, v) for d, r, v in zip(days, data, values) if d and v), (None, data[0], None))
         self.how = f"columns {col['date']!r}, {col['text']!r}, {col['amount']!r}; for example {cell(r, 'date')!r} was read as {d} and {cell(r, 'amount')!r} as {v or 0:,}"
+
+
+def statements(paths, *how):
+    """Several files as one, such as twelve months. A line that stands in two files, because they overlap, counts once."""
+    read = [Statement(p, *how) for p in paths]
+    whole = read[0]
+    if len(read) > 1:
+        whole.how = "\n".join(f"{p}: {s.how}" for p, s in zip(paths, read))
+        whole.unsure, whole.skipped = any(s.unsure for s in read), sum(s.skipped for s in read)
+        for part in ("items", "income"):
+            most = Counter()
+            for s in read:
+                most |= Counter(getattr(s, part))
+            setattr(whole, part, list(most.elements()))
+    return whole

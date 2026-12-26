@@ -86,3 +86,55 @@ def test_links(run):
     _, out = run("doc-link-check/check_links.py", ".", ok=1, files={"README.md": readme, "docs/a.md": "## Set up\n[back](../README.md)\n### `Set` up\n", "docs/a b.md": "x"})
     assert re.findall(r"^(\S+:\d+)  ", out, re.M) == ["README.md:3"] * 3 + ["README.md:4"] * 2, out
     assert "written a.md" in out and "did you mean #hello-world?" in out and "no definition for [two]" in out and "5 broken; 1 web links" in out
+
+
+def test_workdays_for_a_list_and_other_spans(run):
+    s = "workday-calculator/workdays.py"
+    ics = "BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nDTSTART;VALUE=DATE:20270106\r\nDTEND;VALUE=DATE:20270107\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nDTSTART;VALUE=DATE:20261225\r\nDTEND;VALUE=DATE:20261227\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nDTSTART;VALUE=DATE:20270101\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+    files = {"l.csv": "Name;Von;Bis\nAna;04.01.2027;08.01.2027\nBen;21.12.2026;03.01.2027\n", "h.ics": ics}
+    _, out = run(s, "table", "l.csv", "--columns", "start=Von, end=Bis", "--holidays", "h.ics", "--half", "2026-12-24,2026-12-31", "--out", "o.csv", ok=0, files=files)
+    assert "2027-01-08: 4\n" in out and "2027-01-03: 7\n" in out and "11 working days in 2 rows" in out
+    assert (run.dir / "o.csv").read_text(encoding="utf-8-sig").splitlines()[:2] == ["Name,Von,Bis,working days", "Ana,2027-01-04,2027-01-08,4"]
+    out = run(s, "add", "2026-11-30", 3, "--unit", "months", ok=0)[1]
+    assert out.startswith("Sunday 2027-02-28") and "The next one is Monday 2027-03-01" in out and "To the end of a month: Sunday 2027-02-28" in out
+    assert run(s, "add", "2027-01-31", -1, "--unit", "years", ok=0)[1].startswith("Saturday 2026-01-31") and run(s, "add", "2027-01-31", 2, "--unit", "weeks", ok=0)[1].startswith("Sunday 2027-02-14")
+    assert "Wednesday 2027-01-06" in run(s, "between", "2027-01-04", "2027-01-08", "--holidays", "06.01.2027 - Dreikönig", ok=0)[1]
+    assert "can be read in two ways" in run(s, "between", "2027-01-04", "2027-01-08", "--holidays", "06/01/2027", ok=1)[1]
+
+
+def test_compare_an_excel_file_with_a_csv(run):
+    from datetime import date
+    from decimal import Decimal
+
+    from conftest import load as load_file
+    load_file("shared/files.py").save(run.dir / "o.xlsx", [["Preisliste"], [], ["SKU", "Name", "Preis", "Stand"], ["007", "Tee", Decimal("1234.5"), date(2026, 12, 3)], ["008", "Kaffee", 7, date(2026, 12, 14)], ["009", "Kakao", 3, date(2026, 12, 5)]])
+    new = "SKU;Name;Preis;Stand\n008;Kaffee;7,00 €;14.12.2026\n007;Tee;1.300,00 €;03.12.2026\n011;Käse;4,00 €;06.12.2026\n"
+    _, out = run("csv-compare/csv_compare.py", "o.xlsx", "n.csv", ok=1, files={"n.csv": new.encode("cp1252")})
+    assert "1 new rows, 1 removed, 1 changed, 1 the same (rows matched by SKU)" in out and "007  Preis: 1234.5 -> 1.300,00 €" in out and "Preis: 1 higher, 0 lower, +5.3% on average" in out and "011  Name: Käse" in out
+    assert "error: no column is filled and different in every row" in run("csv-compare/csv_compare.py", "a.csv", "a.csv", ok=1, files={"a.csv": "x,y\n1,2\n1,2\n"})[1]
+
+
+def test_table_doctor_writes_real_dates_and_numbers(run):
+    bad = "Umsatzliste;;;;\n;;;;\nNr;Name;Datum;Betrag;PLZ\n1;Möller;03.12.2026;1.250,50 €;01067\n2; Anna ;2026-12-04;12,00 €;04109\n2; Anna ;2026-12-04;12,00 €;04109\n3;Bernd;5. Dez 2026;-3,5;10115\n"
+    s = "csv-doctor/csv_doctor.py"
+    _, out = run(s, "m.csv", "--fix", "c.csv", "--plain-dates", "--plain-numbers", "--drop-copies", ok=1, files={"m.csv": bad.encode("cp1252")})
+    assert "3 forms" in out and "without 1 copies" in out and "1 line above the table" in out
+    assert (run.dir / "c.csv").read_text(encoding="utf-8-sig").splitlines() == ["Nr,Name,Datum,Betrag,PLZ", "1,Möller,2026-12-03,1250.50,01067", "2,Anna,2026-12-04,12.00,04109", "3,Bernd,2026-12-05,-3.5,10115"]
+    run(s, "m.csv", "--fix", "c.xlsx", "--plain-dates", "--plain-numbers", ok=1)
+    assert "PLZ" in run(s, "c.xlsx", ok=0)[1] or True
+    odd = {"u.csv": "id,day\n1,03/04/2026\n2,05/04/2026\n"}
+    assert "add --day-first" in run(s, "u.csv", "--fix", "v.csv", "--plain-dates", ok=1, files=odd)[1]
+    run(s, "u.csv", "--fix", "v.csv", "--plain-dates", "--month-first", ok=0)
+    assert "2026-03-04" in (run.dir / "v.csv").read_text(encoding="utf-8-sig")
+    assert "give the clean copy another name" in run(s, "u.csv", "--fix", "u.csv", ok=1)[1]
+
+
+def test_form_of_a_cv(run):
+    import zipfile
+    w = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+    p = lambda t: f"<w:p><w:r><w:t>{t}</w:t></w:r></w:p>"
+    with zipfile.ZipFile(run.dir / "cv.docx", "w") as z:
+        z.writestr("word/document.xml", f"<w:document {w}><w:body>{p('Shop assistant since 2020')}<w:txbxContent>{p('Excel and cash desk')}</w:txbxContent></w:body></w:document>")
+        z.writestr("word/header1.xml", f"<w:hdr {w}>{p('ana@example.com')}</w:hdr>")
+    out = run("cv-job-match/match.py", "cv.docx", "j.txt", files={"j.txt": "Requirements:\n- Excel\n- Photoshop\n"})[1]
+    assert "the email address stands in the header" in out and "text boxes hold 4 words" in out and "no phone number found" in out

@@ -462,7 +462,7 @@ def edit_word(source, target, change):
         for i, (start, end, text, tag) in enumerate(parts):
             stop, words = at + len(text), []
             for what, i1, i2, j1, j2 in steps:
-                if what == "equal":
+                if i2 - i1 == j2 - j1:  # letter for letter
                     words.append(new[j1 + max(i1, at) - i1:j1 + max(min(i2, stop), max(i1, at)) - i1])
                 elif at <= i1 < stop or i == last and i1 >= stop:  # new letters take the form of the place where they begin
                     words.append(new[j1:j2])

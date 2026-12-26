@@ -73,6 +73,8 @@ def main():
     p.add_argument("--cards", metavar="FILE", help="also write the sentences with a gap as cards for the flashcard-builder skill")
     a = p.parse_args()
     text = unicodedata.normalize("NFC", read(a.file))
+    if a.file.lower().endswith((".docx", ".odt")):  # every line is a paragraph
+        text = text.replace("\n", "\n\n")
     if a.file.lower().endswith((".srt", ".vtt")):
         text = re.sub(r"(?m)^\s*(\d+|WEBVTT.*|.*-->.*)\s*$", "", text)
         text = re.sub(r"<[^>]+>|\{[^}]+\}", "", text)

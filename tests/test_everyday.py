@@ -124,3 +124,87 @@ def test_photo_without_metadata_is_unchanged(run):
     assert "nothing hidden" in run("photo-privacy-cleaner/clean_photo.py", "a.png", ok=0, files={"a.png": tiny})[1]
     assert (run.dir / "clean/a.png").read_bytes() == tiny
     assert "not a JPEG" in run("photo-privacy-cleaner/clean_photo.py", "a.txt", ok=1, files={"a.txt": "hello there"})[1]
+
+
+def test_calendar_with_flights_holidays_and_lessons(run):
+    rows = ("title,start,end,duration,repeat,times,skip,remind,tz,end_tz,until\n"
+            'Yoga,2027-01-05 18:30,,1:30,"weekly:TU,TH",10,2027-01-19; 2027-02-02,2h,,,\n'
+            "Flight,17/01/2027 6:30 PM,17/01/2027 10:05 PM,,,,,1d,Asia/Baghdad,Asia/Dubai,\n"
+            "Night,20/01/2027 22:00,06:00,,,,,,,,\nBoard,12/01/2027 09:00,,,monthly:2TU,,,,,,31/12/2027\nPay,31/01/2027,,,monthly:last,6,,,,,\n")
+    _, out = run("calendar-file-maker/make_ics.py", "e.csv", "--tz", "Asia/Baghdad", ok=0, files={"e.csv": rows})
+    assert "10 times, last on Thu 2027-02-11" in out and "last on Tue 2027-12-14" in out and "last on Wed 2027-06-30" in out and "[Asia/Baghdad to Asia/Dubai]" in out and "22:00-06:00 (+1 day)" in out
+    text = (run.dir / "events.ics").read_bytes().replace(b"\r\n ", b"").decode()
+    assert "COUNT=12" in text and text.count("EXDATE") == 2 and "DTEND;TZID=Asia/Dubai:20270117T220500" in text and "BYDAY=2TU" in text and "BYMONTHDAY=-1" in text and "TRIGGER:-PT1440M" in text and text.count("BEGIN:VTIMEZONE") == 2
+    for bad, why in (("X,2027-01-06 10:00,,,weekly:TU,,,,,,", "does not follow the rule"), ("X,2027-01-06 10:00,,,,3,,,,,", "need something in the column repeat"), ("X,2027-13-06,,,,,,,,,", "cannot read the date"),
+                     ("X,2027-01-06 27:00,,,,,,,,,", "cannot read"), ("X,2027-01-06 10:00,2027-01-05 10:00,,,,,,,,", "the end is not after the start")):
+        assert why in run("calendar-file-maker/make_ics.py", "b.csv", "--tz", "Asia/Baghdad", ok=1, files={"b.csv": rows.split("\n")[0] + "\n" + bad + "\n"})[1], bad
+
+
+def test_copies_are_moved_and_come_back(run):
+    s = "duplicate-file-finder/find_duplicates.py"
+    files = {"p/a/x.txt": "same", "p/Photos/x.txt": "same", "p/a/x (1).txt": "same", "p/node_modules/x.txt": "same", "p/a/other.txt": "else"}
+    _, out = run(s, "p", "--prefer", "p/Photos", "--move-to", "copies", ok=0, files=files)
+    there = lambda: sorted(f.relative_to(run.dir).as_posix() for f in run.dir.rglob("*.txt"))
+    assert "keep" in out and there() == ["copies/p/a/x (1).txt", "copies/p/a/x.txt", "p/Photos/x.txt", "p/a/other.txt", "p/node_modules/x.txt"]
+    assert "2 files are back" in run(s, "--undo", "copies/moved.csv", ok=0)[1] and there() == sorted(files)
+    assert "does not lie inside" in run(s, "p", "--move-to", "p/z", ok=1)[1] and there() == sorted(files)
+
+
+def test_redact_word_files_and_columns(run):
+    import re
+    import zipfile
+    w = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+    r = lambda t, form="b": f"<w:r><w:rPr><w:{form}/></w:rPr><w:t>{t}</w:t></w:r>"
+    parts = {"word/document.xml": f'<w:document {w}><w:body><w:p>{r("Ana Si")}{r("lva", "i")}{r(" and ana@exa")}{r("mple.com", "i")}</w:p><w:p><w:del w:author="Ana Silva"><w:r><w:delText>ACME GmbH</w:delText></w:r></w:del></w:p></w:body></w:document>',
+             "word/header1.xml": f"<w:hdr {w}><w:p>{r('Acme GmbH, born 04.05.1990')}</w:p></w:hdr>", "word/comments.xml": f'<w:comments {w}><w:comment w:author="Ana Silva" w:initials="AS"><w:p>{r("Ask Ana Silva")}</w:p></w:comment></w:comments>',
+             "word/_rels/document.xml.rels": '<Relationships><Relationship Id="r1" Target="mailto:ana@example.com"/></Relationships>', "docProps/thumbnail.jpeg": "x",
+             "docProps/core.xml": "<x xmlns:dc='d' xmlns:cp='c'><dc:creator>Ana Silva</dc:creator><cp:lastModifiedBy>Karl</cp:lastModifiedBy><dc:title>For Ana Silva</dc:title></x>", "word/media/logo.png": "x"}
+    with zipfile.ZipFile(run.dir / "c.docx", "w") as z:
+        for name, text in parts.items():
+            z.writestr(name, text)
+    s = "private-data-redactor/redact.py"
+    _, out = run(s, "c.docx", "-o", "s.docx", "--name", "Ana Silva", "--name", "Acme GmbH", "--dates", "--map", "m.json", ok=0)
+    with zipfile.ZipFile(run.dir / "s.docx") as z:
+        everything = {n: z.read(n).decode() for n in z.namelist()}
+    left = [(n, x) for n, t in everything.items() for x in ("Ana", "Silva", "ana@", "ACME", "Acme", "1990", "Karl") if x in t]
+    assert not left and "docProps/thumbnail.jpeg" not in everything and "1 pictures or attached files" in out
+    assert re.findall(r"<w:t[^>]*>([^<]*)<", everything["word/document.xml"]) == ["[NAME_1]", "", " and [EMAIL_1]", ""]
+    run(s, "s.docx", "-o", "b.docx", "--restore", "m.json", ok=0)
+    with zipfile.ZipFile(run.dir / "b.docx") as z:
+        assert "Ana Silva</w:t>" in z.read("word/document.xml").decode()
+    _, out = run(s, "k.csv", "-o", "k2.csv", "--column", "Kunde", ok=0, files={"k.csv": "Liste\nKunde;Tel;Summe\nAna;030 1234567;5\nBen;;7\nAna;;1\n"})
+    assert (run.dir / "k2.csv").read_text(encoding="utf-8-sig").splitlines()[1:] == ["Kunde,Tel,Summe", "[KUNDE_1],[PHONE_1],5", "[KUNDE_2],,7", "[KUNDE_1],,1"]
+
+
+def test_shared_costs_in_several_currencies(run):
+    s = "shared-expenses-settler/settle.py"
+    costs = "paid_by,amount,currency,for\nDina,100,EUR,\nemil,5000,TRY,\nDina,50,EUR,Dina;Emil\n"
+    _, out = run(s, "e.csv", "--rate", "TRY=0.02", "--people", "Dina;Emil;Finn", "--out", "r.xlsx", ok=0, files={"e.csv": costs})
+    assert "250.00 in total, 3 people" in out and (run.dir / "r.xlsx").exists()
+    assert "TRY" in run(s, "e.csv", ok=1)[1]
+
+
+def test_recipe_in_metric_units(run):
+    american = "2 1/2 cups all-purpose flour\n1 stick unsalted butter\n8 oz cream cheese\n1/2 tsp salt\n1 (14 oz) can milk\n2 eggs\nPreheat to 350°F, use a 9-inch pan.\n"
+    out = run("recipe-scaler/scale.py", "r.txt", "--metric", ok=0, files={"r.txt": american})[1]
+    assert [x for x in out.splitlines() if x] == ["600 ml all-purpose flour", "115 g unsalted butter", "225 g cream cheese", "1/2 tsp salt", "1 (400 g) can milk", "2 eggs", "Preheat to 175 °C, use a 23 cm pan."]
+    out = run("recipe-scaler/scale.py", "r.txt", "--metric", "--servings", 4, 6, ok=0)[1]
+    assert "900 ml all-purpose flour" in out and "¾ tsp salt" in out and "1½ (400 g) can milk" in out and "3 eggs" in out
+
+
+def test_loan_from_the_payment(run):
+    s = "loan-planner/loan.py"
+    out = run(s, "--payment", "313.36", "--rate", 8, "--months", 36, ok=0)[1]
+    assert "pays for a loan of 9,999.8" in out
+    out = run(s, "--payment", 300, "--rate", 8, "--amount", 10000, "--out", "p.csv", "--start", "2027-01-31", ok=0)[1]
+    plan = (run.dir / "p.csv").read_text(encoding="utf-8-sig").splitlines()
+    assert "in 38 months" in out and len(plan) == 39 and plan[2].startswith("2,2027-02-28,") and plan[-1].endswith(",0.00")
+    assert "does not cover the interest" in run(s, "--payment", 50, "--rate", 8, "--amount", 10000, ok=1)[1] and "give two of these" in run(s, "--rate", 8, "--amount", 10000, ok=1)[1]
+
+
+def test_statements_of_several_months(run):
+    month = lambda m: f"Date,Description,Amount\n2026-{m:02}-17,NETFLIX COM {m}1,-15.49\n2026-{m:02}-20,SHOP {m}7,-{m}.00\n"
+    files = {f"{m}.csv": month(m) for m in range(1, 6)}
+    files["6.csv"] = month(6) + "2026-05-17,NETFLIX COM 51,-15.49\n"  # overlaps with May
+    _, out = run("recurring-charges-finder/recurring.py", *files, "--out", "r.csv", ok=0, files=files)
+    assert "netflix com | monthly | 15.49 | 185.88 | 6 |" in out and (run.dir / "r.csv").read_text(encoding="utf-8-sig").splitlines()[1].startswith("netflix com,monthly,15.49,185.88,6,2026-06-17")

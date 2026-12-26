@@ -150,12 +150,12 @@ def main():
     cues, numbers = read(a.file, a.encoding)
     if not cues:
         sys.exit("error: no subtitles found in this file")
+    if a.drop_sounds:
+        cues = [[s, e, without_sounds(t)] for s, e, t in cues]
     if a.translated:
         if not a.out:
             sys.exit("error: name the new file with -o")
         cues = translated(cues, a.translated)
-    if a.drop_sounds:
-        cues = [[s, e, without_sounds(t)] for s, e, t in cues]
     if a.texts:
         with open(a.texts, "w", encoding="utf-8") as f:
             f.writelines(f"{i}| {t.replace(chr(10), ' / ')}\n" for i, (_, _, t) in enumerate(cues, 1) if t)

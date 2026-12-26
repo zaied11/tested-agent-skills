@@ -1,6 +1,6 @@
 ---
 name: csv-doctor
-description: "Finds what is broken in a CSV file from any country (old encodings, separator, shifted rows, mixed dates, numbers stored as text, lost zeros) and writes a clean copy. Use when an import fails or letters and numbers look odd."
+description: "Finds what is broken in a CSV or Excel table from any country (old encodings, separator, shifted rows, mixed dates, numbers stored as text, lost zeros) and writes a clean copy. Use when an import fails or letters and numbers look odd."
 ---
 
 # CSV doctor

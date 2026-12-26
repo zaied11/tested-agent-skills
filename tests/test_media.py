@@ -109,3 +109,41 @@ def test_seo(run):
     _, out = run("page-seo-check/seo_check.py", "b.html", ok=1, files={"b.html": bad})
     for x in ("noindex", "2 main headings", "1 of 1 images", 'no dir="rtl"', "no viewport", "not valid JSON", "1 links have no text", "say nothing", "2 title tags", "meta description", "jump from h1 to h3"):
         assert x in out, (x, out)
+
+
+def test_contrast_of_a_style_sheet(run):
+    css = """/* theme */ :root{--ink:#1c2430;--soft:#9aa5b5;--paper:#f6f7f9;--main:hsl(217 72% 43%);--x:var(--soft)}
+@media (prefers-color-scheme: dark){:root{--ink:#e8ebf0;--soft:#6a7480;--paper:#14181e;--main:#8db8ff}}
+body{background:var(--paper);color:var(--ink)} .note{color:var(--x)} .big{color:#888;font-size:2rem}
+.btn{background:var(--main);color:white} .btn:hover{color:#ddd} .hero{background:linear-gradient(red,blue);color:#fff}
+.card{background:#fff; .title{color:#ccc} }"""
+    _, out = run("color-contrast-fixer/contrast.py", "s.css", ok=1, files={"s.css": css, "p.html": f"<html><style>{css}</style></html>"})
+    fails = re.findall(r"^FAIL  ([\d.]+) \(needs [\d.]+\)  (.*?): #", out, re.M)
+    assert ("2.32", ".note (on the background of the page)") in fails and ("1.60", ".card .title") in fails and any(n == "dark: .btn" for _, n in fails) and not any(n in (".btn", ".big") for _, n in fails), fails
+    assert "1 rules put text on a picture" in out or "2 rules put text on a picture" in out
+    assert run("color-contrast-fixer/contrast.py", "p.html", ok=1)[1] == out
+    parse = load("color-contrast-fixer/scripts/contrast.py").parse
+    for text in ("red", "#f00", "#ff0000ff", "0xFFFF0000", "rgb(255 0 0)", "rgb(100%,0%,0%)", "hsl(0,100%,50%)", "0 100% 50%", "oklch(0.628 0.2577 29.23)"):
+        assert parse(text) == (255, 0, 0), text
+    assert parse("rgb(0 0 0 / 50%)") == (128, 128, 128) and parse("#00000080", (0, 0, 0)) == (0, 0, 0)
+
+
+def test_translated_subtitles_keep_their_times(run):
+    s = "subtitle-fixer/fix_srt.py"
+    srt = "1\n00:00:01,000 --> 00:00:03,000\n<i>[door closes]</i>\nANNA: Hello there,\nmy friend.\n\n2\n00:00:04,000 --> 00:00:06,000\n♪ music ♪\n\n3\n00:00:07,000 --> 00:00:09,000\nNote: they (still) walk.\n"
+    run(s, "f.srt", "--texts", "t.txt", "--drop-sounds", ok=0, files={"f.srt": srt})
+    assert (run.dir / "t.txt").read_text(encoding="utf-8") == "1| Hello there, / my friend.\n3| Note: they walk.\n"
+    assert "1 lines are missing from the translation: 3" in run(s, "f.srt", "--drop-sounds", "--translated", "es.txt", "-o", "es.srt", ok=1, files={"es.txt": "1| Hola, / amigo.\n"})[1]
+    run(s, "f.srt", "--drop-sounds", "--translated", "es.txt", "-o", "es.srt", ok=0, files={"es.txt": "1 | Hola, / amigo.\n\n3| Siguen.\n"})
+    assert (run.dir / "es.srt").read_text(encoding="utf-8-sig") == "1\n00:00:01,000 --> 00:00:03,000\nHola,\namigo.\n\n2\n00:00:07,000 --> 00:00:09,000\nSiguen.\n"
+
+
+def test_other_subtitle_files(run):
+    ass = "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:05.10,0:00:07.00,Default,,0,0,0,,{\\i1}Second, line\\Nhere{\\i0}\nDialogue: 0,0:00:01.00,0:00:03.00,Default,,0,0,0,,First\n"
+    files = {"a.ass": ass, "b.sbv": "0:00:01.000,0:00:03.000\nFirst\n\n0:00:05.100,0:00:07.000\nSecond, line\nhere\n"}
+    want = "1\n00:00:01,000 --> 00:00:03,000\nFirst\n\n2\n00:00:05,100 --> 00:00:07,000\nSecond, line\nhere\n"
+    for name in files:
+        run("subtitle-fixer/fix_srt.py", name, "-o", "o.srt", ok=0, files=files)
+        assert (run.dir / "o.srt").read_text(encoding="utf-8-sig") == want
+    out = run("youtube-chapters/chapters.py", "outline", "t.txt", "--every", 30, ok=0, files={"t.txt": "0:00\nhello everyone\n0:15\n15 seconds\ntoday we cook\n1:05 then we eat\n"})[1]
+    assert "0:00  hello everyone" in out and "today we cook" in out and "1:05  then we eat" in out

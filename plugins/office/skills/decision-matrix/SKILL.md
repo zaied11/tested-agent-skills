@@ -11,7 +11,7 @@ description: "Compares options with weighted criteria and shows how solid the re
 
 1. Ask what matters for this decision. Aim for three to seven criteria that do not overlap. Any deal-breaker is not a
    criterion: remove options that fail it first.
-2. Let the user give each criterion a weight from 1 to 10 **before** scoring, and score every option in a CSV:
+2. Let the user give each criterion a weight from 1 to 10 **before** scoring, and score every option in a table (Excel or CSV):
    `criterion, weight, better, Option A, Option B`. For real numbers such as price or minutes write them as they are, with
    the same currency and unit in one row, and put `low` or `high` in `better`. Without `better`, use scores from 1 to 10.
 3. Run `python scripts/decide.py matrix.csv`.

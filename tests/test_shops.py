@@ -97,3 +97,45 @@ def test_shifts_break_no_rule(run):
     assert max(count.values()) - min(count.values()) <= 5
     code, out = run("shift-planner/plan_shifts.py", "one.csv", "--from", "2027-01-04", "--to", "2027-01-10", ok=1, files={"one.csv": "name\nAli\n"})
     assert "stay open" in out and "already works that day" in out
+
+
+def test_bank_numbers_in_a_list_with_other_names(run):
+    _, out = run("iban-check/iban.py", "k.csv", "--out", "r.csv", ok=1, files={"k.csv": "Kunde;Konto\nA;DE89 3704 0044 0532 0130 00\nB;DE89 3704 0044 0532 0130 01\nC;\n"})
+    rows = list(csv.reader((run.dir / "r.csv").read_text(encoding="utf-8-sig").splitlines(), delimiter=";"))
+    assert "(column Konto)" in out and rows[0] == ["Kunde", "Konto", "result"] and rows[1][2] == "well formed" and rows[2][2].startswith("WRONG: the check digits") and rows[3][2] == "empty"
+    assert "no column holds bank numbers. The file has: a, b" in run("iban-check/iban.py", "x.csv", ok=1, files={"x.csv": "a,b\n1,2\n"})[1]
+
+
+def test_reorder_from_one_workbook(run):
+    from conftest import load as load_file
+    sales = [["Umsatz 2026"], ["Datum", "Artikel", "Menge"]] + [[date(2026, 11, 1) + timedelta(i), name, 3] for i in range(30) for name in ("Tee", "tee " if i % 2 else "Kaffee")]
+    files = load_file("shared/files.py")
+    files.save(run.dir / "s.xlsx", sales)
+    files.save(run.dir / "l.xlsx", [["Artikel", "Bestand"], ["TEE", 10], ["Kaffee", 500], ["Milch", 3]])
+    _, out = run("reorder-planner/reorder.py", "s.xlsx", "--stock", "l.xlsx", "--columns", "date=Datum, product=Artikel, quantity=Menge, stock=Bestand", "--lead-days", 7, "-o", "o.csv", ok=0)
+    assert re.search(r"Tee \| 4\.50 \| 10 \| 2 \|.*ORDER NOW", out) and "Milch | - | 3" in out and "tee" not in out
+    assert (run.dir / "o.csv").read_text(encoding="utf-8-sig").splitlines()[1].startswith("Tee,4.5,10")
+
+
+def test_shifts_with_busy_days_and_weekly_limits(run):
+    team = "Name,max week,days_off,shifts\nAna,5,tue,\nBen,3,,Morning\nCleo,5,,\nDina,4,2027-01-09,\nEmil,5,,\n"
+    _, out = run("shift-planner/plan_shifts.py", "t.csv", "--from", "2027-01-04", "--to", "2027-01-17", "--need", "1,1", "--need-on", "sat=2,2", "--need-on", "2027-01-15=0,1", "--closed", "sun", ok=0, files={"t.csv": team})
+    plan = {r[0]: [x.split(", ") if x else [] for x in r[2:]] for r in (line.split(" | ") for line in out.splitlines() if re.match(r"20\d\d-", line))}
+    assert [len(x) for x in plan["2027-01-16"]] == [2, 2] and [len(x) for x in plan["2027-01-15"]] == [0, 1] and [len(x) for x in plan["2027-01-14"]] == [1, 1]
+    for name, most in (("Ana", 5), ("Ben", 3), ("Dina", 4)):
+        days = sorted(date.fromisoformat(d) for d, shifts in plan.items() if any(name in s for s in shifts))
+        assert all(sum(0 <= (x - d).days < 7 for x in days) <= most for d in days), (name, days)
+
+
+def test_one_message_for_every_customer(run):
+    _, out = run("sms-length-check/sms_length.py", "Hi {Name}, your order {order no} is ready. Please collect it before Friday evening at our shop.", "--table", "c.csv", "--price", "0.05", "--out", "m.csv", ok=0,
+                 files={"c.csv": "name;phone;Order-No\nAna;1;7\nŁukasz Wiśniewski;2;8\n;3;9\n"})
+    assert "3 messages, 4 parts, 0.20" in out and "line 3 needs 2" in out and "missing on lines 4" in out
+    assert "Hi Ana, your order 7 is ready." in (run.dir / "m.csv").read_text(encoding="utf-8-sig")
+    assert "the table has no column city" in run("sms-length-check/sms_length.py", "{city}", "--table", "c.csv", ok=1)[1]
+
+
+def test_invoice_with_the_columns_of_the_sender(run):
+    lines = "Rechnung 17;;;\nPos;Menge;Einzelpreis;Summe\nStuhl;2;1.250,50;2.501,00\nLieferung;;;\nTisch;1;0,5;0,50\n"
+    _, out = run("invoice-math-check/invoice_check.py", "l.csv", "--columns", "qty=Menge, unit_price=Einzelpreis, line_total=Summe", "--tax", 19, "--total", "2.976,79", ok=0, files={"l.csv": lines})
+    assert "2 lines" in out and "2,976.79" in out and "left out line 4: Lieferung" in out

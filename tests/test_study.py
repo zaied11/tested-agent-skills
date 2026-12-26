@@ -76,3 +76,51 @@ def test_citations_numbered_docx(run):
         z.writestr("word/document.xml", xml)
     _, out = run("citation-checker/check_citations.py", "p.docx", ok=1)
     assert "not in the list: [6]" in out and "never cited: [5]" in out and "5 different citations" in out
+
+
+def test_plan_for_several_exams(run):
+    topics = "subject;topic;hours;difficulty;done;exam\nMathe;Integrale;4,5;3;;15.02.2027\nMathe;Vektoren;3;2;1;15.02.2027\nPhysik;Optik;4;2;;18.02.2027\nPhysik;Wellen;3;3;yes;18.02.2027\nEnglisch;Wörter;6;1;;25.02.2027\n"
+    args = ("study-planner/plan_study.py", "t.csv", "--start", "2027-02-04", "--hours", 1.5, "--hours-on", "sat=4", "--days-off", "sun")
+    _, out = run(*args, "--out", "p.csv", ok=0, files={"t.csv": topics})
+    total = lambda t: sum(float(x) for x in re.findall(rf"study: \w+, {t} \(([\d.]+) h\)", out))
+    assert (total("Integrale"), total("Vektoren"), total("Optik"), total("Wellen"), total("Wörter")) == (4.5, 2, 4, 0, 6)
+    days = re.findall(r"^\w{3} (\d{4}-\d\d-\d\d)  (.*)$", out, re.M)
+    assert max(d for d, t in days if "study: Mathe" in t) < "2027-02-12" and [t for d, t in days if d == "2027-02-15"] == ["EXAM Mathe"] and not any(date.fromisoformat(d).weekday() == 6 for d, _ in days)
+    assert all(sum(float(x) for x in re.findall(r"\(([\d.]+) h\)", t)) <= (4 if date.fromisoformat(d).weekday() == 5 else 1.5) for d, t in days)
+    assert (run.dir / "p.csv").read_text(encoding="utf-8-sig").count("EXAM") == 3 and "1 finished already" in out
+    assert "no exam date" in run("study-planner/plan_study.py", "u.csv", ok=1, files={"u.csv": "topic,hours\nA,1\n"})[1]
+
+
+def test_quiz_on_paper(run):
+    run("quiz-page-builder/build_quiz.py", "q.csv", "--lang", "ru", "--paper", "p.html", ok=0, files={"q.csv": "question,correct,wrong1,wrong2\n1<2?,да,нет,не знаю\n2+2?,4,3,5\n"})
+    page = (run.dir / "p.html").read_text(encoding="utf-8")
+    sheet, key = page.split('<div id="key">')
+    assert "1&lt;2?" in sheet and sheet.count("<b>А)</b>") == 2 and "Правильный ответ" in key and "Правильный" not in sheet
+    for n, right in ((1, "да"), (2, "4")):
+        letter = re.search(rf"<li>{n}\. <b>(.)</b> <bdi>{right}</bdi>", key)[1]
+        assert f"<b>{letter})</b><bdi>{right}</bdi>" in sheet.split(f"<p>{n}. ")[1].split("</section>")[0]
+
+
+def test_cards_for_a_phone_and_for_other_apps(run):
+    s = "flashcard-builder/make_cards.py"
+    run(s, "w.csv", "-o", "c.html", "--columns", "front=Wort, back=Sinn", "--title", "كلمات <1>", ok=0, files={"w.csv": "Wort;Sinn\nHaus;</script>house\nبيت;منزل\n"})
+    page = (run.dir / "c.html").read_text(encoding="utf-8")
+    assert 'dir="rtl"' in page and page.count("</script>") == 1 and "كلمات &lt;1&gt;" in page and '["Haus", "\\u003c/script>house"]' in page
+    run(s, "w.csv", "-o", "c.csv", "--columns", "front=Wort, back=Sinn", ok=0)
+    assert (run.dir / "c.csv").read_text(encoding="utf-8-sig").splitlines()[2] == "بيت,منزل,"
+
+
+def test_words_from_a_word_file_as_gaps(run):
+    from test_docs import docx
+    out = run("vocabulary-miner/mine_words.py", "a.docx", "--cards", "c.txt", ok=0, files={"a.docx": docx("The harbor was crowded.", "Harbor", "Sailors like every harbor.")})[1]
+    cards = (run.dir / "c.txt").read_text(encoding="utf-8").splitlines()
+    assert "harbor | 3x" in out and any(re.fullmatch(r"(The|Sailors like every) ____( was crowded)?\. \| harbor", c) for c in cards) and not any(c.startswith("____ |") for c in cards)
+
+
+def test_citations_in_footnotes(run):
+    w = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+    p = lambda t: f"<w:p><w:r><w:t>{t}</w:t></w:r></w:p>"
+    with zipfile.ZipFile(run.dir / "p.docx", "w") as z:
+        z.writestr("word/document.xml", f"<w:document {w}><w:body>" + "".join(map(p, ["Sleep helps (Smith, 2020).", "References", "Lee, K. (2019). Dreams. Journal, 2, 1-9.", "Smith, J. (2020). Sleep. Journal, 1, 1-9."])) + "</w:body></w:document>")
+        z.writestr("word/footnotes.xml", f"<w:footnotes {w}><w:footnote>{p('See also (Lee, 2019).')}</w:footnote></w:footnotes>")
+    assert "Every citation has an entry" in run("citation-checker/check_citations.py", "p.docx", ok=0)[1]
