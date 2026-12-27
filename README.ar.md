@@ -693,6 +693,6 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 ## الرخصة
 
 رخصة MIT. جدول الآيبان مأخوذ من schwifty وجدول التاريخ الهجري من hijridate، وكلاهما برخصة MIT. وجدول الأرقام والتواريخ في الإضافة
-النصية مأخوذ من Unicode CLDR برخصة Unicode.
+النصية مأخوذ من Unicode CLDR برخصة Unicode، ودرجات الألوان في جدول التباين من Tailwind CSS برخصة MIT.
 
 هذا عمل مستقل، ولا علاقة له بشركة Anthropic أو Google أو أي شركة أو جهة أخرى مذكورة هنا.

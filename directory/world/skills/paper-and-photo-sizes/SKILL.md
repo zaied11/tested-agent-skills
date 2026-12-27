@@ -28,7 +28,8 @@ description: "Finds the paper, photo, envelope and card sizes of a country, whet
 - **Oficio, folio, F4.** Between 33 and 35.6 cm long, depending on the country. Ask for the measures.
 - **Business card.** 85 x 55 mm in Europe, 89 x 51 in the United States, 91 x 55 in Japan, 90 x 54 in China.
 - **Passport photo.** 35 x 45 mm in many countries, 2 x 2 inches in the United States, 33 x 48 mm in China, 50 x 70 mm in Canada.
-  The rules for size and background change: look them up on the page of the authority before anything is printed.
+  The rules for size and background change: tell the user to compare them with the page of the authority before anything is
+  printed.
 
 ## Which envelope
 

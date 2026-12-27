@@ -27,7 +27,7 @@ Most broken skills fail silently: the agent just never uses them. Check the rule
    A good form: "Checks …, … and …. Use when …, … or …." Under 260 characters, no praise, no "I" and no "you".
 3. Look up every path in the text: is the file there, with the same capital letters, written with `/`? A difference works on Windows and Mac and fails on
    Linux. Is there a file that nothing names? The agent will not know of it.
-4. Look at each option of a program in the text: does the program know it? Does a program wait for the keyboard? An agent cannot type there.
+4. Look up each option that the text names in the code of the program: is it there? Does a program wait for the keyboard? An agent cannot type there.
 5. Length: under 500 lines. Move what is needed only sometimes into own files, and say when to read them.
 6. Take out what belongs to one computer: folders with a user name, drafts, keys, `.env`, `node_modules`.
 7. Do two skills answer to the same words? Say in both descriptions when the other one is right.

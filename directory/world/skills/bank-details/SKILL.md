@@ -23,8 +23,7 @@ one of them, warn the user.
 1. Take out spaces and hyphens. Compare the length and the place of letters and digits with the form of the country. Count in
    groups of four.
 2. Check digits of an IBAN: put the first four characters at the end, turn letters into numbers (A = 10, B = 11 to Z = 35),
-   and divide by 97. The rest must be 1. If you have a tool that calculates, use it. By hand go piece by piece, as in
-   the example.
+   and divide by 97. The rest must be 1. Go piece by piece, as in the example, and show the pieces.
 3. Say what is wrong and where: "one digit is missing", "a letter O stands where only digits can stand".
 4. Never repair a number, even when the mistake looks obvious. A repaired number can belong to a stranger. The user reads it
    again from the source or asks the receiver.

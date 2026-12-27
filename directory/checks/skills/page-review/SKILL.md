@@ -52,8 +52,8 @@ One sign means nothing. With three or more go back to step 3 above and change th
 
 ## At the end
 
-Look at the page 360 and 1280 pixels wide, with the Tab key only, and with the text at 200%. If you cannot see pages here, ask the user for two pictures.
-Tell the user what you changed and what is still open.
+Tell the user what you changed and what is still open. Then ask the user to look at the page 360 and 1280 pixels wide, with the Tab key only, and with the
+text at 200%, or to send you two pictures of it.
 
 ## Limits
 

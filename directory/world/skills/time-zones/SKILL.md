@@ -43,4 +43,4 @@ The tables hold from 26 December 2026 to 31 December 2028.
 ## Limits
 
 The tables come from the time zone database 2026f. A government can change the clocks at a few weeks' notice, so for a
-flight, an exam or a hearing compare with the ticket or the letter. For other years look the offset up on the web.
+flight, an exam or a hearing compare with the ticket or the letter. For other years the tables do not hold: say so.

@@ -9,7 +9,8 @@ A change can pass all tests because it changed the tests. Look for the quiet pla
 
 ## Steps
 
-1. Look at the whole change, all files, also new and deleted ones. With git: `git status`, then `git diff HEAD`; for a branch `git diff main...HEAD`.
+1. Take the whole change as the user gives or shows it: all files, also new and deleted ones. If something is missing, ask for it. With git, `git status` and
+   `git diff HEAD` show it, for a branch `git diff main...HEAD`. This review only reads: it starts nothing and changes nothing.
 2. Say in one sentence what the change is for. If you cannot, ask. Everything that does not serve this sentence needs a reason.
 3. Go through the four tables. For each row look at every file, and note file and line.
 4. Then read the logic. What happens with empty, very large and wrong input? What happens when it stops halfway? Who else uses this function?
@@ -57,4 +58,4 @@ build makes.
 
 ## Limits
 
-Reading does not replace starting the tests. Names that are put together while the program works cannot be found by searching.
+Reading does not replace the tests; the user starts those. Names that are put together while the program works cannot be found by searching.

@@ -19,7 +19,7 @@ def test_only_text_and_pictures():
         data = f.read_bytes()
         assert len(data) < 256 * 1024, f
         if f.suffix != ".png":
-            assert f.suffix in (".md", ".json") or f.name == "LICENSE", f
+            assert f.suffix in (".md", ".json", ".txt") or f.name == "LICENSE", f
             assert not data.startswith(b"#!") and b"\0" not in data and data.decode("utf-8"), f
     assert (EDITION / "LICENSE").read_bytes() == (ROOT / "LICENSE").read_bytes()
     about = json.loads((EDITION / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
@@ -55,7 +55,7 @@ def test_contrast_by_hand():
         low, high = sorted((look(a) + 0.05, look(b) + 0.05))
         for least in (4.5, 3):
             if abs(high - low * least) < 0.005:
-                close += 1  # the page says: check with a tool
+                close += 1  # the page says: this table cannot decide it
             else:
                 assert (high >= low * least) == (ratio(a, b) >= least), (a, b, least)
     assert close < 300

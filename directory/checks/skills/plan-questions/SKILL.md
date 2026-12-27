@@ -10,7 +10,8 @@ can be decided now.
 
 ## Steps
 
-1. Read what the user has written already. Look up facts yourself, such as prices, rules and files; ask only for decisions.
+1. Read what the user has written already and take the facts from it, such as prices, rules and dates. If a fact is missing, ask whether the user has it or
+   wants you to look it up. Keep the questions for decisions.
 2. Collect the decisions, those that decide most first. `references/topics.md` lists what people forget, for eight kinds of plans.
 3. Write them into a table: number, decision, answer, "rests on" (the numbers it depends on), cost or date.
 4. Ask two to four decisions at a time, only those whose "rests on" is answered. Plain words, the language of the user. Give your advice with one reason

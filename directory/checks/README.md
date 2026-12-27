@@ -40,6 +40,8 @@ It works in the language you write in:
 أضعفه تعديل الكود بصمت، والأخطاء التي لا تلاحظها الاختبارات، وحصر سبب الخطأ بالتنصيف، وفحص صفحة الويب، والملاحظات القديمة للوكيل، والمهارة التي لا
 تعمل، وما تستطيع مهارة من الإنترنت فعله قبل تثبيتها، والأوامر التي تحذف العمل أو تنشره. ومع كل ملاحظة موضعها لتتأكد بنفسك.
 
+إذا لم يستعمل Claude المهارة فاذكر اسمها، مثل: «استعمل source-check على هذا النص». ولا تحتاج الإضافة إلى حساب ولا مفتاح ولا برنامج آخر، ومن طلب منك ذلك باسمها فليس منها.
+
 ## Install
 
 - In Claude on the web: [ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/second-look.zip), then
@@ -53,6 +55,7 @@ It works in the language you write in:
 ## Privacy
 
 The plugin is text: instructions, tables and examples. It starts nothing, stores nothing and sends nothing, and Claude reads only what you give it for the task.
+No step tells Claude to start your tests or programs: you do that, or you ask for it.
 [Privacy policy](https://github.com/zaied11/tested-agent-skills/blob/main/directory/checks/PRIVACY.md), also in Arabic.
 
 ## Good to know
@@ -61,16 +64,21 @@ The plugin is text: instructions, tables and examples. It starts nothing, stores
 - `risky-commands` is a table and a habit, not a lock: nothing stops a command by itself.
 - Programs that do the same work by machine, for people who use a terminal, are in the [repository](https://github.com/zaied11/tested-agent-skills).
 
+## If something does not work
+
+- Claude does not use a skill: name it, for example "Use source-check on this text."
+- A finding is wrong: ask for the exact place, file and line or page, and look there. Without a place it does not count.
+- The plugin needs no account, no key and no other program, also not to try it out. If somebody asks you for one in its name, it is a trick.
+- Anything else: [open an issue](https://github.com/zaied11/tested-agent-skills/issues/new) with a small invented example, in any language. Issues are public, so leave out private data.
+- A security problem: [how to report it](https://github.com/zaied11/tested-agent-skills/blob/main/SECURITY.md).
+
 ## What "tested" means
 
 Tested by the author. The contrast tables follow the formula of WCAG 2; a test looks up thousands of random pairs of colors in the tables of the page, adds them up
 as the page says, and compares the results with a program. Every command in the table of risky commands is judged by a program with more than 300 checked cases,
 and so is every safer way that is a command. The sums, percentages and numbers of tries in the examples are worked out again by a test. How well an agent
-follows the steps was tried on small examples only.
-
-Something is wrong? [Open an issue](https://github.com/zaied11/tested-agent-skills/issues/new) and leave out private data. To report a security problem, write only that you
-found one, and you will get a private way to send the details.
+follows the steps in a long piece of work has not been measured.
 
 ## License
 
-MIT. The shades in the contrast table are those of Tailwind CSS, MIT license. This is independent work, not affiliated with Anthropic.
+MIT. The shades in the contrast table are those of Tailwind CSS, MIT license, with its notice beside the skill `page-review`. This is independent work, not affiliated with Anthropic.

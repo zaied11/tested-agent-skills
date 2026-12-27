@@ -2,8 +2,7 @@
 
 **You found a mistake, or something does not work in your country or language?**
 [Open an issue](https://github.com/zaied11/tested-agent-skills/issues/new/choose), in any language. An invented example that shows the same mistake helps
-most. Issues are public, so leave out names, account numbers and passwords. For a security problem write only that you found one, and you will get
-a private way to send the details.
+most. Issues are public, so leave out names, account numbers and passwords. For a security problem see [SECURITY.md](SECURITY.md).
 
 **You want to change a skill or add one?** Send a pull request. This is what the tests look for:
 
@@ -31,8 +30,8 @@ tables of the text editions in `directory/world` and `directory/checks`. What yo
 ## بالعربية
 
 **وجدت خطأ، أو لم يعمل شيء بلغتك أو في بلدك؟** [اكتب لنا هنا](https://github.com/zaied11/tested-agent-skills/issues/new/choose) بأي لغة. أفضل ما يساعدنا
-مثال مخترع يظهر الخطأ نفسه. الصفحة عامة، فلا تكتب أسماء ولا أرقام حسابات ولا كلمات مرور. وإذا وجدت ثغرة أمنية فاكتب أنك وجدتها دون تفاصيل، ونعطيك
-طريقة خاصة لإرسالها.
+مثال مخترع يظهر الخطأ نفسه. الصفحة عامة، فلا تكتب أسماء ولا أرقام حسابات ولا كلمات مرور. وإذا وجدت ثغرة أمنية
+[فاقرأ هذه الصفحة أولًا](SECURITY.md).
 
 **تريد تعديل مهارة أو إضافة مهارة؟** أرسل Pull request. تنظر الاختبارات في خمسة أمور: وصف واضح يقول متى تُستعمل المهارة، وبرنامج صغير بلا حزم ولا
 اتصال بالإنترنت، وأن تعمل بكل لغات العالم وأرقامه وعملاته، وأن يعمل كل أمر كما هو مكتوب، واختبار جديد للحالة التي كانت خاطئة.

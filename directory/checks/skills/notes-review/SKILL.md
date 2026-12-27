@@ -23,14 +23,15 @@ Notes for agents grow old quietly: the code moves on, the text stays, and the ag
 
 3. Look for pairs that contradict each other, in one file and between files: tabs and spaces, two package managers, two test commands, "always" and "never"
    about the same thing. Ask the user which one counts.
-4. Mark advice that changes nothing, such as "write clean code" or "be careful". Replace it with a rule that can be checked, or take it out.
+4. Mark advice that changes nothing, such as "write clean code" or "be careful". Propose a rule that can be checked, or to take it out.
 5. A key or password in the notes: tell the user at once, without writing it again. It has to be changed, because it stays in the history of the project.
-6. Show the user a table: file and line, what it says, what is true now, your proposal. Never invent a replacement. If nothing took its place, take the
-   line out. Save only after the user agrees.
-7. Then shorten. Ask of each remaining line: would the agent do something wrong without it? Keep what cannot be seen in the code: decisions, traps,
+6. Show the user a table: file and line, what it says, what is true now, your proposal. Never invent a replacement. If nothing took its place, propose to
+   take the line out.
+7. Propose what can go. Ask of each remaining line: would the agent do something wrong without it? What cannot be seen in the code stays: decisions, traps,
    reasons, the one right command.
+8. Change nothing yourself. Notes steer the agent in later conversations, so the user decides about each line and saves it.
 
-If two files say the same, keep one, for example AGENTS.md, and let CLAUDE.md hold the single line `@AGENTS.md`.
+If two files say the same, propose to keep one, for example AGENTS.md, and to let CLAUDE.md hold the single line `@AGENTS.md`.
 
 ## Example
 

@@ -60,7 +60,7 @@ number from the column of its part, and add the three numbers. That is the brigh
 
 Example: #6b7280 on #f3f4f6. Text: 0.0313 + 0.1203 + 0.0156 = 0.1672. Background: 0.1905 + 0.6470 + 0.0665 = 0.9040. With 0.05 each that is 0.2172 and 0.9540. 0.2172 × 4.5 = 0.9774, and 0.9540 is less: not enough for small text.
 
-The numbers are rounded. When the two sides differ by less than 0.005, check with a tool.
+The numbers are rounded. When the two sides differ by less than 0.005, say that this table cannot decide it.
 
 | Pair | Red | Green | Blue |
 |---|---|---|---|

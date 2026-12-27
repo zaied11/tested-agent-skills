@@ -15,10 +15,11 @@ is one that fails when the code is wrong. So ask of every important line: if it 
 3. Go through the code line by line. For each line that decides or calculates, take the small mistakes from the table and look for the test that would
    turn red. Work it out with the numbers of that test; do not guess.
 4. Write down each mistake that no test would notice, with the case that is missing.
-5. Write the missing tests. Work out the expected result from the rule, never copy it from what the program prints now. If you cannot say what the right
-   result is, ask the user: it may be a real bug.
-6. Prove two or three of them: make the mistake in the code, start the tests, see them fail, and take the mistake out again.
-7. Tell the user the number of mistakes you tried, how many were noticed before, and how many are now.
+5. Write the missing tests and show them. Work out the expected result from the rule, never copy it from what the program prints now. If you cannot say what
+   the right result is, ask the user: it may be a real bug.
+6. This check only reads and starts nothing. Tell the user how to prove two or three of the new tests: put the mistake into the code, start the tests, see
+   them fail, take the mistake out again.
+7. Tell the user the number of mistakes you tried in thought, how many the old tests notice, and how many the new ones add.
 
 ## Small mistakes to try
 

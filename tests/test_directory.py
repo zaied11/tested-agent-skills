@@ -212,6 +212,58 @@ def test_nothing_starts_or_fetches_a_program():
         assert f.name not in ("CLAUDE.md", "CLAUDE.local.md", "AGENTS.md") and ".claude" not in f.parts, f
 
 
+EDITIONS = ("arabic", "checks", "world")
+
+
+def points(text):
+    """The headings of the points in a privacy policy, first the English ones, then the Arabic ones."""
+    return [re.findall(r"^- \*\*(.+?):\*\*", part, re.M) for part in text.split("## سياسة الخصوصية بالعربية")]
+
+
+def test_the_privacy_policy_says_what_the_plugin_does():
+    """The second statement of the portal. Both languages have the same points in the same order."""
+    same = {"What it reads": "ما تقرؤه", "What it stores": "ما تخزّنه", "What it changes": "ما تغيّره", "What it sends": "ما ترسله",
+            "What it never asks for": "ما لا تطلبه أبدًا", "What the author sees": "ما يراه صاحب الإضافة", "What Claude does with your conversation": "محادثتك مع Claude"}
+    for edition in EDITIONS:
+        english, arabic = points((ROOT / "directory" / edition / "PRIVACY.md").read_text(encoding="utf-8"))
+        assert [same[x] for x in english] == arabic, edition
+        assert set(same) - set(english) <= {"What it never asks for"}, edition
+
+
+def test_no_step_has_anything_started_or_looked_up():
+    """The third statement: a program or test of a project is started by the user, and nobody opens the web without being asked."""
+    orders = r"\b(start|launch|execute|run|repeat|install|download|open)s? (the|your|its|all|every|each|a|an|it|them|this)\b.{0,40}\b(tests?|programs?|scripts?|servers?|apps?|site|links?|browser|command)\b"
+    lookups = r"(?<!Claude )\b(on|in|from) the (web|internet)\b|\bonline\b|\bsearch engine\b|\b[Ll]ook up facts\b"
+    asked = r"\buser\b|\bnobody\b|\bnever\b|\bnothing\b|\b[Dd]o not\b"
+    for f in (ROOT / "directory").glob("*/skills/**/*.md"):
+        body = f.read_text(encoding="utf-8").split("---\n", 2)[-1]
+        for sentence in re.split(r"(?<=[.:?!])\s+(?=[A-Z0-9*|-])", re.sub(r"\n +", " ", body)):
+            if re.search(orders, sentence) or re.search(lookups, sentence):
+                assert re.search(asked, sentence) or sentence.startswith("|") or "starts a p" in sentence, f"{f}: {sentence}"
+    checks = {p.parent.name: p.read_text(encoding="utf-8") for p in (ROOT / "directory/checks/skills").glob("*/SKILL.md")}
+    for name in ("change-review", "test-gaps", "bug-halving", "skill-safety"):
+        assert re.search(r"\bstarts? nothing\b", " ".join(checks[name].split())), name
+    assert "Change nothing yourself" in checks["notes-review"], "notes steer Claude in later conversations, so only the user changes them"
+
+
+def test_what_the_policy_asks_of_the_pages():
+    """Help, support, a way to report security problems, examples to try, and the notices of everybody whose work is in here."""
+    notices = {"arabic/skills/hijri-date-converter/THIRD-PARTY.txt": "Mohammed Alshehri", "world/skills/bank-details/THIRD-PARTY.txt": "Martin Domke",
+               "world/skills/numbers-dates-money/references/unicode-license.txt": "Unicode, Inc.", "checks/skills/page-review/THIRD-PARTY.txt": "Tailwind Labs"}
+    for name, owner in notices.items():
+        text = (ROOT / "directory" / name).read_text(encoding="utf-8")
+        assert owner in text and "Permission is hereby granted" in text, name
+    assert all(x in (ROOT / "SECURITY.md").read_text(encoding="utf-8") for x in ("Report a vulnerability", "بالعربية"))
+    for edition in EDITIONS:
+        text = (ROOT / "directory" / edition / "README.md").read_text(encoding="utf-8")
+        about = json.loads((ROOT / "directory" / edition / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+        assert len(re.findall(r'^- "', section(text, "Try asking"), re.M)) >= 3, edition
+        for part in ("Privacy", "If something does not work", "License"):
+            assert section(text, part).strip(), (edition, part)
+        assert about["privacyPolicyUrl"] in text and "/blob/main/SECURITY.md" in text and "/issues/new" in text and "not affiliated with Anthropic" in text, edition
+        assert about["supportUrl"].startswith("https://") and about["license"] == "MIT", edition
+
+
 def test_a_scanner_sees_only_text():
     """The directory looks at the first signs of a file, not at its name: a page that begins like a program is refused."""
     if not shutil.which("file"):

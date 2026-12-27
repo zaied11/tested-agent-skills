@@ -1061,6 +1061,6 @@ A program can still have a mistake, and an AI can still use it in the wrong way.
 
 ## License · الرخصة
 
-MIT. The IBAN table comes from schwifty and the Hijri table from hijridate, both under the MIT license. The table of numbers and dates in the text edition comes from Unicode CLDR, under the Unicode license. This is independent work. It is not affiliated with Anthropic, Google or any other company or authority named here.
+MIT. The IBAN table comes from schwifty and the Hijri table from hijridate, both under the MIT license. The table of numbers and dates in the text edition comes from Unicode CLDR, under the Unicode license, and the shades in the table of contrast from Tailwind CSS, under the MIT license. This is independent work. It is not affiliated with Anthropic, Google or any other company or authority named here.
 
-رخصة MIT. جدول الآيبان من schwifty وجدول التاريخ الهجري من hijridate، وكلاهما برخصة MIT. وجدول الأرقام والتواريخ في الإضافة النصية من Unicode CLDR برخصة Unicode. هذا عمل مستقل، ولا علاقة له بأي شركة أو جهة مذكورة هنا.
+رخصة MIT. جدول الآيبان من schwifty وجدول التاريخ الهجري من hijridate، وكلاهما برخصة MIT. وجدول الأرقام والتواريخ في الإضافة النصية من Unicode CLDR برخصة Unicode، ودرجات الألوان في جدول التباين من Tailwind CSS برخصة MIT. هذا عمل مستقل، ولا علاقة له بأي شركة أو جهة مذكورة هنا.

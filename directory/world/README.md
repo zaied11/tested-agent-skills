@@ -36,6 +36,8 @@ It works in the language you write in:
 وتحويل مقادير الوصفات، ومقاسات الورق والصور، والبيانات البنكية المطلوبة في كل بلد، وشرح محتوى رمز QR قبل فتحه أو الدفع به، وترجمة أفلام يمكن
 قراءتها في وقتها.
 
+إذا لم يستعمل Claude المهارة فاذكر اسمها، مثل: «استعمل time-zones لهذا الموعد». ولا تحتاج الإضافة إلى حساب ولا مفتاح ولا برنامج آخر، ومن طلب منك ذلك باسمها فليس منها.
+
 ## Install
 
 - In Claude on the web: [ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/country-by-country.zip), then
@@ -58,6 +60,14 @@ also in Arabic.
 - A bank number that is written correctly can still belong to somebody else. Confirm a new account by calling a number you know.
 - A QR code without a warning sign is not proof that it is honest.
 
+## If something does not work
+
+- Claude does not use a skill: name it, for example "Use time-zones for this."
+- A result looks wrong: ask for the line of the table it was taken from, and for the steps one by one.
+- The plugin needs no account, no key and no other program, also not to try it out. If somebody asks you for one in its name, it is a trick.
+- Anything else: [open an issue](https://github.com/zaied11/tested-agent-skills/issues/new) with a small invented example, in any language. Issues are public, so leave out private data.
+- A security problem: [how to report it](https://github.com/zaied11/tested-agent-skills/blob/main/SECURITY.md).
+
 ## What "tested" means
 
 Tested by the author. Most tables are written by a program from the time zone database, the Unicode CLDR data and the programs in
@@ -66,11 +76,8 @@ offset for more than 100,000 moments in every time zone of the world, the number
 of bank numbers. The weights of cups, the most common types of flour and the lists of what banks ask for were compared with
 published lists by hand. Everything is in the [repository](https://github.com/zaied11/tested-agent-skills).
 
-Something is wrong in your country? [Open an issue](https://github.com/zaied11/tested-agent-skills/issues/new) and leave out private
-data. To report a security problem, write only that you found one, and you will get a private way to send the details.
-
 ## License
 
-MIT. The table of numbers and dates comes from Unicode CLDR and stays under the
-[Unicode license](https://github.com/zaied11/tested-agent-skills/blob/main/directory/world/skills/numbers-dates-money/references/unicode-license.txt). This is
-independent work, not affiliated with Anthropic.
+MIT. The table of numbers and dates and the English names of the countries come from Unicode CLDR and stay under the
+[Unicode license](https://github.com/zaied11/tested-agent-skills/blob/main/directory/world/skills/numbers-dates-money/references/unicode-license.txt). The
+IBAN table comes from schwifty, MIT license, with its notice beside the skill `bank-details`. This is independent work, not affiliated with Anthropic.

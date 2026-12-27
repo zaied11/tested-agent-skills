@@ -1,6 +1,6 @@
 ---
 name: risky-commands
-description: "Looks up what a terminal command destroys or publishes before it is used: git, files, databases, containers, cloud, PowerShell. Names the safer way and asks first. Use before deleting, resetting, overwriting, sending or publishing anything."
+description: "Looks up what a terminal command destroys or publishes before it is used: git, files, databases, containers, cloud, PowerShell. Names the safer way and asks first. Use before a command that deletes, resets, overwrites or publishes something."
 ---
 
 # Risky commands
@@ -13,7 +13,7 @@ Most lost work is lost with a command that is right in another place. Look first
 2. Look at every part of a longer line: behind `&&`, `;` and `|`, inside quotes and brackets, after `sudo`. When a line starts a project script, open the
    script and look at what it does.
 3. Look where it would work: which folder, which branch, which database or cluster? Is it the real one or the one for tests? Can a name in the path be empty?
-4. Is there a safer way in the table? Take it. A list of what would be deleted comes before the deletion, and somebody reads it.
+4. Is there a safer way in the table? Propose it. A list of what would be deleted comes before the deletion, and somebody reads it.
 5. Marked **ask**: say in one sentence what it does, then ask.
 6. Marked **stop**: only the user decides. Say exactly what would be gone, by name and number, and whether anything can bring it back. Wait for a yes to
    exactly this. A yes to one command is no yes to the next, and "do what you need" is no yes to a deletion.
@@ -33,4 +33,5 @@ The user says: "The build is broken, clean everything up." The plan is `git clea
 
 ## Limits
 
-This is a table and a habit, not a lock: nothing stops a command by itself.
+This is a table and a habit, not a lock: nothing stops a command by itself. It is about commands in a terminal only, and does not change how other plugins,
+connectors and tools are used.

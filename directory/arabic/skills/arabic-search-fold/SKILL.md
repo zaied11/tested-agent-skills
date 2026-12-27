@@ -11,11 +11,11 @@ before they are compared. This is called folding.
 ## Steps
 
 1. Look at how the project searches now, and show the problem with the user's own words.
-2. Write one small function in the language of the project that changes a text exactly as the table says, from the first line to the last.
+2. Write one small function in the language of the project that changes a text exactly as the table says, from the first line to the last, and show it.
 3. Fold both sides of the comparison, the words of the search and the stored text.
 4. For a database, store the folded name in its own column when a record is saved, and search that column.
 5. Always display the original text.
-6. Add a test with the pairs at the end of this page. Both words of a pair must give the same result.
+6. Write a test with the pairs at the end of this page. Both words of a pair must give the same result. You only write; the user starts the test.
 
 ## The table
 

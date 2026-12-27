@@ -28,11 +28,13 @@ and checked examples, so that it looks things up instead of writing them from me
 - «ما التاريخ الهجري اليوم؟»
 - «نظّف علامات الترقيم والمسافات في هذا النص.»
 
+إذا لم يستعمل Claude المهارة فاذكر اسمها، مثل: «استعمل amount-in-words لهذا الشيك». ولا تحتاج الإضافة إلى حساب ولا مفتاح ولا برنامج آخر، ومن طلب منك ذلك باسمها فليس منها.
+
 ## Privacy
 
 The plugin is text: instructions, tables and examples. It runs nothing, stores nothing and sends nothing, and Claude reads
-only what you give it for the task. For the search skill, Claude
-writes one small function into your own project from a table of letters, when you ask for it.
+only what you give it for the task. For the search skill Claude writes one small function for your own project from a table
+of letters, when you ask for it; you start its test yourself.
 [Privacy policy](https://github.com/zaied11/tested-agent-skills/blob/main/directory/arabic/PRIVACY.md), also in Arabic.
 
 ## Good to know
@@ -40,15 +42,20 @@ writes one small function into your own project from a table of letters, when yo
 - Read an amount once more before you sign or print it.
 - Hijri dates follow the Umm al-Qura calendar. Countries that wait for the moon to be seen can differ by a day.
 
+## If something does not work
+
+- Claude does not use a skill: name it, for example "Use amount-in-words for this check."
+- A result looks wrong: ask for the line of the table it was taken from, and for the steps one by one.
+- The plugin needs no account, no key and no other program, also not to try it out. If somebody asks you for one in its name, it is a trick.
+- Anything else: [open an issue](https://github.com/zaied11/tested-agent-skills/issues/new) with a small invented example, in any language. Issues are public, so leave out private data.
+- A security problem: [how to report it](https://github.com/zaied11/tested-agent-skills/blob/main/SECURITY.md).
+
 ## What "tested" means
 
 Tested by the author. The tables and examples are written by programs that have tests of their own. One more test follows
 the written rules, reading the words from these pages, and compares the results: the same text for more than 50,000
 amounts, the same date for every day from December 1945 to November 2077, and the same search form for thousands of words.
 Everything is in the [repository](https://github.com/zaied11/tested-agent-skills).
-
-Something is wrong? [Open an issue](https://github.com/zaied11/tested-agent-skills/issues/new) and leave out private data. To report a
-security problem, write only that you found one, and you will get a private way to send the details.
 
 ## License
 

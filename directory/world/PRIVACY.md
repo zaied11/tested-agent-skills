@@ -1,6 +1,6 @@
 # Privacy policy of Country by Country
 
-Last changed: 26 December 2026
+Last changed: 27 December 2026
 
 This plugin is text that Claude reads: instructions, tables and examples. It has no program, no server and no
 accounts.
@@ -8,11 +8,14 @@ accounts.
 - **What it reads:** only what you give Claude for a task, such as a time, a recipe, an invoice, a bank number, the text of a
   QR code or a subtitle file. If there is personal data in it, for example the name and account of a customer, Claude reads
   it to do the task.
-- **What it stores:** nothing.
+- **What it stores:** nothing. So there is nothing that is kept for some time, and nothing to delete.
+- **What it changes:** nothing by itself. When you ask Claude to write or correct a file, Claude does that with its own tools and your
+  permission.
 - **What it sends:** nothing. What you write to Claude never reaches the author of the plugin.
 - **What it never asks for:** passwords, PINs, card numbers or codes from a text message.
-- **What the author sees:** if you install the plugin from the Claude directory, Anthropic shows the author usage figures, such
-  as the number of installs and how often a skill runs.
+- **What the author sees:** numbers only. From the Claude directory: how often the page of the plugin was opened, how often it was installed and from which
+  part of Claude, how many accounts use it and come back, their versions, how often each skill is used, and loading errors. From GitHub: how often pages and
+  files were opened or copied, and from which websites people came. An issue or a star on GitHub is public.
 - **What Claude does with your conversation:** that is settled between you and Anthropic. See the
   [privacy policy of Anthropic](https://www.anthropic.com/legal/privacy).
 
@@ -24,10 +27,13 @@ Questions? [Open an issue](https://github.com/zaied11/tested-agent-skills/issues
 
 - **ما تقرؤه:** ما تعطيه أنت لـ Claude من أجل المهمة فقط، مثل موعد أو وصفة أو فاتورة أو رقم حساب بنكي أو نص رمز QR أو ملف ترجمة فيلم. إذا كانت
   فيه بيانات شخصية، كاسم زبون ورقم حسابه، فإن Claude يقرؤها لينجز المهمة.
-- **ما تخزّنه:** لا شيء.
+- **ما تخزّنه:** لا شيء. لذلك لا مدة احتفاظ، ولا شيء يحتاج إلى حذف.
+- **ما تغيّره:** لا شيء من تلقاء نفسها. وعندما تطلب من Claude كتابة ملف أو تصحيحه، يفعل ذلك بأدواته هو وبإذنك.
 - **ما ترسله:** لا شيء. ولا يصل ما تكتبه لـ Claude إلى صاحب الإضافة أبدًا.
 - **ما لا تطلبه أبدًا:** كلمات المرور والأرقام السرية وأرقام البطاقات والرموز التي تصل برسالة نصية.
-- **ما يراه صاحب الإضافة:** إذا ثبّتَّ الإضافة من دليل Claude، تعرض له Anthropic أرقام الاستخدام، مثل عدد مرات التثبيت وعدد مرات تشغيل كل مهارة.
+- **ما يراه صاحب الإضافة:** أرقام فقط. من دليل Claude: كم مرة فُتحت صفحة الإضافة، وكم مرة ثُبّتت ومن أي قسم في Claude، وعدد الحسابات التي تستعملها وتعود
+  إليها، ونسخها، وعدد مرات استعمال كل مهارة، وأخطاء التحميل. ومن GitHub: كم مرة فُتحت الصفحات والملفات أو نُسخت، ومن أي مواقع
+  جاء الزوار. وما تكتبه في صفحة الأسئلة على GitHub أو النجمة التي تضعها يراه الجميع.
 - **محادثتك مع Claude:** تحكمها علاقتك بشركة Anthropic. راجع [سياسة الخصوصية لدى Anthropic](https://www.anthropic.com/legal/privacy).
 
 لديك سؤال؟ [اكتبه هنا](https://github.com/zaied11/tested-agent-skills/issues/new). هذه الصفحة عامة، فلا تكتب فيها بيانات خاصة.

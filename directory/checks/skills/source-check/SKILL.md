@@ -9,7 +9,7 @@ A fluent text can hold a figure that no source has. This check goes through the 
 
 ## Steps
 
-1. Ask for the sources, or take the files and pages of this conversation. A link that you cannot open is no source: say so.
+1. Use the sources that the user gives or names for this check, and no others. A link that you cannot open is no source: say so.
 2. Go through the text from top to bottom and number every place that can be wrong: figures, dates, names, quotations, and words such as "first",
    "largest", "since" or "only".
 3. Find each place in the source and copy the exact words next to it, with the page or line. Never fill this column from memory. If you find nothing,

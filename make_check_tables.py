@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 EDITION = "directory/checks/skills/"
-# The colors of Tailwind CSS (MIT license), shades 50 to 950: version 3, and version 4 turned into the nearest hex color.
+# The colors of Tailwind CSS, shades 50 to 950: version 3, and version 4 turned into the nearest hex color. MIT license, see THIRD-PARTY.txt in page-review.
 THREE = """slate f8fafc f1f5f9 e2e8f0 cbd5e1 94a3b8 64748b 475569 334155 1e293b 0f172a 020617
 gray f9fafb f3f4f6 e5e7eb d1d5db 9ca3af 6b7280 4b5563 374151 1f2937 111827 030712
 zinc fafafa f4f4f5 e4e4e7 d4d4d8 a1a1aa 71717a 52525b 3f3f46 27272a 18181b 09090b
@@ -185,7 +185,7 @@ def contrast():
             "number from the column of its part, and add the three numbers. That is the brightness of the color, from 0 for black to 1 for white.", "",
             "1. Add 0.05 to the brightness of both colors.", "2. Multiply the smaller number by 4.5 (large text and icons: by 3).", "3. The contrast is enough when the larger number is at least as large as that.", "",
             "Example: #6b7280 on #f3f4f6. " + example("6b7280", "f3f4f6"), "",
-            "The numbers are rounded. When the two sides differ by less than 0.005, check with a tool.", "", line(["Pair", "Red", "Green", "Blue"]), "|---|---|---|---|"]
+            "The numbers are rounded. When the two sides differ by less than 0.005, say that this table cannot decide it.", "", line(["Pair", "Red", "Green", "Blue"]), "|---|---|---|---|"]
     out += [line([f"{x:02x}", *(f"{w * light(x):.4f}" for w in (0.2126, 0.7152, 0.0722))]) for x in range(256)] + [""]
     return "\n".join(out)
 
