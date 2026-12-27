@@ -1,0 +1,24 @@
+{
+  "name": "home-ledger",
+  "displayName": "Home Ledger",
+  "version": "1.0.0",
+  "description": "Eight jobs of a household: where money goes, hidden subscriptions, shared costs, loans, calendar files, traces in photos, private details in texts and double files. Tables and examples as plain text.",
+  "author": {
+    "name": "zaied11",
+    "url": "https://github.com/zaied11"
+  },
+  "homepage": "https://github.com/zaied11/tested-agent-skills/tree/main/directory/home",
+  "repository": "https://github.com/zaied11/tested-agent-skills",
+  "documentationUrl": "https://github.com/zaied11/tested-agent-skills/blob/main/directory/home/README.md",
+  "supportUrl": "https://github.com/zaied11/tested-agent-skills/issues",
+  "privacyPolicyUrl": "https://github.com/zaied11/tested-agent-skills/blob/main/directory/home/PRIVACY.md",
+  "license": "MIT",
+  "keywords": [
+    "budget",
+    "subscriptions",
+    "loans",
+    "calendar",
+    "privacy",
+    "shared-expenses"
+  ]
+}

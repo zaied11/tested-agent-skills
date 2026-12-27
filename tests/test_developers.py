@@ -141,6 +141,12 @@ def test_hidden_characters(run):
     assert "x = 2" in (run.dir / "c.py").read_text(encoding="utf-8") and "'ab'" in (run.dir / "c.py").read_text(encoding="utf-8")
 
 
+def test_a_direction_mark_does_not_excuse_itself(run):
+    s = "hidden-character-scan/scan_hidden.py"
+    assert "0 dangerous and 3 odd" in run(s, "a.txt", ok=1, files={"a.txt": "price\u200f 25\nname\u200f\u200f\n"})[1]
+    assert "0 dangerous and 0 odd" in run(s, "b.txt", ok=0, files={"b.txt": "سعر\u200f 25\n"})[1]
+
+
 def test_logs_in_json(run):
     s = "log-summary/log_summary.py"
     pino = "".join(json.dumps({"level": 50 if i % 3 == 0 else 30, "time": 1798300000000 + i * 1000, "msg": f"db timeout after {i}s" if i % 3 == 0 else f"user {i} logged in", "err": {"message": "gone"} if i % 3 == 0 else None}) + "\n" for i in range(30))

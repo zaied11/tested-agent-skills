@@ -10,6 +10,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+EDITIONS = {"world": "country-by-country", "checks": "second-look", "deploy": "calm-deploys", "shop": "shop-counter", "home": "home-ledger", "desk": "desk-lamp", "pages": "tidy-pages"}
 
 
 def copies():
@@ -36,9 +37,9 @@ def contents(folder):
 
 
 def packages():
-    """{name of the ZIP: {name inside: file}}: every skill, and the two text editions that are not only for Arabic, each as one plugin."""
+    """{name of the ZIP: {name inside: file}}: every skill, and the seven text editions that are not only for Arabic, each as one plugin."""
     out = {p.name: contents(p) for p in sorted(ROOT.glob("plugins/*/skills/*")) if p.is_dir()}
-    for folder, name in (("world", "country-by-country"), ("checks", "second-look")):
+    for folder, name in EDITIONS.items():
         out[name] = {k.replace(f"{folder}/", f"{name}/", 1): v for k, v in contents(ROOT / "directory" / folder).items()}
     return out
 

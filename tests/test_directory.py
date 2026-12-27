@@ -212,7 +212,7 @@ def test_nothing_starts_or_fetches_a_program():
         assert f.name not in ("CLAUDE.md", "CLAUDE.local.md", "AGENTS.md") and ".claude" not in f.parts, f
 
 
-EDITIONS = ("arabic", "checks", "world")
+EDITIONS = ("arabic", "checks", "deploy", "desk", "home", "pages", "shop", "world")
 
 
 def points(text):

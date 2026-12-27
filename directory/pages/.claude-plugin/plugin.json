@@ -1,0 +1,24 @@
+{
+  "name": "tidy-pages",
+  "displayName": "Tidy Pages",
+  "version": "1.0.0",
+  "description": "Nine jobs for tables, documents, web pages and videos: compare lists, repair imports, match names, check links, choose readable colors, search previews, video sizes and chapters. Tables as plain text.",
+  "author": {
+    "name": "zaied11",
+    "url": "https://github.com/zaied11"
+  },
+  "homepage": "https://github.com/zaied11/tested-agent-skills/tree/main/directory/pages",
+  "repository": "https://github.com/zaied11/tested-agent-skills",
+  "documentationUrl": "https://github.com/zaied11/tested-agent-skills/blob/main/directory/pages/README.md",
+  "supportUrl": "https://github.com/zaied11/tested-agent-skills/issues",
+  "privacyPolicyUrl": "https://github.com/zaied11/tested-agent-skills/blob/main/directory/pages/PRIVACY.md",
+  "license": "MIT",
+  "keywords": [
+    "csv",
+    "markdown",
+    "accessibility",
+    "seo",
+    "color-contrast",
+    "video"
+  ]
+}

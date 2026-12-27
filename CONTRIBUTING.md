@@ -20,12 +20,12 @@ python -m pytest
 python make_zips.py
 python make_world_tables.py
 python make_check_tables.py
+python make_text_tables.py
 ```
 
 Every skill has to work alone, so `make_zips.py` copies what a program needs from `shared/` beside it and rebuilds the downloads. Change `shared/`, never the
-copies, and run it after every change. `make_world_tables.py` and `make_check_tables.py` write the
-tables of the text editions in `directory/world` and `directory/checks`. What you send is published under the
-[MIT license](LICENSE).
+copies, and run it after every change. The other three programs write the tables of the text editions in `directory/`, so that both editions say the same. What
+you send is published under the [MIT license](LICENSE).
 
 ## بالعربية
 

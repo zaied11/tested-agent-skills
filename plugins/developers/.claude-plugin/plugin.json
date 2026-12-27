@@ -1,7 +1,7 @@
 {
   "name": "tested-developer-tools",
   "displayName": "Tested Developer Tools",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "description": "See what a change did quietly, prove that tests find bugs, shrink a failing input, and check .env files, cron, regular expressions, OpenAPI changes, PostgreSQL migrations, logs and hidden characters.",
   "author": {
     "name": "zaied11",

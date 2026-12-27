@@ -1,0 +1,24 @@
+{
+  "name": "desk-lamp",
+  "displayName": "Desk Lamp",
+  "version": "1.0.0",
+  "description": "Eleven jobs for work and study: hours, working days, choices, split tests, CV and job ad, references, flash cards, quizzes, study plans, vocabulary and sample sizes. Tables and examples as plain text.",
+  "author": {
+    "name": "zaied11",
+    "url": "https://github.com/zaied11"
+  },
+  "homepage": "https://github.com/zaied11/tested-agent-skills/tree/main/directory/desk",
+  "repository": "https://github.com/zaied11/tested-agent-skills",
+  "documentationUrl": "https://github.com/zaied11/tested-agent-skills/blob/main/directory/desk/README.md",
+  "supportUrl": "https://github.com/zaied11/tested-agent-skills/issues",
+  "privacyPolicyUrl": "https://github.com/zaied11/tested-agent-skills/blob/main/directory/desk/PRIVACY.md",
+  "license": "MIT",
+  "keywords": [
+    "timesheet",
+    "ab-testing",
+    "cv",
+    "flashcards",
+    "citations",
+    "study-plan"
+  ]
+}

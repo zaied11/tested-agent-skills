@@ -1,0 +1,24 @@
+{
+  "name": "shop-counter",
+  "displayName": "Shop Counter",
+  "version": "1.0.0",
+  "description": "Eight jobs of a small shop anywhere: break-even, invoices in 35 languages, invoice checks, price lists, reorder points, shift rotas, SMS length and letters from a list. Tables and examples as plain text.",
+  "author": {
+    "name": "zaied11",
+    "url": "https://github.com/zaied11"
+  },
+  "homepage": "https://github.com/zaied11/tested-agent-skills/tree/main/directory/shop",
+  "repository": "https://github.com/zaied11/tested-agent-skills",
+  "documentationUrl": "https://github.com/zaied11/tested-agent-skills/blob/main/directory/shop/README.md",
+  "supportUrl": "https://github.com/zaied11/tested-agent-skills/issues",
+  "privacyPolicyUrl": "https://github.com/zaied11/tested-agent-skills/blob/main/directory/shop/PRIVACY.md",
+  "license": "MIT",
+  "keywords": [
+    "small-business",
+    "invoice",
+    "pricing",
+    "inventory",
+    "shift-planning",
+    "break-even"
+  ]
+}

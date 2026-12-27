@@ -48,7 +48,7 @@ def scan(text):
             if not any(ord(x) > 0x2190 or unicodedata.category(x) in ("Mn", "Mc", "So", "Sk") or rtl(x) or 0x0900 <= ord(x) <= 0x0DFF for x in near):
                 out.append((i, "odd", f"{code(c)} between letters that do not need it"))
         elif c in MARKS:
-            if not any(map(rtl, around)):
+            if not any(rtl(x) for x in around if x not in MARKS):  # a mark is right-to-left itself
                 out.append((i, "odd", f"{code(c)} in a text without right-to-left letters"))
         elif c == "\ufeff" and i == 0:
             continue

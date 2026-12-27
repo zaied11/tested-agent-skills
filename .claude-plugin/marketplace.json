@@ -3,7 +3,7 @@
   "owner": {
     "name": "zaied11"
   },
-  "description": "65 free skills, each with a small tested program, and two text editions with 17 more skills.",
+  "description": "65 free skills, each with a small tested program, and seven text editions with 61 more skills.",
   "plugins": [
     {
       "name": "tested-agent-tools",
@@ -59,6 +59,31 @@
       "name": "second-look",
       "source": "./directory/checks",
       "description": "Ten second looks at work that an AI has done: sources, plans, code changes, tests, bugs, web pages, notes for agents, skills and risky commands. Written steps, exact tables and worked examples as plain text."
+    },
+    {
+      "name": "calm-deploys",
+      "source": "./directory/deploy",
+      "description": "Eight checks before software goes out: cron lines, .env files, PostgreSQL migrations, API changes, logs, regex, hidden characters and right-to-left Flutter screens. Exact tables and examples as plain text."
+    },
+    {
+      "name": "shop-counter",
+      "source": "./directory/shop",
+      "description": "Eight jobs of a small shop anywhere: break-even, invoices in 35 languages, invoice checks, price lists, reorder points, shift rotas, SMS length and letters from a list. Tables and examples as plain text."
+    },
+    {
+      "name": "home-ledger",
+      "source": "./directory/home",
+      "description": "Eight jobs of a household: where money goes, hidden subscriptions, shared costs, loans, calendar files, traces in photos, private details in texts and double files. Tables and examples as plain text."
+    },
+    {
+      "name": "desk-lamp",
+      "source": "./directory/desk",
+      "description": "Eleven jobs for work and study: hours, working days, choices, split tests, CV and job ad, references, flash cards, quizzes, study plans, vocabulary and sample sizes. Tables and examples as plain text."
+    },
+    {
+      "name": "tidy-pages",
+      "source": "./directory/pages",
+      "description": "Nine jobs for tables, documents, web pages and videos: compare lists, repair imports, match names, check links, choose readable colors, search previews, video sizes and chapters. Tables as plain text."
     }
   ]
 }

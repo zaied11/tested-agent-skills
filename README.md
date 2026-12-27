@@ -110,15 +110,25 @@ Take only what you will use, then ask in your own words, in any language.
 
 خذ ما ستستعمله فقط، ثم اطلب بكلماتك العادية وبأي لغة.
 
-**Without programs:** 17 more skills are only text. They also work where Claude cannot run a program.
+**Without programs:** every skill also has an edition that is only text: tables, written steps and worked examples. 61 pages in seven plugins and five more [for Arabic](directory/arabic/README.md), and they work where Claude cannot run a program. [Which page belongs to which program](directory/README.md)
 
-- [Country by Country](directory/world/README.md): time zones, numbers and dates, recipe measures, paper and photo sizes, bank details, QR codes and subtitle lengths, with tables for every country. [ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/country-by-country.zip) · `/plugin install country-by-country@tested-agent-skills`
-- [Second Look](directory/checks/README.md): ten checks for work that an AI has done: sources, plans, code changes, tests, bugs, web pages, notes, skills and risky commands. [ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/second-look.zip) · `/plugin install second-look@tested-agent-skills`
+- [Country by Country](directory/world/README.md), 7 pages: time zones, numbers and dates, recipe measures, paper and photo sizes, bank details, QR codes and subtitle lengths, with tables for every country. [ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/country-by-country.zip) · `/plugin install country-by-country@tested-agent-skills`
+- [Second Look](directory/checks/README.md), 10 pages: checks for work that an AI has done: sources, plans, code changes, tests, bugs, web pages, notes, skills and risky commands. [ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/second-look.zip) · `/plugin install second-look@tested-agent-skills`
+- [Calm Deploys](directory/deploy/README.md), 8 pages: cron lines, .env files, migrations, API changes, logs, patterns, invisible characters and Flutter from right to left. [ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/calm-deploys.zip) · `/plugin install calm-deploys@tested-agent-skills`
+- [Shop Counter](directory/shop/README.md), 8 pages: break-even, invoices in 35 languages, invoice checks, prices, stock, shifts, SMS length and letters. [ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/shop-counter.zip) · `/plugin install shop-counter@tested-agent-skills`
+- [Home Ledger](directory/home/README.md), 8 pages: spending, subscriptions, shared costs, loans, calendar files, traces in photos, private data and double files. [ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/home-ledger.zip) · `/plugin install home-ledger@tested-agent-skills`
+- [Desk Lamp](directory/desk/README.md), 11 pages: working hours and days, choices, split tests, CV, references, flash cards, quizzes, study plans, vocabulary and sample sizes. [ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/desk-lamp.zip) · `/plugin install desk-lamp@tested-agent-skills`
+- [Tidy Pages](directory/pages/README.md), 9 pages: comparing lists, broken tables, names, links, colors, search previews, video sizes and chapters. [ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/tidy-pages.zip) · `/plugin install tidy-pages@tested-agent-skills`
 
-**بلا برامج:** 17 مهارة أخرى كلها نصوص، وتعمل أيضًا حيث لا يستطيع Claude تشغيل برنامج.
+**بلا برامج:** لكل مهارة نسخة أخرى كلها نص: جداول وخطوات مكتوبة وأمثلة محلولة. 61 صفحة في سبع إضافات وخمس أخرى [للعربية](directory/arabic/README.md)، وتعمل أيضًا حيث لا يستطيع Claude تشغيل برنامج. [أي صفحة تقابل أي برنامج](directory/README.md)
 
 - إضافة [Country by Country](directory/world/README.md): التوقيت، والأرقام والتواريخ، ومقادير الوصفات، ومقاسات الورق والصور، والبيانات البنكية، ورموز QR، وأطوال ترجمة الأفلام، مع جداول لكل البلدان.
 - إضافة [Second Look](directory/checks/README.md): عشر نظرات ثانية على عمل أنجزه الذكاء الاصطناعي: المصادر، والخطط، وتعديلات الكود، والاختبارات، والأخطاء، وصفحات الويب، والملاحظات، والمهارات، والأوامر الخطرة.
+- إضافة [Calm Deploys](directory/deploy/README.md): قبل نشر البرنامج: جدولة cron، وملفات .env، وتعديلات قاعدة البيانات، وتغييرات الواجهة البرمجية، والسجلات، وأنماط البحث، والحروف الخفية، وFlutter بالعربية.
+- إضافة [Shop Counter](directory/shop/README.md): للمحل الصغير: نقطة التعادل، والفواتير بـ35 لغة، وفحص الفواتير، والأسعار، والمخزون، والمناوبات، وطول الرسائل القصيرة، والرسائل الجماعية.
+- إضافة [Home Ledger](directory/home/README.md): للبيت: المصاريف، والاشتراكات المنسية، والتكاليف المشتركة، والقروض، وملفات التقويم، وما تكشفه الصور، والبيانات الخاصة، والملفات المكررة.
+- إضافة [Desk Lamp](directory/desk/README.md): للعمل والدراسة: ساعات العمل وأيامه، والمفاضلة بين الخيارات، ومقارنة نسختين، والسيرة الذاتية، والمراجع، وبطاقات الحفظ، والأسئلة، وخطة المذاكرة، والكلمات، وحجم العينة.
+- إضافة [Tidy Pages](directory/pages/README.md): للجداول والصفحات والفيديو: مقارنة القوائم، والجداول التالفة، والأسماء، والروابط، والألوان، والظهور في البحث، وحجم الفيديو وفصوله.
 
 ## Next to the skills everybody installs · إلى جانب المهارات الأكثر تثبيتًا
 
