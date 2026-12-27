@@ -1,8 +1,8 @@
 {
   "name": "tested-video-design-tools",
   "displayName": "Tested Video and Design Tools",
-  "version": "1.2.0",
-  "description": "Repair subtitles in any language, fit videos under a size limit, make YouTube chapters, check print size and color contrast, build palettes and check pages for search engines. Offline.",
+  "version": "1.3.0",
+  "description": "Repair subtitles in any language, fit videos under a size limit, make YouTube chapters, check the design, contrast and search text of web pages, build palettes and check print sizes. Offline.",
   "author": {
     "name": "zaied11",
     "url": "https://github.com/zaied11"
@@ -13,8 +13,8 @@
   "keywords": [
     "subtitles",
     "video",
-    "youtube",
-    "contrast",
+    "web-design",
+    "accessibility",
     "seo"
   ]
 }

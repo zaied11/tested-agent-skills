@@ -1,7 +1,7 @@
 # Tested Developer Tools
 
-Checks to run before something goes live. Each one reads files and reports what it found; none of them changes your
-code or connects to a server.
+Checks to run before something goes live. Each one reports what it found; none of them changes your code or connects
+to a server.
 
 ## Skills
 
@@ -13,9 +13,15 @@ code or connects to a server.
 - **log-summary**: A huge log in a few lines, and what is new
 - **hidden-character-scan**: Invisible and look-alike characters in code and text
 - **flutter-rtl-check**: Flutter layouts that break in right-to-left languages
+- **change-check**: What a code change did quietly: weaker tests, removed code that is still used
+- **test-strength-check**: Whether your tests would notice a bug
+- **bug-shrinker**: The smallest input that still fails, and the first bad commit
 
 ## Try asking
 
+- "All tests pass. What did this change do without saying so?"
+- "Would my tests notice a wrong calculation?"
+- "My program fails with this large file. Which part causes it?"
 - "Compare .env with .env.example. What is missing?"
 - "When will "0 9 13 * 5" really run?"
 - "Does this new OpenAPI file break the app that is already installed?"
@@ -31,6 +37,8 @@ runs the program and explains the result. You can read all of it: nothing is com
 - It runs its own Python programs, and `pdftotext` for a PDF if that is installed. They need Python 3.9 or later and no packages, unless it says so below.
 - It sends nothing. The programs make no network connections, and nothing is collected.
 - It reads only the files you name, and writes a new file only when the task needs one. Your original stays as it is.
+- `test-strength-check` and `bug-shrinker` run the test command that you give them, many times, in copies of your project. Do not use a command that writes to a real database or sends messages.
+- `change-check` runs `git`, only to read. `bug-shrinker` tries old commits in a separate folder and removes it afterwards.
 - `env-file-check` runs `git ls-files` to see whether a secret file is tracked. It prints names, never values.
 - `regex-tester` runs your pattern in a second Python process, so that it can stop a pattern that hangs.
 - `openapi-breaking-changes` needs `pip install pyyaml` for YAML files. JSON needs nothing.

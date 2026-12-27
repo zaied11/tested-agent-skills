@@ -3,8 +3,13 @@
   "owner": {
     "name": "zaied11"
   },
-  "description": "55 free skills, each with a small tested program, and a text edition for every country.",
+  "description": "65 free skills, each with a small tested program, and a text edition for every country.",
   "plugins": [
+    {
+      "name": "tested-agent-tools",
+      "source": "./plugins/ai-agents",
+      "description": "Check a skill before you install it, stop commands that delete work, look up every number in its source, keep a plan alive, and compare CLAUDE.md and AGENTS.md with the real project. Offline."
+    },
     {
       "name": "tested-everyday-tools",
       "source": "./plugins/everyday-life",
@@ -33,12 +38,12 @@
     {
       "name": "tested-video-design-tools",
       "source": "./plugins/video-design",
-      "description": "Repair subtitles in any language, fit videos under a size limit, make YouTube chapters, check print size and color contrast, build palettes and check pages for search engines. Offline."
+      "description": "Repair subtitles in any language, fit videos under a size limit, make YouTube chapters, check the design, contrast and search text of web pages, build palettes and check print sizes. Offline."
     },
     {
       "name": "tested-developer-tools",
       "source": "./plugins/developers",
-      "description": "Compare .env files, explain cron, test regular expressions, find breaking OpenAPI changes and risky PostgreSQL migrations, condense logs, find hidden characters and right-to-left layout bugs."
+      "description": "See what a change did quietly, prove that tests find bugs, shrink a failing input, and check .env files, cron, regular expressions, OpenAPI changes, PostgreSQL migrations, logs and hidden characters."
     },
     {
       "name": "tested-arabic-tools",

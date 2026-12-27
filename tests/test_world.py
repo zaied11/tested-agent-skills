@@ -12,8 +12,8 @@ GENERAL = {n: f for n, f in SKILLS.items() if f.parts[-3] != "arabic"}
 
 
 def test_instructions_speak_to_everybody():
-    """50 skills for everyone, 5 for Arabic. A general skill is described in plain English, so that it is found from any language."""
-    assert len(GENERAL) == 50 and len(SKILLS) == 55
+    """60 skills for everyone, 5 for Arabic. A general skill is described in plain English, so that it is found from any language."""
+    assert len(GENERAL) == 60 and len(SKILLS) == 65
     for name, folder in GENERAL.items():
         description = (folder / "SKILL.md").read_text(encoding="utf-8").split("\n")[2]
         assert all(ord(c) < 0x250 for c in description), name

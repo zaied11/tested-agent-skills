@@ -1,8 +1,10 @@
 """Every command written in a SKILL.md is run as it stands, on small sample files."""
+import ast
 import base64
 import csv
 import io
 import json
+import os
 import re
 import shlex
 import shutil
@@ -35,7 +37,20 @@ def docx(*paragraphs):
 
 SRT = "1\n00:00:00,000 --> 00:00:03,000\nThe lighthouse was dark\n\n2\n00:01:10,000 --> 00:01:12,500\nThe lighthouse keeper went home\n"
 API = {"openapi": "3.0.0", "info": {"title": "t", "version": "1"}, "paths": {"/items": {"get": {"responses": {"200": {"description": "ok"}}}}}}
+SKILL_MD = '---\nname: helper\ndescription: "Checks files. Use when a file needs help."\n---\n\nLook at the file.\n'
+CART = "def total(items):\n    return sum(items)\n"
+CART_TEST = "import sys\nsys.path.insert(0, 'src')\nfrom cart import total\n\n\ndef test_total():\n    assert total([1, 2]) == 3\n"
+PROJECT = {"PROJECT/src/cart.py": CART, "PROJECT/tests/test_cart.py": CART_TEST, "PROJECT/package.json": '{"scripts": {"test": "exit 0"}}', "PROJECT/CLAUDE.md": "Prices are in `src/cart.py`.\n", "PROJECT/docs/agents.md": "Run `npm test`.\n"}
 SAMPLES = {
+    "skill-safety-check": {"FOLDER_OR_ZIP/SKILL.md": SKILL_MD, "checked.json": '{"skills": {}}'},
+    "skill-doctor": {"FOLDER_OR_ZIP/SKILL.md": SKILL_MD, "FOLDER_OR_ZIP/scripts/a.py": "print(1)\n"},
+    "agent-notes-check": PROJECT, "change-check": PROJECT, "test-strength-check": PROJECT,
+    "source-tracer": {"report.docx": docx("Sales were 3 million euros."), "report.md": "Sales were 3 million euros.\n", "answer.md": "Sales were 3 million euros.\n", "sources/a.txt": "Sales: 3,000,000 euros\n", "paper.pdf": "%PDF-1.4\n",
+                      "table.csv": "name,sales\nA,3000000\n", "page.html": "<html><body><p>Sales: 3 million euros</p></body></html>"},
+    "plan-interview": {"plan.md": "# Shop\n\n## Where? {#place}\n\n## What may the rent be? {#rent}\n- **After:** place\n"},
+    "bug-shrinker": {"order.json": '{"items": [{"qty": 1}, {"qty": 0}]}', "app.py": "import json, sys\nfor i in json.load(open(sys.argv[1]))['items']:\n    1 / i['qty']\n", "package.json": '{"scripts": {"test": "exit 0"}}',
+                     "items.txt": "tests/test_a.py\ntests/test_b.py\n", "tests/test_a.py": "def test_a():\n    pass\n", "tests/test_b.py": "def test_b():\n    raise KeyError\n", "tests/test_cart.py": CART_TEST, "src/cart.py": CART},
+    "page-design-check": {"FILE_OR_FOLDER/page.html": "<html><body><img src='a.png'></body></html>"},
     "invoice-maker": {"items.csv": "description,qty,unit_price\nLogo,1,450.00\nCards,500,0.085\n", "me.txt": "Ana Silva\nLisboa\nNIF 123456789\n"},
     "list-matcher": {"members.csv": "name,fee\nAna Silva,50\nBen Meyer,50\n", "guests.csv": "name\nSILVA Ana\n", "statement.csv": "date,text,amount\n2027-01-05,Payment Ana Silva 2027,50\n"},
     "mail-merge": {"letter.docx": docx("{street}", "Dear {name},", "please pay {amount|1,234.50}."), "mail.txt": "Dear {name},\nplease pay {amount}.\n", "people.csv": "name,street,amount\nAna,Ring 7,1250.5\nBen,,7\n"},
@@ -91,6 +106,16 @@ def excel(text, path):
     load("shared/files.py").save(path, [[value(v) for v in row] for row in csv.reader(io.StringIO(text))])
 
 
+def history(folder):
+    """A git history: v1.2 on main, and a branch with one more commit in which the sum is wrong."""
+    git = lambda *w: subprocess.run(["git", "-C", str(folder), "-c", "user.name=t", "-c", "user.email=t@example.com", *w], check=True, capture_output=True)
+    git("init", "-q", "-b", "main")
+    for step in (["add", "-A"], ["commit", "-qm", "a"], ["tag", "v1.2"], ["checkout", "-qb", "work"]):
+        git(*step)
+    (folder / "src" / "cart.py").write_text("def total(items):\n    return sum(items) + 1\n" if folder.name != "PROJECT" else CART + "\n\ndef first(items):\n    return items[0]\n", encoding="utf-8")
+    git("commit", "-qam", "b")
+
+
 def commands(skill):
     body = (skill / "SKILL.md").read_text(encoding="utf-8").split("---", 2)[2]
     return [" ".join(m.split()) for m in re.findall(r"`(python scripts/[^`]*)`", body)]
@@ -101,12 +126,18 @@ CASES = [(s.name, c) for s in ALL for c in commands(s)]
 
 @pytest.mark.parametrize("name, command", CASES, ids=[f"{n}: {c[15:60]}" for n, c in CASES])
 def test_command_in_the_instructions(name, command, tmp_path):
-    for file, text in SAMPLES.get(name, {}).items():
+    for file, text in SAMPLES.get(name, {}).items() if " new " not in command else ():
         f = tmp_path / file
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_bytes(text if isinstance(text, bytes) else text.encode("utf-8"))
         if file.endswith(".csv") and file[:-4] + ".xlsx" in command:
             excel(text, f.with_suffix(".xlsx"))
+    if name in ("change-check", "test-strength-check"):
+        history(tmp_path / "PROJECT")
+    elif " first " in command:
+        history(tmp_path)
+    if "npm " in command and not shutil.which("npm"):
+        pytest.skip("needs npm")
     if "talk.mp4" in command:
         if not shutil.which("ffmpeg"):
             pytest.skip("needs ffmpeg")
@@ -114,7 +145,8 @@ def test_command_in_the_instructions(name, command, tmp_path):
     if "--image" in command:
         pytest.importorskip("cv2")
     words = shlex.split(command)
-    r = subprocess.run([sys.executable, str(SKILLS[name] / words[1]), *words[2:]], cwd=tmp_path, capture_output=True, text=True, encoding="utf-8", timeout=120)
+    r = subprocess.run([sys.executable, str(SKILLS[name] / words[1]), *words[2:]], cwd=tmp_path, capture_output=True, text=True, encoding="utf-8", timeout=120,
+                       env={**os.environ, "HOME": str(tmp_path), "USERPROFILE": str(tmp_path)})
     out = r.stdout + r.stderr
     assert r.returncode in (0, 1) and out.strip(), out
     if '"TEXT"' not in command:
@@ -134,4 +166,5 @@ def test_format(skill):
         assert code.startswith("#!/usr/bin/env python3\n") and script.name in body
         for option in set(re.findall(r"(?<![\w-])--[a-z][\w-]*", body)) - {"--help"}:
             assert option in code, f"{option} is in the instructions but not in {script.name}"
-        assert not re.search(r"\b(requests|urllib\.request|socket|http\.client)\b", code), "the scripts work offline"
+        used = {n.name for x in ast.walk(ast.parse(code)) if isinstance(x, ast.Import) for n in x.names} | {x.module for x in ast.walk(ast.parse(code)) if isinstance(x, ast.ImportFrom)}
+        assert not used & {"requests", "urllib.request", "socket", "http.client", "httpx", "aiohttp", "ftplib", "smtplib"}, "the scripts work offline"

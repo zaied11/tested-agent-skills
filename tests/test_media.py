@@ -5,6 +5,7 @@ import subprocess
 import zlib
 
 import pytest
+from conftest import ROOT
 from test_everyday import load
 
 SRT = """1
@@ -147,3 +148,54 @@ def test_other_subtitle_files(run):
         assert (run.dir / "o.srt").read_text(encoding="utf-8-sig") == want
     out = run("youtube-chapters/chapters.py", "outline", "t.txt", "--every", 30, ok=0, files={"t.txt": "0:00\nhello everyone\n0:15\n15 seconds\ntoday we cook\n1:05 then we eat\n"})[1]
     assert "0:00  hello everyone" in out and "today we cook" in out and "1:05  then we eat" in out
+
+
+FAULTS = ["user-scalable", "loaded with @import", "stand too close", "100dvh", "purple gradient", "filled with a gradient", "too alike", "smaller than 12px", "focus ring is switched off", "colored stripe", "transition: all", "animates size or position",
+          "smaller than 16px", "words that fit every product", "a claim about numbers", "clickable, but no button", "without alt", "without width and height", "animated GIF", "field without a label", "only an icon and no name", "leads nowhere", "John Doe",
+          "embedded page without a title", "without header cells", "starts by itself with sound", "tabindex above 0", "a heading level is left out", "more than one main heading", "pasting is blocked", "without lang", "prefers-reduced-motion", "only fonts that everybody uses",
+          "hardly be told apart"]
+
+
+def test_design_check_finds_every_fault(run):
+    page = (ROOT / "tests" / "pages" / "faults.html").read_text(encoding="utf-8")
+    code, out = run("page-design-check/design_check.py", "faults.html", files={"faults.html": page}, ok=1)
+    assert not [f for f in FAULTS if f not in out], out
+
+
+def test_design_check_leaves_good_work_alone(run):
+    page = """<!doctype html><html lang="ar" dir="rtl"><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>خبز</title><style>
+:root{--ink:#22180f;--paper:#fff}@font-face{font-family:Markazi;src:url(m.woff2);font-display:swap}
+body{font-family:Markazi,serif;line-height:1.7;color:var(--ink);background:var(--paper)}
+a:focus-visible,button:focus-visible{outline:3px solid #8a4b12}input{font-size:1rem}.menu{transition:transform .2s;margin-inline-start:1rem}.top{min-height:100dvh}
+@media (prefers-reduced-motion: reduce){.menu{transition:none}}</style></head><body><main><h1>خبز اليوم</h1><h2>من الفرن الساعة ٦</h2>
+<img src="bread.jpg" alt="رغيف على خشب" width="800" height="600"><label for="n">الاسم</label><input id="n" name="n" autocomplete="name"><label>الهاتف <input type="tel"></label>
+<button type="button" aria-label="إغلاق"><svg aria-hidden="true"></svg></button><a href="/order">اطلب</a><table><tr><th>النوع</th></tr><tr><td>صمون</td></tr></table></main></body></html>"""
+    code, out = run("page-design-check/design_check.py", "good.html", files={"good.html": page}, ok=0)
+    assert "0 places shut people out, 0 are slow or jumpy, 0 signs" in out, out
+
+
+def test_design_check_reads_components(run):
+    jsx = """import { Trash2 } from "lucide-react";
+type Props<T> = { items: Array<T>; size: number };
+export function List({ items, onOpen, ...rest }: Props<string>) {
+  const small = items.length < 3 && rest.size > 2;
+  return (
+    <>
+      {items.map((i) => (
+        <div key={i} className="rounded-xl p-4" onClick={() => onOpen(i > 2 ? "a" : `b${i}`)}>{i}</div>
+      ))}
+      <button className="outline-none transition-all"><Trash2 /></button>
+      <button onClick={save} className="focus-visible:ring-2 outline-none">Save</button>
+      <Button aria-label="Close"><X /></Button>
+      <input {...rest} />
+      <label>Name <input name="n" /></label>
+      <img src={i.url} alt="" className="h-8 w-8" />
+    </>
+  );
+}
+"""
+    vue = '<template>\n  <span @click="open">x</span>\n  <img :src="a" :alt="b" :width="1" :height="2">\n  <a :href="to">Go</a>\n  <textarea v-model="t"></textarea>\n</template>\n<style scoped>\n.a { &:hover { color: #999; background: #fff } }\n</style>\n'
+    code, out = run("page-design-check/design_check.py", "src", "--all", files={"src/list.tsx": jsx, "src/view.vue": vue, "src/util.ts": "export const a = <T,>(x: T) => x;\nif (a < b || c > d) {}\n"}, ok=1)
+    for part in ("list.tsx:8  <div onClick>", "list.tsx:10  outline-none", "list.tsx:10  Trash2", "list.tsx:10  transition-all", "view.vue:2  <span @click>", "view.vue:5", "view.vue:8  .a :hover"[:12]):
+        assert part in out, part + "\n" + out
+    assert not any(f"list.tsx:{n} " in out + " " or f"list.tsx:{n}\n" in out for n in (4, 11, 12, 13, 14, 15)) and "view.vue:3" not in out and "view.vue:4" not in out and "util.ts" not in out, out

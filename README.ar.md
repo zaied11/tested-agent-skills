@@ -2,16 +2,16 @@
 
 [![tests](https://github.com/zaied11/tested-agent-skills/actions/workflows/tests.yml/badge.svg)](https://github.com/zaied11/tested-agent-skills/actions/workflows/tests.yml)
 
-55 مهارة مجانية لـ Claude ولغيره من وكلاء الذكاء الاصطناعي. الذكاء الاصطناعي يكتب جيدًا، لكنه قد يخطئ عندما يعدّ
+65 مهارة مجانية لـ Claude ولغيره من وكلاء الذكاء الاصطناعي. الذكاء الاصطناعي يكتب جيدًا، لكنه قد يخطئ عندما يعدّ
 ويحسب. لذلك تعطي كل مهارة الجزء الدقيق لبرنامج صغير: كسور المبلغ في فاتورة مشتركة، وأيام العمل حول العطلة، والكتابة
-الصحيحة لأحد عشر دينارًا. 50 منها مصنوعة لكل بلد ولغة وعملة، وإذا كانت المهارة تعرف لغات محددة ذكرت ذلك. و5 للعربية.
+الصحيحة لأحد عشر دينارًا. 60 منها مصنوعة لكل بلد ولغة وعملة، وإذا كانت المهارة تعرف لغات محددة ذكرت ذلك. و5 للعربية.
 
 [Read in English](README.md)
 
 - **ملفاتك كما هي.** Excel وOpenDocument وWord وصفحات الويب والكتب الإلكترونية وPDF وCSV بترميزات قديمة، بتواريخ وأرقام
   مكتوبة بطريقة بلدك. وعندما تعدّل مهارة ملف Word تبقى خطوطه وجداوله، وتبقى قائمة الأسعار في Excel بألوانها ومعادلاتها.
 - **مُختبَرة.** كل أمر مكتوب في التعليمات تشغّله الاختبارات كما هو مكتوب.
-- **تحفظ خصوصيتك.** البرامج لا تتصل بالإنترنت، وتكتب النتيجة في ملف جديد.
+- **تحفظ خصوصيتك.** البرامج لا تتصل بالإنترنت، وتكتب النتيجة في ملف جديد. وحده `command-guard` يعدّل ملف إعدادات، عندما تطلب ذلك، ويحتفظ بالقديم.
 - **بسيطة.** تحتاج إلى Python 3.9 أو أحدث دون أي حزم. والاستثناءات القليلة مذكورة داخل المهارة.
 
 ## التثبيت
@@ -45,16 +45,90 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 الوصفات، ومقاسات الورق والصور، والبيانات البنكية، ورموز QR، وأطوال ترجمة الأفلام، مع جداول لكل البلدان. تعمل أيضًا حيث لا
 يستطيع Claude تشغيل برنامج. [نزّل ملف ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/country-by-country.zip) وارفعه بالطريقة نفسها.
 
+## إلى جانب المهارات الأكثر تثبيتًا
+
+أكثر المهارات تثبيتًا هي في الغالب نصائح جيدة مكتوبة، وقد يقرأ الوكيل النصيحة الجيدة ويخطئ مع ذلك. هذه المهارات العشر تقوم بالجزء الذي
+يمكن فحصه، وتعمل إلى جانب تلك المهارات أو وحدها. وبين القوسين عدد مرات تثبيت المهارة المشهورة.
+
+- **فحص أمان المهارات** [`skill-safety-check`](plugins/ai-agents/skills/skill-safety-check/SKILL.md) إلى جانب find-skills (4.9 مليون). ينظر داخل كل ملف في المهارة، لا إلى عدد التنزيلات والنجوم فقط. في 320 مهارة عامة أطلق أعلى إنذار مرتين، وفي المرتين كان السبب برنامجًا يُنزَّل ويعمل دون أن يراه أحد.
+- **مقابلة الخطة** [`plan-interview`](plugins/ai-agents/skills/plan-interview/SKILL.md) إلى جانب grill-me (1.8 مليون) وgrill-with-docs (1.5 مليون). تبقى الأجوبة في ملف. وإذا تغيّر جواب حدّد الأجوبة اللاحقة التي تحتاج إلى مراجعة، وينبه إذا زادت التكاليف على الميزانية.
+- **قوة الاختبارات** [`test-strength-check`](plugins/developers/skills/test-strength-check/SKILL.md) إلى جانب tdd (1.4 مليون). يضع أخطاء في نسخة من الشيفرة ويبيّن أيها لا تلاحظه الاختبارات.
+- **فحص تصميم الصفحة** [`page-design-check`](plugins/video-design/skills/page-design-check/SKILL.md) إلى جانب frontend-design (1.3 مليون) وweb-design-guidelines (1.0 مليون). يقرأ الشيفرة الجاهزة ويحدد الملف والسطر، بدل قائمة قواعد على الوكيل أن يتذكرها. وجد الأخطاء الـ34 كلها التي وضعناها في صفحة.
+- **حصر الخطأ** [`bug-shrinker`](plugins/developers/skills/bug-shrinker/SKILL.md) إلى جانب diagnosing-bugs (1.1 مليون). يصغّر الملف الذي يسبب الخطأ بنفسه: قيمة خاطئة واحدة بين 2,000 سطر احتاجت إلى 26 تشغيلًا.
+- **فحص التعديل** [`change-check`](plugins/developers/skills/change-check/SKILL.md) إلى جانب code-review (1.0 مليون). يجد التغييرات الصامتة نفسها في كل مرة، مثل اختبار صار أضعف. وفي 260 تعديلًا من أربعة مشاريع عامة لم يصف شيفرة سليمة بأنها معطلة.
+- **تتبّع المصادر** [`source-tracer`](plugins/ai-agents/skills/source-tracer/SKILL.md) إلى جانب research (948 ألف). يبحث بعد الكتابة عن كل رقم واقتباس. من 534 رقمًا غيّرناها عمدًا كشف 95%، ووجد كل ما كان صحيحًا وعدده 1,204.
+- **فحص ملاحظات الوكيل** [`agent-notes-check`](plugins/ai-agents/skills/agent-notes-check/SKILL.md) إلى جانب writing-for-agents (704 ألف). يقارن الملاحظات بالمشروع. في 28 مشروعًا عامًا حدّد 11 موضعًا قديمًا، وكان 10 منها كذلك فعلًا.
+- **حارس الأوامر** [`command-guard`](plugins/ai-agents/skills/command-guard/SKILL.md) إلى جانب git-guardrails-claude-code (651 ألف). يحلل الأمر كما يفعل الجهاز، ويشمل الملفات وقواعد البيانات والخدمات السحابية إلى جانب git، ويقترح الطريقة الآمنة.
+- **طبيب المهارات** [`skill-doctor`](plugins/ai-agents/skills/skill-doctor/SKILL.md) إلى جانب skill-creator (475 ألف). ينظر أيضًا إلى الملفات والخيارات ومتى تبدأ المهارة. وجد الأخطاء الـ34 كلها التي وضعناها، ووجد فاحص skill-creator، الذي ينظر إلى الأسطر الأولى فقط، 12 منها.
+
+أعداد التثبيت كما يعرضها موقع skills.sh يوم 27 ديسمبر 2026. تلك المهارات ملك لأصحابها، ولم يُنسخ منها شيء. والأرقام الأخرى من
+اختباراتنا، و[هذا البرنامج](tests/check_public_projects.py) يعيد ما كان منها على مشاريع عامة.
+
 ## المهارات
 
 اضغط اسم القسم ليفتح شرح مهاراته.
+
+<details>
+<summary><b>العمل مع وكلاء الذكاء الاصطناعي</b> (6)</summary>
+
+كلها معًا في Claude Code: `/plugin install tested-agent-tools@tested-agent-skills`
+
+#### 1. فحص أمان المهارات
+
+المهارة: [`skill-safety-check`](plugins/ai-agents/skills/skill-safety-check/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/skill-safety-check.zip)
+
+تقرأ كل ملفات المهارة قبل تثبيتها دون أن تشغّل شيئًا، وتقول ما تستطيع فعله: هل تتصل بالإنترنت، وهل تقرأ مفاتيحك وكلمات مرورك، وهل فيها نص مخفي أو أمر بإخفاء شيء عنك، وهل تنزّل برنامجًا وتشغّله. وبعد كل تحديث تعرض الجديد فقط. لا يستطيع أي فحص أن يثبت أن المهارة آمنة، لذلك تقول ما رأته ولا تعطي ختمًا.
+
+مثال: «وجدت هذه المهارة على GitHub. ماذا تستطيع أن تفعل بجهازي قبل أن أثبّتها؟»
+
+#### 2. حارس الأوامر
+
+المهارة: [`command-guard`](plugins/ai-agents/skills/command-guard/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/command-guard.zip)
+
+يقف بين وكيل الذكاء الاصطناعي وسطر الأوامر في Claude Code. يوقف الأوامر التي تحذف الملفات أو تمحو عملًا لم يُحفظ أو تفرّغ قاعدة بيانات أو ترسل كلمات المرور، ويقترح الطريقة الآمنة، ويسألك قبل النشر. يفهم الأمر كما يفهمه الجهاز، فلا يوقف جملة تذكر الأمر فقط. لا يُثبَّت إلا بطلبك، ويُزال بأمر واحد.
+
+مثال: «أريد أن أترك Claude يعمل وحده. امنعه من حذف عملي أو النشر دون سؤالي.»
+
+#### 3. تتبّع المصادر
+
+المهارة: [`source-tracer`](plugins/ai-agents/skills/source-tracer/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/source-tracer.zip)
+
+تعطيها تقريرًا أو جوابًا من الذكاء الاصطناعي ومعه المصادر، فتبحث عن كل رقم وتاريخ واقتباس فيها: ما الموجود، وما لا يوجد في أي مصدر، وأين تغيّرت كلمات الاقتباس، وأي رقم نُقل من موضوع آخر. تعرف الأرقام المقرّبة والنسب المحسوبة، وتكتب صفحة ملوّنة تفتحها على هاتفك. تعمل بكل اللغات ومع Word وPDF وExcel.
+
+مثال: «كتبت هذا التقرير من هذه الملفات الثلاثة. هل كل الأرقام والاقتباسات فيه صحيحة؟»
+
+#### 4. مقابلة الخطة
+
+المهارة: [`plan-interview`](plugins/ai-agents/skills/plan-interview/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/plan-interview.zip)
+
+تسألك عما لم تقرره بعد في خطتك، سؤالين إلى أربعة في كل مرة، ومع كل سؤال نصيحة وسببها. تحفظ الأجوبة في ملف واحد تكمل منه في محادثة أخرى، وإذا غيّرت جوابًا قالت لك أي الأجوبة بعده يجب أن تراجعها، وتنبهك إذا زاد مجموع التكاليف على ميزانيتك. فيها قوائم بما ينساه الناس عند فتح محل أو إقامة حفل أو سفر أو تطبيق أو بحث أو انتقال من بيت.
+
+مثال: «أريد فتح مقهى صغير. اسألني عن كل ما يجب أن أقرره قبل أن أبدأ.»
+
+#### 5. فحص ملاحظات الوكيل
+
+المهارة: [`agent-notes-check`](plugins/ai-agents/skills/agent-notes-check/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/agent-notes-check.zip)
+
+تقارن ملفات التعليمات التي يقرؤها الوكيل، مثل CLAUDE.md وAGENTS.md، بالمشروع نفسه: ملفات لم تعد موجودة وأين صارت، وأوامر لا وجود لها، وإصدارات قديمة، وقواعد مكررة أو متعارضة، ونصائح لا تغيّر شيئًا، وكم تأخذ من كل محادثة.
+
+مثال: «Claude يتجاهل ملف CLAUDE.md عندي. هل فيه شيء لم يعد صحيحًا؟»
+
+#### 6. طبيب المهارات
+
+المهارة: [`skill-doctor`](plugins/ai-agents/skills/skill-doctor/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/skill-doctor.zip)
+
+لمن يكتب مهارات بنفسه. تبيّن لماذا لا تُحمَّل المهارة أو لا تبدأ أبدًا: خطأ في الأسطر الأولى، ووصف لا يقول متى تُستعمل، وملفات مذكورة غير موجودة، وخيارات لا يعرفها البرنامج، ومهارتان تتنافسان على الطلب نفسه.
+
+مثال: «كتبت مهارة لكن Claude لا يستعملها أبدًا. ما السبب؟»
+
+</details>
 
 <details>
 <summary><b>الحياة اليومية</b> (10)</summary>
 
 كلها معًا في Claude Code: `/plugin install tested-everyday-tools@tested-agent-skills`
 
-#### 1. تقسيم المصاريف المشتركة
+#### 7. تقسيم المصاريف المشتركة
 
 المهارة: [`shared-expenses-settler`](plugins/everyday-life/skills/shared-expenses-settler/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/shared-expenses-settler.zip)
 
@@ -62,7 +136,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «دفعت آنا 90 للعشاء وبن 30 للتاكسي، وكانت مي معنا. من يدفع لمن؟»
 
-#### 2. ملخص المصاريف
+#### 8. ملخص المصاريف
 
 المهارة: [`spending-summary`](plugins/everyday-life/skills/spending-summary/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/spending-summary.zip)
 
@@ -70,7 +144,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «هذا كشف حسابي لستة أشهر. أين يذهب مالي؟»
 
-#### 3. كاشف الاشتراكات المتكررة
+#### 9. كاشف الاشتراكات المتكررة
 
 المهارة: [`recurring-charges-finder`](plugins/everyday-life/skills/recurring-charges-finder/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/recurring-charges-finder.zip)
 
@@ -78,7 +152,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «هذا كشف حسابي. ما الاشتراكات التي أدفعها؟»
 
-#### 4. شرح رمز QR
+#### 10. شرح رمز QR
 
 المهارة: [`qr-code-explainer`](plugins/everyday-life/skills/qr-code-explainer/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/qr-code-explainer.zip)
 
@@ -86,7 +160,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «وجدت هذا الرمز على عداد موقف السيارات. ماذا فيه قبل أن أدفع؟»
 
-#### 5. حاسبة القروض والأقساط
+#### 11. حاسبة القروض والأقساط
 
 المهارة: [`loan-planner`](plugins/everyday-life/skills/loan-planner/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/loan-planner.zip)
 
@@ -94,7 +168,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «قرض 10,000 بفائدة ثابتة 8% لمدة 36 شهرًا. كم يكلفني فعلًا؟»
 
-#### 6. تعديل مقادير الوصفة
+#### 12. تعديل مقادير الوصفة
 
 المهارة: [`recipe-scaler`](plugins/everyday-life/skills/recipe-scaler/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/recipe-scaler.zip)
 
@@ -102,7 +176,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «هذه الوصفة لأربعة أشخاص. اجعلها لعشرة.»
 
-#### 7. صانع ملفات التقويم
+#### 13. صانع ملفات التقويم
 
 المهارة: [`calendar-file-maker`](plugins/everyday-life/skills/calendar-file-maker/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/calendar-file-maker.zip)
 
@@ -110,7 +184,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «محاضراتي كل ثلاثاء وخميس الساعة 9 حتى نهاية مايو. ضعها في تقويمي مع تذكير.»
 
-#### 8. تنظيف خصوصية الصور
+#### 14. تنظيف خصوصية الصور
 
 المهارة: [`photo-privacy-cleaner`](plugins/everyday-life/skills/photo-privacy-cleaner/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/photo-privacy-cleaner.zip)
 
@@ -118,7 +192,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «أزل موقع التصوير من هذه الصور قبل أن أنشرها.»
 
-#### 9. كاشف الملفات المكررة
+#### 15. كاشف الملفات المكررة
 
 المهارة: [`duplicate-file-finder`](plugins/everyday-life/skills/duplicate-file-finder/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/duplicate-file-finder.zip)
 
@@ -126,7 +200,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «في مجلد الصور نسخ كثيرة. ما المكرر منها وكم يأخذ من المساحة؟»
 
-#### 10. إخفاء البيانات الخاصة
+#### 16. إخفاء البيانات الخاصة
 
 المهارة: [`private-data-redactor`](plugins/everyday-life/skills/private-data-redactor/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/private-data-redactor.zip)
 
@@ -141,7 +215,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 كلها معًا في Claude Code: `/plugin install tested-shop-tools@tested-agent-skills`
 
-#### 11. صانع الفواتير
+#### 17. صانع الفواتير
 
 المهارة: [`invoice-maker`](plugins/small-shop/skills/invoice-maker/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/invoice-maker.zip)
 
@@ -149,7 +223,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «اصنع فاتورة لشركة Acme: تصميم شعار 450 وموقع 12 ساعة بـ60، والضريبة 19%.»
 
-#### 12. نقطة التعادل
+#### 18. نقطة التعادل
 
 المهارة: [`break-even-planner`](plugins/small-shop/skills/break-even-planner/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/break-even-planner.zip)
 
@@ -157,7 +231,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «أبيع القطعة بـ25 وتكلفني 14، ومصاريفي الثابتة 1,200 شهريًا. كم يجب أن أبيع؟»
 
-#### 13. مدقق حساب الفواتير
+#### 19. مدقق حساب الفواتير
 
 المهارة: [`invoice-math-check`](plugins/small-shop/skills/invoice-math-check/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/invoice-math-check.zip)
 
@@ -165,7 +239,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «هل حساب هذه الفاتورة صحيح؟»
 
-#### 14. تحديث قائمة الأسعار
+#### 20. تحديث قائمة الأسعار
 
 المهارة: [`price-list-updater`](plugins/small-shop/skills/price-list-updater/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/price-list-updater.zip)
 
@@ -173,7 +247,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «ارفع أسعار الأحذية 8% وقرّبها إلى 0.05.»
 
-#### 15. مخطط إعادة الطلب
+#### 21. مخطط إعادة الطلب
 
 المهارة: [`reorder-planner`](plugins/small-shop/skills/reorder-planner/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/reorder-planner.zip)
 
@@ -181,7 +255,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «هذه مبيعاتي ومخزوني، والتوصيل 7 أيام. ماذا أطلب الآن؟»
 
-#### 16. جدول المناوبات
+#### 22. جدول المناوبات
 
 المهارة: [`shift-planner`](plugins/small-shop/skills/shift-planner/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/shift-planner.zip)
 
@@ -189,7 +263,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «عندي أربعة موظفين، صباحًا ومساءً، ونغلق يوم الأحد. رتّب جدول الشهر القادم.»
 
-#### 17. طول الرسائل النصية
+#### 23. طول الرسائل النصية
 
 المهارة: [`sms-length-check`](plugins/small-shop/skills/sms-length-check/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/sms-length-check.zip)
 
@@ -197,7 +271,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «سأرسل هذا العرض إلى 2000 زبون. كم رسالة ستُحسب؟»
 
-#### 18. فحص الآيبان وأرقام الحسابات
+#### 24. فحص الآيبان وأرقام الحسابات
 
 المهارة: [`iban-check`](plugins/small-shop/skills/iban-check/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/iban-check.zip)
 
@@ -212,7 +286,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 كلها معًا في Claude Code: `/plugin install tested-study-tools@tested-agent-skills`
 
-#### 19. صانع بطاقات الحفظ
+#### 25. صانع بطاقات الحفظ
 
 المهارة: [`flashcard-builder`](plugins/study/skills/flashcard-builder/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/flashcard-builder.zip)
 
@@ -220,7 +294,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «اصنع بطاقات حفظ من هذا الفصل.»
 
-#### 20. مخطط الدراسة
+#### 26. مخطط الدراسة
 
 المهارة: [`study-planner`](plugins/study/skills/study-planner/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/study-planner.zip)
 
@@ -228,7 +302,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «عندي ثلاثة امتحانات في فبراير وأستطيع ساعتين يوميًا. رتّب هذه المواضيع.»
 
-#### 21. مستخرج المفردات
+#### 27. مستخرج المفردات
 
 المهارة: [`vocabulary-miner`](plugins/study/skills/vocabulary-miner/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/vocabulary-miner.zip)
 
@@ -236,7 +310,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «ما أهم 15 كلمة جديدة في ترجمة هذا الفيلم؟»
 
-#### 22. صانع الاختبارات
+#### 28. صانع الاختبارات
 
 المهارة: [`quiz-page-builder`](plugins/study/skills/quiz-page-builder/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/quiz-page-builder.zip)
 
@@ -244,7 +318,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «اصنع اختبارًا من عشرة أسئلة على هذا الدرس.»
 
-#### 23. مدقق المراجع
+#### 29. مدقق المراجع
 
 المهارة: [`citation-checker`](plugins/study/skills/citation-checker/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/citation-checker.zip)
 
@@ -252,7 +326,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «طابق مراجع بحثي مع المتن قبل التسليم.»
 
-#### 24. حجم عينة التجربة
+#### 30. حجم عينة التجربة
 
 المهارة: [`pilot-size-planner`](plugins/study/skills/pilot-size-planner/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/pilot-size-planner.zip)
 
@@ -267,7 +341,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 كلها معًا في Claude Code: `/plugin install tested-office-tools@tested-agent-skills`
 
-#### 25. دمج المراسلات
+#### 31. دمج المراسلات
 
 المهارة: [`mail-merge`](plugins/office/skills/mail-merge/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/mail-merge.zip)
 
@@ -275,7 +349,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «اصنع شهادة لكل طالب في هذه القائمة من نموذج Word هذا.»
 
-#### 26. حاسبة ساعات العمل
+#### 32. حاسبة ساعات العمل
 
 المهارة: [`timesheet-calculator`](plugins/office/skills/timesheet-calculator/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/timesheet-calculator.zip)
 
@@ -283,7 +357,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «هذه ساعات دوامي في يناير، والإضافي بعد 8 ساعات. كم ساعة وكم الأجر؟»
 
-#### 27. وقت الاجتماع بين الدول
+#### 33. وقت الاجتماع بين الدول
 
 المهارة: [`meeting-time-finder`](plugins/office/skills/meeting-time-finder/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/meeting-time-finder.zip)
 
@@ -291,7 +365,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «اجتماع 45 دقيقة بين ساو باولو ومومباي ونيويورك. متى يكون؟»
 
-#### 28. حاسبة أيام العمل
+#### 34. حاسبة أيام العمل
 
 المهارة: [`workday-calculator`](plugins/office/skills/workday-calculator/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/workday-calculator.zip)
 
@@ -299,7 +373,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «ما التاريخ بعد 10 أيام عمل من 4 يناير في بلدي، مع العطل الرسمية؟»
 
-#### 29. مصفوفة القرار
+#### 35. مصفوفة القرار
 
 المهارة: [`decision-matrix`](plugins/office/skills/decision-matrix/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/decision-matrix.zip)
 
@@ -307,7 +381,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «عندي ثلاثة عروض عمل. قارنها حسب الراتب والمسافة وفرص التطور.»
 
-#### 30. مطابقة السيرة مع الوظيفة
+#### 36. مطابقة السيرة مع الوظيفة
 
 المهارة: [`cv-job-match`](plugins/office/skills/cv-job-match/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/cv-job-match.zip)
 
@@ -315,7 +389,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «هذه سيرتي وهذا الإعلان. ماذا ينقصني؟»
 
-#### 31. حكم اختبار A/B
+#### 37. حكم اختبار A/B
 
 المهارة: [`ab-test-judge`](plugins/office/skills/ab-test-judge/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/ab-test-judge.zip)
 
@@ -330,7 +404,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 كلها معًا في Claude Code: `/plugin install tested-table-tools@tested-agent-skills`
 
-#### 32. طبيب الجداول
+#### 38. طبيب الجداول
 
 المهارة: [`csv-doctor`](plugins/tables/skills/csv-doctor/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/csv-doctor.zip)
 
@@ -338,7 +412,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «الحروف في هذا الملف تظهر رموزًا غريبة. ما مشكلته؟»
 
-#### 33. مقارنة نسختين من جدول
+#### 39. مقارنة نسختين من جدول
 
 المهارة: [`csv-compare`](plugins/tables/skills/csv-compare/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/csv-compare.zip)
 
@@ -346,7 +420,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «ما الذي تغيّر بين قائمة أسعار الشهر الماضي وهذا الشهر؟»
 
-#### 34. مطابقة قائمتين
+#### 40. مطابقة قائمتين
 
 المهارة: [`list-matcher`](plugins/tables/skills/list-matcher/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/list-matcher.zip)
 
@@ -354,7 +428,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «هذه قائمة الأعضاء وهذا كشف الحساب. من لم يدفع الاشتراك بعد؟»
 
-#### 35. فحص روابط المستندات
+#### 41. فحص روابط المستندات
 
 المهارة: [`doc-link-check`](plugins/tables/skills/doc-link-check/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/doc-link-check.zip)
 
@@ -365,11 +439,11 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 </details>
 
 <details>
-<summary><b>الفيديو والتصميم</b> (7)</summary>
+<summary><b>الفيديو والتصميم</b> (8)</summary>
 
 كلها معًا في Claude Code: `/plugin install tested-video-design-tools@tested-agent-skills`
 
-#### 36. مصلح ملفات الترجمة
+#### 42. مصلح ملفات الترجمة
 
 المهارة: [`subtitle-fixer`](plugins/video-design/skills/subtitle-fixer/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/subtitle-fixer.zip)
 
@@ -377,7 +451,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «الترجمة متأخرة ثانية ونصف. أصلحها.»
 
-#### 37. تصغير حجم الفيديو
+#### 43. تصغير حجم الفيديو
 
 المهارة: [`video-size-planner`](plugins/video-design/skills/video-size-planner/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/video-size-planner.zip)
 
@@ -385,7 +459,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «أريد هذا الفيديو أقل من 25 ميغابايت.»
 
-#### 38. فصول يوتيوب
+#### 44. فصول يوتيوب
 
 المهارة: [`youtube-chapters`](plugins/video-design/skills/youtube-chapters/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/youtube-chapters.zip)
 
@@ -393,7 +467,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «هذه ترجمة الفيديو. اقترح الفصول لوصفه.»
 
-#### 39. فحص دقة الطباعة
+#### 45. فحص دقة الطباعة
 
 المهارة: [`print-size-check`](plugins/video-design/skills/print-size-check/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/print-size-check.zip)
 
@@ -401,7 +475,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «هل تصلح هذه الصورة للطباعة بحجم A4؟»
 
-#### 40. إصلاح تباين الألوان
+#### 46. إصلاح تباين الألوان
 
 المهارة: [`color-contrast-fixer`](plugins/video-design/skills/color-contrast-fixer/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/color-contrast-fixer.zip)
 
@@ -409,7 +483,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «هل يُقرأ النص الرمادي #8a8a8a على خلفية بيضاء؟»
 
-#### 41. لوحة ألوان العلامة
+#### 47. لوحة ألوان العلامة
 
 المهارة: [`brand-palette-maker`](plugins/video-design/skills/brand-palette-maker/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/brand-palette-maker.zip)
 
@@ -417,7 +491,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «لون علامتي #0f766e. ابنِ لوحة ألوان للتطبيق.»
 
-#### 42. فحص الصفحة لمحركات البحث
+#### 48. فحص الصفحة لمحركات البحث
 
 المهارة: [`page-seo-check`](plugins/video-design/skills/page-seo-check/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/page-seo-check.zip)
 
@@ -425,14 +499,22 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «ماذا ينقص صفحتي لمحركات البحث؟»
 
+#### 49. فحص تصميم الصفحة
+
+المهارة: [`page-design-check`](plugins/video-design/skills/page-design-check/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/page-design-check.zip)
+
+تقرأ شيفرة صفحتك أو تطبيقك وتحدد بالملف والسطر ما يمنع الناس من استعمالها، مثل زر لا تصل إليه لوحة المفاتيح ونص باهت وحقل بلا اسم، وما يجعلها بطيئة أو تقفز، وعلامات القالب الجاهز مثل التدرج البنفسجي والكلمات التي تصلح لكل منتج. وتنبه إلى ما ينقلب خطأ في العربية والعبرية والفارسية والأردية.
+
+مثال: «صممت هذه الصفحة بالذكاء الاصطناعي. هل يستطيع الجميع استعمالها، وهل تبدو مثل كل الصفحات؟»
+
 </details>
 
 <details>
-<summary><b>المبرمجون</b> (8)</summary>
+<summary><b>المبرمجون</b> (11)</summary>
 
 كلها معًا في Claude Code: `/plugin install tested-developer-tools@tested-agent-skills`
 
-#### 43. فحص ملفات الإعدادات env
+#### 50. فحص ملفات الإعدادات env
 
 المهارة: [`env-file-check`](plugins/developers/skills/env-file-check/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/env-file-check.zip)
 
@@ -440,7 +522,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «التطبيق لا يعمل على جهاز زميلي. افحص إعدادات البيئة.»
 
-#### 44. شرح جدولة cron
+#### 51. شرح جدولة cron
 
 المهارة: [`cron-explainer`](plugins/developers/skills/cron-explainer/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/cron-explainer.zip)
 
@@ -448,7 +530,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «متى يعمل هذا التعبير فعلًا: `0 9 13 * 5`؟»
 
-#### 45. اختبار التعابير النمطية
+#### 52. اختبار التعابير النمطية
 
 المهارة: [`regex-tester`](plugins/developers/skills/regex-tester/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/regex-tester.zip)
 
@@ -456,7 +538,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «اكتب نمطًا لشهر بصيغة 2026-12 واختبره.»
 
-#### 46. تغييرات تكسر واجهة API
+#### 53. تغييرات تكسر واجهة API
 
 المهارة: [`openapi-breaking-changes`](plugins/developers/skills/openapi-breaking-changes/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/openapi-breaking-changes.zip)
 
@@ -464,7 +546,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «هل يكسر هذا التعديل تطبيق الهاتف القديم؟»
 
-#### 47. مخاطر تعديل قاعدة البيانات
+#### 54. مخاطر تعديل قاعدة البيانات
 
 المهارة: [`migration-risk-check`](plugins/developers/skills/migration-risk-check/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/migration-risk-check.zip)
 
@@ -472,7 +554,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «افحص هذا التعديل على قاعدة البيانات قبل النشر.»
 
-#### 48. تلخيص ملفات السجل
+#### 55. تلخيص ملفات السجل
 
 المهارة: [`log-summary`](plugins/developers/skills/log-summary/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/log-summary.zip)
 
@@ -480,7 +562,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «تعطّل الخادم بعد الساعة 14:00. ما الجديد في السجل؟»
 
-#### 49. كاشف الأحرف المخفية
+#### 56. كاشف الأحرف المخفية
 
 المهارة: [`hidden-character-scan`](plugins/developers/skills/hidden-character-scan/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/hidden-character-scan.zip)
 
@@ -488,13 +570,37 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «الكلمتان تبدوان متطابقتين والمقارنة تفشل. لماذا؟»
 
-#### 50. فحص اتجاه الواجهة في Flutter
+#### 57. فحص اتجاه الواجهة في Flutter
 
 المهارة: [`flutter-rtl-check`](plugins/developers/skills/flutter-rtl-check/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/flutter-rtl-check.zip)
 
 تقرأ كود Dart وتذكر الهوامش والمحاذاة المكتوبة باليسار واليمين التي ستظهر خطأ في اللغات التي تُكتب من اليمين، كالعربية والعبرية والفارسية والأردية. لا تغيّر أي ملف، ولا تفحص الأيقونات وحركات السحب.
 
 مثال: «هل في تطبيقي أماكن تنكسر عند إضافة لغة تُكتب من اليمين؟»
+
+#### 58. فحص التعديل
+
+المهارة: [`change-check`](plugins/developers/skills/change-check/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/change-check.zip)
+
+تقرأ تعديل الشيفرة قبل حفظه أو دمجه وتقول ما فعله بصمت: اختبار حُذف أو خُفّف، ونتيجة متوقعة تغيّرت لتوافق البرنامج، ودالة أزيلت وما زال غيرها يستعملها، وخطأ يُبتلع دون خبر، ومفتاح سري، وملف منسي. مفيدة خصوصًا بعد عمل قام به الذكاء الاصطناعي وحده.
+
+مثال: «Claude أنهى العمل وكل الاختبارات تنجح. ماذا غيّر دون أن يخبرني؟»
+
+#### 59. قوة الاختبارات
+
+المهارة: [`test-strength-check`](plugins/developers/skills/test-strength-check/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/test-strength-check.zip)
+
+تضع أخطاء صغيرة في نسخة من شيفرتك، واحدًا بعد آخر، وتشغّل الاختبارات لترى هل تلاحظها. ثم تعرض الأخطاء التي مرت والحالة التي تنقص في الاختبار، والدوال التي لا يستدعيها أي اختبار. ملفاتك لا تتغير. جُرّبت مع Python وJavaScript، وتقرأ أيضًا Java وGo وRust وPHP وC وغيرها.
+
+مثال: «اختبارات هذه السلة تغطي 100% من الشيفرة. هل تكتشف خطأ في الحساب فعلًا؟»
+
+#### 60. حصر الخطأ
+
+المهارة: [`bug-shrinker`](plugins/developers/skills/bug-shrinker/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/bug-shrinker.zip)
+
+تشغّل برنامجك مرات كثيرة وتضيّق مكان الخطأ بنفسها: كم مرة يحدث، وأصغر ملف ما زال يُظهره، وأين كان ذلك في الملف الأصلي، وأول تعديل في git سبّبه، والاختبار أو الإعداد الذي يفسد غيره. قيمة خاطئة في جدول من 2,000 سطر تُعرف بنحو 30 تشغيلًا. تعمل مع كل لغات البرمجة.
+
+مثال: «برنامجي يتوقف مع هذا الملف الكبير. ما أصغر جزء منه يسبب الخطأ؟»
 
 </details>
 
@@ -503,7 +609,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 كلها معًا في Claude Code: `/plugin install tested-arabic-tools@tested-agent-skills`
 
-#### 51. تفقيط المبالغ
+#### 61. تفقيط المبالغ
 
 المهارة: [`amount-in-words`](plugins/arabic/skills/amount-in-words/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/amount-in-words.zip)
 
@@ -511,7 +617,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «اكتب مبلغ 1,250,000 دينار بالحروف.»
 
-#### 52. تحويل التاريخ الهجري
+#### 62. تحويل التاريخ الهجري
 
 المهارة: [`hijri-date-converter`](plugins/arabic/skills/hijri-date-converter/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/hijri-date-converter.zip)
 
@@ -519,7 +625,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «متى أول رمضان 1448؟»
 
-#### 53. تنظيف النص العربي
+#### 63. تنظيف النص العربي
 
 المهارة: [`arabic-text-cleaner`](plugins/arabic/skills/arabic-text-cleaner/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/arabic-text-cleaner.zip)
 
@@ -527,7 +633,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «نظّف هذا النص المنسوخ من ملف PDF.»
 
-#### 54. فحص الجمع في الترجمة
+#### 64. فحص الجمع في الترجمة
 
 المهارة: [`arabic-plural-check`](plugins/arabic/skills/arabic-plural-check/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/arabic-plural-check.zip)
 
@@ -535,7 +641,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 
 مثال: «راجع صيغ الجمع في ملف الترجمة العربية لتطبيقي.»
 
-#### 55. البحث العربي الذي لا يفوّت
+#### 65. البحث العربي الذي لا يفوّت
 
 المهارة: [`arabic-search-fold`](plugins/arabic/skills/arabic-search-fold/SKILL.md) · [تنزيل ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/arabic-search-fold.zip)
 
@@ -565,7 +671,7 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 | calendar-file-maker | icalendar | 1,153 موعدًا في 8 مناطق زمنية | 0 |
 | Excel files · ملفات Excel | openpyxl | 23,040 خلية، قراءة وكتابة | 0 |
 
-وللمهارات العامة الخمسين جُرّبت طرق الكتابة في العالم كله أيضًا:
+وجُرّبت أيضًا طرق كتابة المبالغ والتواريخ والأسماء والنصوص في العالم كله:
 
 | ماذا | جُرّب على | النتيجة |
 |---|---|---|
@@ -575,7 +681,8 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 | ترميزات النص القديمة | 42 زوجًا من لغة وترميز | تعرّف إلى 95% منها مع 12 اسمًا في الملف، ويعرض لك القراءات الأخرى |
 | رموز الدفع | أمثلة منشورة من البرازيل والصين والتشيك وصربيا وسلوفاكيا وسويسرا وتايلاند ومنطقة اليورو | قُرئت كلها صحيحة |
 
-شغّلها بنفسك: `python -m pytest` و`python tests/compare_with_libraries.py` و`python tests/check_countries.py`.
+شغّلها بنفسك: `python -m pytest` و`python tests/compare_with_libraries.py`
+و`python tests/check_countries.py` و`python tests/check_public_projects.py`.
 
 قد يبقى في البرنامج خطأ، وقد يستعمله الذكاء الاصطناعي بطريقة خاطئة. راجع النتيجة بنفسك قبل أن تحوّل مالًا أو توقّع عقدًا
 أو تحذف ملفات. وإذا وجدت خطأ أو احتجت إلى مهارة غير موجودة أو لم يعمل شيء بلغتك أو في بلدك، [فاكتب لنا هنا](https://github.com/zaied11/tested-agent-skills/issues/new).

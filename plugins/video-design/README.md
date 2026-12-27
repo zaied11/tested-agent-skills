@@ -12,6 +12,7 @@ as reading speed, sharpness on paper or contrast.
 - **color-contrast-fixer**: Readable text on any background, for one pair of colors or a whole CSS file
 - **brand-palette-maker**: A full, readable color scale from one brand color
 - **page-seo-check**: What search engines and link previews miss on a page
+- **page-design-check**: What shuts people out of a page, and what makes it look generated
 
 ## Try asking
 
@@ -19,6 +20,7 @@ as reading speed, sharpness on paper or contrast.
 - "Make this video smaller than 25 MB."
 - "Is this photo sharp enough for an A3 print?"
 - "Is light gray text on white readable? Give me the closest color that passes."
+- "An AI designed this page. Can everybody use it, and does it look like all the others?"
 
 ## How it works
 

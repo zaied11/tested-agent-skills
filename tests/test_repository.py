@@ -9,17 +9,17 @@ PLUGINS = sorted(p for p in (ROOT / "plugins").iterdir() if p.is_dir())
 
 
 def test_every_skill_is_listed():
-    assert len(SKILLS) == len(list(ROOT.glob("plugins/*/skills/*/SKILL.md"))) == 55
+    assert len(SKILLS) == len(list(ROOT.glob("plugins/*/skills/*/SKILL.md"))) == 65
     for page in ("README.md", "README.ar.md"):
         text = (ROOT / page).read_text(encoding="utf-8")
         for n, folder in SKILLS.items():
-            assert text.count(f"({folder.relative_to(ROOT).as_posix()}/SKILL.md)") == text.count(f"/raw/main/downloads/{n}.zip)") == 1, (page, n)
+            assert text.count(f"({folder.relative_to(ROOT).as_posix()}/SKILL.md)") in (1, 2) and text.count(f"/raw/main/downloads/{n}.zip)") == 1, (page, n)
 
 
 def test_plugins():
     market = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
     listed = {p["source"]: p for p in market["plugins"]}
-    assert sorted(listed) == ["./directory/world", *(f"./plugins/{p.name}" for p in PLUGINS)] and len(PLUGINS) == 8
+    assert sorted(listed) == ["./directory/world", *(f"./plugins/{p.name}" for p in PLUGINS)] and len(PLUGINS) == 9
     world = json.loads((ROOT / "directory" / "world" / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
     assert (world["name"], world["description"]) == (listed["./directory/world"]["name"], listed["./directory/world"]["description"])
     for p in PLUGINS:

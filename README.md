@@ -2,22 +2,22 @@
 
 [![tests](https://github.com/zaied11/tested-agent-skills/actions/workflows/tests.yml/badge.svg)](https://github.com/zaied11/tested-agent-skills/actions/workflows/tests.yml)
 
-55 free skills for Claude and other AI agents. An AI writes well, but it can slip when it has to count, so every skill hands the exact part to a small program. 50 of them are made for every country, language and currency; where a skill knows only some languages, it says so. 5 are for Arabic.
+65 free skills for Claude and other AI agents. An AI writes well, but it can slip when it has to count, so every skill hands the exact part to a small program. 60 of them are made for every country, language and currency; where a skill knows only some languages, it says so. 5 are for Arabic.
 
-55 مهارة مجانية لـ Claude ولغيره من وكلاء الذكاء الاصطناعي. الذكاء الاصطناعي يكتب جيدًا، لكنه قد يخطئ عندما يعدّ ويحسب، لذلك تعطي كل مهارة الجزء الدقيق لبرنامج صغير. 50 منها مصنوعة لكل بلد ولغة وعملة، وإذا كانت المهارة تعرف لغات محددة ذكرت ذلك. و5 للعربية.
+65 مهارة مجانية لـ Claude ولغيره من وكلاء الذكاء الاصطناعي. الذكاء الاصطناعي يكتب جيدًا، لكنه قد يخطئ عندما يعدّ ويحسب، لذلك تعطي كل مهارة الجزء الدقيق لبرنامج صغير. 60 منها مصنوعة لكل بلد ولغة وعملة، وإذا كانت المهارة تعرف لغات محددة ذكرت ذلك. و5 للعربية.
 
 [الصفحة بالعربية وحدها](README.ar.md)
 
 - **Your files as they are.** Excel, OpenDocument, Word, web pages, e-books, PDF and CSV in old encodings, with dates and numbers written the way your country writes them. When a skill changes a Word file, its fonts and tables stay, and an Excel price list keeps its colors and formulas.
 - **Tested.** Every command in the instructions is run by the tests exactly as it is written.
-- **Private.** The programs make no network calls and write results to new files.
+- **Private.** The programs make no network calls and write results to new files. Only `command-guard` changes a settings file, when you ask for it, and keeps the old one.
 - **Simple.** They need Python 3.9 or later; the few extra needs, such as a reader for PDF or old .xls files, are named when they come up.
 
 <!-- -->
 
 - **ملفاتك كما هي.** Excel وOpenDocument وWord وصفحات الويب والكتب الإلكترونية وPDF وCSV بترميزات قديمة، بتواريخ وأرقام مكتوبة بطريقة بلدك. وعندما تعدّل مهارة ملف Word تبقى خطوطه وجداوله، وتبقى قائمة الأسعار في Excel بألوانها ومعادلاتها.
 - **مُختبَرة.** كل أمر في التعليمات تشغّله الاختبارات كما هو مكتوب.
-- **تحفظ خصوصيتك.** البرامج لا تتصل بالإنترنت، وتكتب النتيجة في ملف جديد.
+- **تحفظ خصوصيتك.** البرامج لا تتصل بالإنترنت، وتكتب النتيجة في ملف جديد. وحده `command-guard` يعدّل ملف إعدادات، عندما تطلب ذلك، ويحتفظ بالقديم.
 - **بسيطة.** تحتاج إلى Python 3.9 أو أحدث، والاحتياجات القليلة الأخرى، مثل قارئ PDF أو ملفات xls القديمة، تُذكر عند الحاجة إليها.
 
 <details>
@@ -25,63 +25,63 @@
 
 **Español**
 
-55 habilidades gratuitas para Claude y otros agentes de IA. La IA escribe bien, pero puede equivocarse al contar; por eso cada habilidad deja la parte exacta a un pequeño programa. 50 están pensadas para cualquier país, idioma y moneda. Descarga el ZIP de una habilidad, abre [claude.ai/plugins](https://claude.ai/plugins), elige Add y luego Upload plugin, y pide lo que necesites en español.
+65 habilidades gratuitas para Claude y otros agentes de IA. La IA escribe bien, pero puede equivocarse al contar; por eso cada habilidad deja la parte exacta a un pequeño programa. 60 están pensadas para cualquier país, idioma y moneda. Descarga el ZIP de una habilidad, abre [claude.ai/plugins](https://claude.ai/plugins), elige Add y luego Upload plugin, y pide lo que necesites en español.
 
 **Português**
 
-55 habilidades gratuitas para o Claude e outros agentes de IA. A IA escreve bem, mas pode errar ao contar; por isso cada habilidade entrega a parte exata a um pequeno programa. 50 foram feitas para qualquer país, idioma e moeda. Baixe o ZIP de uma habilidade, abra [claude.ai/plugins](https://claude.ai/plugins), escolha Add e depois Upload plugin, e peça o que precisa em português.
+65 habilidades gratuitas para o Claude e outros agentes de IA. A IA escreve bem, mas pode errar ao contar; por isso cada habilidade entrega a parte exata a um pequeno programa. 60 foram feitas para qualquer país, idioma e moeda. Baixe o ZIP de uma habilidade, abra [claude.ai/plugins](https://claude.ai/plugins), escolha Add e depois Upload plugin, e peça o que precisa em português.
 
 **Français**
 
-55 compétences gratuites pour Claude et d’autres agents d’IA. Une IA écrit bien, mais elle peut se tromper en comptant ; chaque compétence confie donc la partie exacte à un petit programme. 50 sont conçues pour tous les pays, toutes les langues et toutes les monnaies. Téléchargez le ZIP d’une compétence, ouvrez [claude.ai/plugins](https://claude.ai/plugins), choisissez Add puis Upload plugin, et demandez en français ce dont vous avez besoin.
+65 compétences gratuites pour Claude et d’autres agents d’IA. Une IA écrit bien, mais elle peut se tromper en comptant ; chaque compétence confie donc la partie exacte à un petit programme. 60 sont conçues pour tous les pays, toutes les langues et toutes les monnaies. Téléchargez le ZIP d’une compétence, ouvrez [claude.ai/plugins](https://claude.ai/plugins), choisissez Add puis Upload plugin, et demandez en français ce dont vous avez besoin.
 
 **Deutsch**
 
-55 kostenlose Skills für Claude und andere KI-Agenten. Eine KI schreibt gut, verrechnet sich aber manchmal; deshalb übernimmt in jedem Skill ein kleines Programm den genauen Teil. 50 davon sind für jedes Land, jede Sprache und jede Währung gemacht. Lade das ZIP eines Skills herunter, öffne [claude.ai/plugins](https://claude.ai/plugins), wähle Add und dann Upload plugin und schreib einfach auf Deutsch, was du brauchst.
+65 kostenlose Skills für Claude und andere KI-Agenten. Eine KI schreibt gut, verrechnet sich aber manchmal; deshalb übernimmt in jedem Skill ein kleines Programm den genauen Teil. 60 davon sind für jedes Land, jede Sprache und jede Währung gemacht. Lade das ZIP eines Skills herunter, öffne [claude.ai/plugins](https://claude.ai/plugins), wähle Add und dann Upload plugin und schreib einfach auf Deutsch, was du brauchst.
 
 **Italiano**
 
-55 skill gratuite per Claude e altri agenti di IA. Un’IA scrive bene, ma può sbagliare quando deve contare; per questo ogni skill affida la parte esatta a un piccolo programma. 50 sono pensate per qualsiasi paese, lingua e valuta. Scarica lo ZIP di una skill, apri [claude.ai/plugins](https://claude.ai/plugins), scegli Add e poi Upload plugin, e chiedi in italiano quello che ti serve.
+65 skill gratuite per Claude e altri agenti di IA. Un’IA scrive bene, ma può sbagliare quando deve contare; per questo ogni skill affida la parte esatta a un piccolo programma. 60 sono pensate per qualsiasi paese, lingua e valuta. Scarica lo ZIP di una skill, apri [claude.ai/plugins](https://claude.ai/plugins), scegli Add e poi Upload plugin, e chiedi in italiano quello che ti serve.
 
 **Türkçe**
 
-Claude ve diğer yapay zekâ ajanları için 55 ücretsiz beceri. Yapay zekâ iyi yazar ama hesap yaparken yanılabilir; bu yüzden her beceri kesin olması gereken kısmı küçük bir programa bırakır. 50’si her ülke, dil ve para birimi için tasarlandı. Bir becerinin ZIP dosyasını indirin, [claude.ai/plugins](https://claude.ai/plugins) adresini açın, Add ve ardından Upload plugin’i seçin, sonra isteğinizi Türkçe yazın.
+Claude ve diğer yapay zekâ ajanları için 65 ücretsiz beceri. Yapay zekâ iyi yazar ama hesap yaparken yanılabilir; bu yüzden her beceri kesin olması gereken kısmı küçük bir programa bırakır. 60’ı her ülke, dil ve para birimi için tasarlandı. Bir becerinin ZIP dosyasını indirin, [claude.ai/plugins](https://claude.ai/plugins) adresini açın, Add ve ardından Upload plugin’i seçin, sonra isteğinizi Türkçe yazın.
 
 **Русский**
 
-55 бесплатных навыков для Claude и других ИИ-агентов. ИИ хорошо пишет, но может ошибиться в подсчётах, поэтому точную часть каждого навыка выполняет небольшая программа. 50 навыков рассчитаны на любую страну, язык и валюту. Скачайте ZIP навыка, откройте [claude.ai/plugins](https://claude.ai/plugins), выберите Add, затем Upload plugin и напишите по-русски, что вам нужно.
+65 бесплатных навыков для Claude и других ИИ-агентов. ИИ хорошо пишет, но может ошибиться в подсчётах, поэтому точную часть каждого навыка выполняет небольшая программа. 60 навыков рассчитаны на любую страну, язык и валюту. Скачайте ZIP навыка, откройте [claude.ai/plugins](https://claude.ai/plugins), выберите Add, затем Upload plugin и напишите по-русски, что вам нужно.
 
 **हिन्दी**
 
-Claude और दूसरे AI एजेंटों के लिए 55 मुफ़्त स्किल। AI अच्छा लिखता है, लेकिन हिसाब में चूक सकता है, इसलिए हर स्किल सटीक काम एक छोटे प्रोग्राम को सौंपती है। इनमें से 50 हर देश, भाषा और मुद्रा के लिए बनाई गई हैं। किसी स्किल का ZIP डाउनलोड करें, [claude.ai/plugins](https://claude.ai/plugins) खोलें, Add और फिर Upload plugin चुनें, और अपनी ज़रूरत हिन्दी में लिखें।
+Claude और दूसरे AI एजेंटों के लिए 65 मुफ़्त स्किल। AI अच्छा लिखता है, लेकिन हिसाब में चूक सकता है, इसलिए हर स्किल सटीक काम एक छोटे प्रोग्राम को सौंपती है। इनमें से 60 हर देश, भाषा और मुद्रा के लिए बनाई गई हैं। किसी स्किल का ZIP डाउनलोड करें, [claude.ai/plugins](https://claude.ai/plugins) खोलें, Add और फिर Upload plugin चुनें, और अपनी ज़रूरत हिन्दी में लिखें।
 
 **Bahasa Indonesia**
 
-55 skill gratis untuk Claude dan agen AI lainnya. AI pandai menulis, tetapi bisa keliru saat menghitung, jadi setiap skill menyerahkan bagian yang harus tepat kepada program kecil. 50 di antaranya dibuat untuk semua negara, bahasa, dan mata uang. Unduh ZIP sebuah skill, buka [claude.ai/plugins](https://claude.ai/plugins), pilih Add lalu Upload plugin, dan tulis kebutuhan Anda dalam bahasa Indonesia.
+65 skill gratis untuk Claude dan agen AI lainnya. AI pandai menulis, tetapi bisa keliru saat menghitung, jadi setiap skill menyerahkan bagian yang harus tepat kepada program kecil. 60 di antaranya dibuat untuk semua negara, bahasa, dan mata uang. Unduh ZIP sebuah skill, buka [claude.ai/plugins](https://claude.ai/plugins), pilih Add lalu Upload plugin, dan tulis kebutuhan Anda dalam bahasa Indonesia.
 
 **Tiếng Việt**
 
-55 kỹ năng miễn phí cho Claude và các tác nhân AI khác. AI viết tốt nhưng có thể tính sai, vì vậy mỗi kỹ năng giao phần cần chính xác cho một chương trình nhỏ. 50 kỹ năng được làm cho mọi quốc gia, ngôn ngữ và loại tiền. Tải tệp ZIP của một kỹ năng, mở [claude.ai/plugins](https://claude.ai/plugins), chọn Add rồi Upload plugin, và viết điều bạn cần bằng tiếng Việt.
+65 kỹ năng miễn phí cho Claude và các tác nhân AI khác. AI viết tốt nhưng có thể tính sai, vì vậy mỗi kỹ năng giao phần cần chính xác cho một chương trình nhỏ. 60 kỹ năng được làm cho mọi quốc gia, ngôn ngữ và loại tiền. Tải tệp ZIP của một kỹ năng, mở [claude.ai/plugins](https://claude.ai/plugins), chọn Add rồi Upload plugin, và viết điều bạn cần bằng tiếng Việt.
 
 **中文**
 
-为 Claude 和其他 AI 智能体准备的 55 个免费技能。AI 擅长写作，但计算时可能出错，所以每个技能都把需要精确的部分交给一个小程序。其中 50 个面向所有国家、语言和货币。下载某个技能的 ZIP，打开 [claude.ai/plugins](https://claude.ai/plugins)，选择 Add，再选择 Upload plugin，然后直接用中文说出你的需求。
+为 Claude 和其他 AI 智能体准备的 65 个免费技能。AI 擅长写作，但计算时可能出错，所以每个技能都把需要精确的部分交给一个小程序。其中 60 个面向所有国家、语言和货币。下载某个技能的 ZIP，打开 [claude.ai/plugins](https://claude.ai/plugins)，选择 Add，再选择 Upload plugin，然后直接用中文说出你的需求。
 
 **日本語**
 
-Claude などの AI エージェント向けの無料スキル 55 個です。AI は文章が得意でも計算では間違えることがあるため、正確さが必要な部分は小さなプログラムに任せます。うち 50 個は、どの国、言語、通貨でも使えるように作られています。スキルの ZIP をダウンロードし、[claude.ai/plugins](https://claude.ai/plugins) を開いて Add、Upload plugin の順に選び、あとは日本語で頼むだけです。
+Claude などの AI エージェント向けの無料スキル 65 個です。AI は文章が得意でも計算では間違えることがあるため、正確さが必要な部分は小さなプログラムに任せます。うち 60 個は、どの国、言語、通貨でも使えるように作られています。スキルの ZIP をダウンロードし、[claude.ai/plugins](https://claude.ai/plugins) を開いて Add、Upload plugin の順に選び、あとは日本語で頼むだけです。
 
 **한국어**
 
-Claude와 다른 AI 에이전트를 위한 무료 스킬 55개입니다. AI는 글은 잘 쓰지만 계산에서는 틀릴 수 있어서, 정확해야 하는 부분은 작은 프로그램이 맡습니다. 이 가운데 50개는 어느 나라, 언어, 통화에서나 쓸 수 있도록 만들었습니다. 스킬의 ZIP을 내려받고 [claude.ai/plugins](https://claude.ai/plugins)를 열어 Add, Upload plugin을 차례로 선택한 다음, 필요한 것을 한국어로 적으세요.
+Claude와 다른 AI 에이전트를 위한 무료 스킬 65개입니다. AI는 글은 잘 쓰지만 계산에서는 틀릴 수 있어서, 정확해야 하는 부분은 작은 프로그램이 맡습니다. 이 가운데 60개는 어느 나라, 언어, 통화에서나 쓸 수 있도록 만들었습니다. 스킬의 ZIP을 내려받고 [claude.ai/plugins](https://claude.ai/plugins)를 열어 Add, Upload plugin을 차례로 선택한 다음, 필요한 것을 한국어로 적으세요.
 
 **فارسی**
 
-۵۵ مهارت رایگان برای Claude و دیگر عامل‌های هوش مصنوعی. هوش مصنوعی خوب می‌نویسد، اما ممکن است در حساب‌کردن اشتباه کند؛ برای همین هر مهارت بخش دقیق کار را به یک برنامهٔ کوچک می‌سپارد. ۵۰ مهارت برای هر کشور، زبان و پولی ساخته شده است. فایل ZIP یک مهارت را دانلود کنید، [claude.ai/plugins](https://claude.ai/plugins) را باز کنید، Add و سپس Upload plugin را انتخاب کنید و خواسته‌تان را به فارسی بنویسید.
+۶۵ مهارت رایگان برای Claude و دیگر عامل‌های هوش مصنوعی. هوش مصنوعی خوب می‌نویسد، اما ممکن است در حساب‌کردن اشتباه کند؛ برای همین هر مهارت بخش دقیق کار را به یک برنامهٔ کوچک می‌سپارد. ۶۰ مهارت برای هر کشور، زبان و پولی ساخته شده است. فایل ZIP یک مهارت را دانلود کنید، [claude.ai/plugins](https://claude.ai/plugins) را باز کنید، Add و سپس Upload plugin را انتخاب کنید و خواسته‌تان را به فارسی بنویسید.
 
 **اردو**
 
-55 مفت مہارتیں Claude اور دوسرے اے آئی ایجنٹس کے لیے۔ اے آئی اچھا لکھتا ہے لیکن حساب میں غلطی کر سکتا ہے، اس لیے ہر مہارت درست حساب کا کام ایک چھوٹے پروگرام کو دیتی ہے۔ ان میں سے 50 ہر ملک، زبان اور کرنسی کے لیے بنائی گئی ہیں۔ کسی مہارت کی ZIP فائل ڈاؤن لوڈ کریں، [claude.ai/plugins](https://claude.ai/plugins) کھولیں، Add اور پھر Upload plugin منتخب کریں، اور اپنی ضرورت اردو میں لکھیں۔
+65 مفت مہارتیں Claude اور دوسرے اے آئی ایجنٹس کے لیے۔ اے آئی اچھا لکھتا ہے لیکن حساب میں غلطی کر سکتا ہے، اس لیے ہر مہارت درست حساب کا کام ایک چھوٹے پروگرام کو دیتی ہے۔ ان میں سے 60 ہر ملک، زبان اور کرنسی کے لیے بنائی گئی ہیں۔ کسی مہارت کی ZIP فائل ڈاؤن لوڈ کریں، [claude.ai/plugins](https://claude.ai/plugins) کھولیں، Add اور پھر Upload plugin منتخب کریں، اور اپنی ضرورت اردو میں لکھیں۔
 
 </details>
 
@@ -114,18 +114,148 @@ Take only what you will use, then ask in your own words, in any language.
 
 **بلا برامج:** إضافة [Country by Country](directory/world/README.md) سبع مهارات أخرى كلها نصوص: التوقيت، والأرقام والتواريخ، ومقادير الوصفات، ومقاسات الورق والصور، والبيانات البنكية، ورموز QR، وأطوال ترجمة الأفلام، مع جداول لكل البلدان. تعمل أيضًا حيث لا يستطيع Claude تشغيل برنامج. [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/country-by-country.zip)
 
-## The 55 skills · المهارات الخمس والخمسون
+## Next to the skills everybody installs · إلى جانب المهارات الأكثر تثبيتًا
+
+Most of the skills with the most installs are good advice in words. An agent can read good advice and still slip. These ten do the part that can be checked, and they work beside the others or alone. In brackets: how often the well-known one was installed.
+
+أكثر المهارات تثبيتًا هي في الغالب نصائح جيدة مكتوبة، وقد يقرأ الوكيل النصيحة الجيدة ويخطئ مع ذلك. هذه المهارات العشر تقوم بالجزء الذي يمكن فحصه، وتعمل إلى جانب تلك المهارات أو وحدها. وبين القوسين عدد مرات تثبيت المهارة المشهورة.
+
+- [`skill-safety-check`](plugins/ai-agents/skills/skill-safety-check/SKILL.md) next to find-skills (4.9M). Looks into every file of a skill, not only at its installs and stars. On 320 public skills it raised the highest alarm twice, both times for a program that is downloaded and run unseen.
+
+  ينظر داخل كل ملف في المهارة، لا إلى عدد التنزيلات والنجوم فقط. في 320 مهارة عامة أطلق أعلى إنذار مرتين، وفي المرتين كان السبب برنامجًا يُنزَّل ويعمل دون أن يراه أحد.
+
+- [`plan-interview`](plugins/ai-agents/skills/plan-interview/SKILL.md) next to grill-me (1.8M) and grill-with-docs (1.5M). The answers stay in a file. When one changes, it names the later answers to think through again, and it says when the parts cost more than the budget.
+
+  تبقى الأجوبة في ملف. وإذا تغيّر جواب حدّد الأجوبة اللاحقة التي تحتاج إلى مراجعة، وينبه إذا زادت التكاليف على الميزانية.
+
+- [`test-strength-check`](plugins/developers/skills/test-strength-check/SKILL.md) next to tdd (1.4M). Puts bugs into a copy of the code and shows which ones the tests do not notice.
+
+  يضع أخطاء في نسخة من الشيفرة ويبيّن أيها لا تلاحظه الاختبارات.
+
+- [`page-design-check`](plugins/video-design/skills/page-design-check/SKILL.md) next to frontend-design (1.3M) and web-design-guidelines (1.0M). Reads the finished code and names file and line, instead of giving the agent a list of rules to remember. It named all 34 faults planted in a page.
+
+  يقرأ الشيفرة الجاهزة ويحدد الملف والسطر، بدل قائمة قواعد على الوكيل أن يتذكرها. وجد الأخطاء الـ34 كلها التي وضعناها في صفحة.
+
+- [`bug-shrinker`](plugins/developers/skills/bug-shrinker/SKILL.md) next to diagnosing-bugs (1.1M). Makes the failing input small by itself: one wrong value among 2,000 rows took 26 runs.
+
+  يصغّر الملف الذي يسبب الخطأ بنفسه: قيمة خاطئة واحدة بين 2,000 سطر احتاجت إلى 26 تشغيلًا.
+
+- [`change-check`](plugins/developers/skills/change-check/SKILL.md) next to code-review (1.0M). Finds the same quiet changes every time, such as a loosened test. In 260 commits of four public projects it never called sound code broken.
+
+  يجد التغييرات الصامتة نفسها في كل مرة، مثل اختبار صار أضعف. وفي 260 تعديلًا من أربعة مشاريع عامة لم يصف شيفرة سليمة بأنها معطلة.
+
+- [`source-tracer`](plugins/ai-agents/skills/source-tracer/SKILL.md) next to research (948K). Looks up every number and quotation afterwards. Of 534 numbers changed on purpose it named 95%, and it found all 1,204 that were right.
+
+  يبحث بعد الكتابة عن كل رقم واقتباس. من 534 رقمًا غيّرناها عمدًا كشف 95%، ووجد كل ما كان صحيحًا وعدده 1,204.
+
+- [`agent-notes-check`](plugins/ai-agents/skills/agent-notes-check/SKILL.md) next to writing-for-agents (704K). Compares the notes with the project. In 28 public projects it named 11 places that were out of date; 10 of them were.
+
+  يقارن الملاحظات بالمشروع. في 28 مشروعًا عامًا حدّد 11 موضعًا قديمًا، وكان 10 منها كذلك فعلًا.
+
+- [`command-guard`](plugins/ai-agents/skills/command-guard/SKILL.md) next to git-guardrails-claude-code (651K). Takes a command apart as a shell does, covers files, databases and cloud services as well as git, and names the safer way.
+
+  يحلل الأمر كما يفعل الجهاز، ويشمل الملفات وقواعد البيانات والخدمات السحابية إلى جانب git، ويقترح الطريقة الآمنة.
+
+- [`skill-doctor`](plugins/ai-agents/skills/skill-doctor/SKILL.md) next to skill-creator (475K). Also looks at files, options and triggers. It named all 34 planted faults; the validator of skill-creator, which looks at the first lines only, named 12.
+
+  ينظر أيضًا إلى الملفات والخيارات ومتى تبدأ المهارة. وجد الأخطاء الـ34 كلها التي وضعناها، ووجد فاحص skill-creator، الذي ينظر إلى الأسطر الأولى فقط، 12 منها.
+
+
+Installs as shown by skills.sh on 27 December 2026. Those skills belong to their authors; nothing here was copied from them. The other numbers come from our own tests, and [this program](tests/check_public_projects.py) repeats the ones on public projects.
+
+أعداد التثبيت كما يعرضها موقع skills.sh يوم 27 ديسمبر 2026. تلك المهارات ملك لأصحابها، ولم يُنسخ منها شيء. والأرقام الأخرى من اختباراتنا، و[هذا البرنامج](tests/check_public_projects.py) يعيد ما كان منها على مشاريع عامة.
+
+## The 65 skills · المهارات الخمس والستون
 
 Tap a section name to open it.
 
 اضغط اسم القسم ليفتح شرح مهاراته.
 
 <details>
+<summary><b>Working with AI agents · العمل مع وكلاء الذكاء الاصطناعي</b> (6)</summary>
+
+All of them in Claude Code · كلها معًا: `/plugin install tested-agent-tools@tested-agent-skills`
+
+#### 1. Skill safety check · فحص أمان المهارات
+
+[`skill-safety-check`](plugins/ai-agents/skills/skill-safety-check/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/skill-safety-check.zip)
+
+Reads every file of a skill before you install it, without running anything, and says what it can do: use the internet, read your keys and passwords, hide text, keep something from you, or download a program and run it. After an update it shows only what is new. No check can prove that a skill is safe, so it says what it saw and gives no seal.
+
+Example: "I found this skill on GitHub. What could it do to my computer?"
+
+تقرأ كل ملفات المهارة قبل تثبيتها دون أن تشغّل شيئًا، وتقول ما تستطيع فعله: هل تتصل بالإنترنت، وهل تقرأ مفاتيحك وكلمات مرورك، وهل فيها نص مخفي أو أمر بإخفاء شيء عنك، وهل تنزّل برنامجًا وتشغّله. وبعد كل تحديث تعرض الجديد فقط. لا يستطيع أي فحص أن يثبت أن المهارة آمنة، لذلك تقول ما رأته ولا تعطي ختمًا.
+
+مثال: «وجدت هذه المهارة على GitHub. ماذا تستطيع أن تفعل بجهازي قبل أن أثبّتها؟»
+
+#### 2. Command guard · حارس الأوامر
+
+[`command-guard`](plugins/ai-agents/skills/command-guard/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/command-guard.zip)
+
+Stands between an AI agent and the shell in Claude Code. It stops commands that delete files, throw away unsaved work, empty a database or send passwords out, names the safer way, and asks you before anything is published. It takes a command apart as the computer does, so a sentence that only mentions a command passes. It is installed only when you ask, and one command removes it.
+
+Example: "I want to let Claude work alone. Keep it from deleting my work or publishing without asking me."
+
+يقف بين وكيل الذكاء الاصطناعي وسطر الأوامر في Claude Code. يوقف الأوامر التي تحذف الملفات أو تمحو عملًا لم يُحفظ أو تفرّغ قاعدة بيانات أو ترسل كلمات المرور، ويقترح الطريقة الآمنة، ويسألك قبل النشر. يفهم الأمر كما يفهمه الجهاز، فلا يوقف جملة تذكر الأمر فقط. لا يُثبَّت إلا بطلبك، ويُزال بأمر واحد.
+
+مثال: «أريد أن أترك Claude يعمل وحده. امنعه من حذف عملي أو النشر دون سؤالي.»
+
+#### 3. Source tracer · تتبّع المصادر
+
+[`source-tracer`](plugins/ai-agents/skills/source-tracer/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/source-tracer.zip)
+
+Give it a report or an AI answer together with its sources. It looks up every number, date and quotation: what is there, what no source has, where the words of a quotation were changed, and which number belongs to something else. It knows rounded figures and percentages that were worked out, and writes a colored page for your phone. For every language, with Word, PDF and Excel.
+
+Example: "I wrote this report from these three files. Are all numbers and quotations right?"
+
+تعطيها تقريرًا أو جوابًا من الذكاء الاصطناعي ومعه المصادر، فتبحث عن كل رقم وتاريخ واقتباس فيها: ما الموجود، وما لا يوجد في أي مصدر، وأين تغيّرت كلمات الاقتباس، وأي رقم نُقل من موضوع آخر. تعرف الأرقام المقرّبة والنسب المحسوبة، وتكتب صفحة ملوّنة تفتحها على هاتفك. تعمل بكل اللغات ومع Word وPDF وExcel.
+
+مثال: «كتبت هذا التقرير من هذه الملفات الثلاثة. هل كل الأرقام والاقتباسات فيه صحيحة؟»
+
+#### 4. Plan interview · مقابلة الخطة
+
+[`plan-interview`](plugins/ai-agents/skills/plan-interview/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/plan-interview.zip)
+
+Asks what your plan still leaves open, two to four questions at a time, each with advice and its reason. The answers stay in one file, so you can go on in another conversation. When you change an answer it names the later ones to think through again, and it tells you when the parts cost more than the budget. With lists of what people forget for a shop, a party, a journey, an app, a thesis or a move.
+
+Example: "I want to open a small coffee shop. Ask me everything I have to decide before I start."
+
+تسألك عما لم تقرره بعد في خطتك، سؤالين إلى أربعة في كل مرة، ومع كل سؤال نصيحة وسببها. تحفظ الأجوبة في ملف واحد تكمل منه في محادثة أخرى، وإذا غيّرت جوابًا قالت لك أي الأجوبة بعده يجب أن تراجعها، وتنبهك إذا زاد مجموع التكاليف على ميزانيتك. فيها قوائم بما ينساه الناس عند فتح محل أو إقامة حفل أو سفر أو تطبيق أو بحث أو انتقال من بيت.
+
+مثال: «أريد فتح مقهى صغير. اسألني عن كل ما يجب أن أقرره قبل أن أبدأ.»
+
+#### 5. Agent notes check · فحص ملاحظات الوكيل
+
+[`agent-notes-check`](plugins/ai-agents/skills/agent-notes-check/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/agent-notes-check.zip)
+
+Compares the notes that agents read, such as CLAUDE.md and AGENTS.md, with the project itself: files that are gone and where they are now, commands that do not exist, old versions, rules that are repeated or contradict each other, advice that changes nothing, and how much of every conversation the notes take up.
+
+Example: "Claude ignores my CLAUDE.md. Is anything in it out of date?"
+
+تقارن ملفات التعليمات التي يقرؤها الوكيل، مثل CLAUDE.md وAGENTS.md، بالمشروع نفسه: ملفات لم تعد موجودة وأين صارت، وأوامر لا وجود لها، وإصدارات قديمة، وقواعد مكررة أو متعارضة، ونصائح لا تغيّر شيئًا، وكم تأخذ من كل محادثة.
+
+مثال: «Claude يتجاهل ملف CLAUDE.md عندي. هل فيه شيء لم يعد صحيحًا؟»
+
+#### 6. Skill doctor · طبيب المهارات
+
+[`skill-doctor`](plugins/ai-agents/skills/skill-doctor/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/skill-doctor.zip)
+
+For people who write skills. It shows why a skill does not load or never starts: a mistake in the first lines, a description that does not say when to use it, files that are named but missing, options the program does not know, or two skills that compete for the same request.
+
+Example: "I wrote a skill, but Claude never uses it. Why?"
+
+لمن يكتب مهارات بنفسه. تبيّن لماذا لا تُحمَّل المهارة أو لا تبدأ أبدًا: خطأ في الأسطر الأولى، ووصف لا يقول متى تُستعمل، وملفات مذكورة غير موجودة، وخيارات لا يعرفها البرنامج، ومهارتان تتنافسان على الطلب نفسه.
+
+مثال: «كتبت مهارة لكن Claude لا يستعملها أبدًا. ما السبب؟»
+
+</details>
+
+<details>
 <summary><b>Everyday life · الحياة اليومية</b> (10)</summary>
 
 All of them in Claude Code · كلها معًا: `/plugin install tested-everyday-tools@tested-agent-skills`
 
-#### 1. Shared expenses · تقسيم المصاريف المشتركة
+#### 7. Shared expenses · تقسيم المصاريف المشتركة
 
 [`shared-expenses-settler`](plugins/everyday-life/skills/shared-expenses-settler/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/shared-expenses-settler.zip)
 
@@ -137,7 +267,7 @@ Example: "Ana paid 90 for dinner and Ben 30 for the taxi; Mei was there too. Who
 
 مثال: «دفعت آنا 90 للعشاء وبن 30 للتاكسي، وكانت مي معنا. من يدفع لمن؟»
 
-#### 2. Spending summary · ملخص المصاريف
+#### 8. Spending summary · ملخص المصاريف
 
 [`spending-summary`](plugins/everyday-life/skills/spending-summary/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/spending-summary.zip)
 
@@ -149,7 +279,7 @@ Example: "Here are six months of my account. Where does my money go?"
 
 مثال: «هذا كشف حسابي لستة أشهر. أين يذهب مالي؟»
 
-#### 3. Subscription finder · كاشف الاشتراكات المتكررة
+#### 9. Subscription finder · كاشف الاشتراكات المتكررة
 
 [`recurring-charges-finder`](plugins/everyday-life/skills/recurring-charges-finder/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/recurring-charges-finder.zip)
 
@@ -161,7 +291,7 @@ Example: "Here is my statement. Which subscriptions am I paying for?"
 
 مثال: «هذا كشف حسابي. ما الاشتراكات التي أدفعها؟»
 
-#### 4. QR code explainer · شرح رمز QR
+#### 10. QR code explainer · شرح رمز QR
 
 [`qr-code-explainer`](plugins/everyday-life/skills/qr-code-explainer/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/qr-code-explainer.zip)
 
@@ -173,7 +303,7 @@ Example: "This code was on the parking meter. What is in it before I pay?"
 
 مثال: «وجدت هذا الرمز على عداد موقف السيارات. ماذا فيه قبل أن أدفع؟»
 
-#### 5. Loan planner · حاسبة القروض والأقساط
+#### 11. Loan planner · حاسبة القروض والأقساط
 
 [`loan-planner`](plugins/everyday-life/skills/loan-planner/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/loan-planner.zip)
 
@@ -185,7 +315,7 @@ Example: "10,000 at 8% flat over 36 months: what does it really cost?"
 
 مثال: «قرض 10,000 بفائدة ثابتة 8% لمدة 36 شهرًا. كم يكلفني فعلًا؟»
 
-#### 6. Recipe scaler · تعديل مقادير الوصفة
+#### 12. Recipe scaler · تعديل مقادير الوصفة
 
 [`recipe-scaler`](plugins/everyday-life/skills/recipe-scaler/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/recipe-scaler.zip)
 
@@ -197,7 +327,7 @@ Example: "This serves 4. Make it for 10."
 
 مثال: «هذه الوصفة لأربعة أشخاص. اجعلها لعشرة.»
 
-#### 7. Calendar file maker · صانع ملفات التقويم
+#### 13. Calendar file maker · صانع ملفات التقويم
 
 [`calendar-file-maker`](plugins/everyday-life/skills/calendar-file-maker/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/calendar-file-maker.zip)
 
@@ -209,7 +339,7 @@ Example: "My classes are Tuesday and Thursday at 9 until the end of May. Put the
 
 مثال: «محاضراتي كل ثلاثاء وخميس الساعة 9 حتى نهاية مايو. ضعها في تقويمي مع تذكير.»
 
-#### 8. Photo privacy cleaner · تنظيف خصوصية الصور
+#### 14. Photo privacy cleaner · تنظيف خصوصية الصور
 
 [`photo-privacy-cleaner`](plugins/everyday-life/skills/photo-privacy-cleaner/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/photo-privacy-cleaner.zip)
 
@@ -221,7 +351,7 @@ Example: "Remove the location from these photos before I post them."
 
 مثال: «أزل موقع التصوير من هذه الصور قبل أن أنشرها.»
 
-#### 9. Duplicate file finder · كاشف الملفات المكررة
+#### 15. Duplicate file finder · كاشف الملفات المكررة
 
 [`duplicate-file-finder`](plugins/everyday-life/skills/duplicate-file-finder/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/duplicate-file-finder.zip)
 
@@ -233,7 +363,7 @@ Example: "What is duplicated in my photos folder, and how much space does it tak
 
 مثال: «في مجلد الصور نسخ كثيرة. ما المكرر منها وكم يأخذ من المساحة؟»
 
-#### 10. Private data redactor · إخفاء البيانات الخاصة
+#### 16. Private data redactor · إخفاء البيانات الخاصة
 
 [`private-data-redactor`](plugins/everyday-life/skills/private-data-redactor/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/private-data-redactor.zip)
 
@@ -252,7 +382,7 @@ Example: "Hide the names and numbers in this contract before I send it on."
 
 All of them in Claude Code · كلها معًا: `/plugin install tested-shop-tools@tested-agent-skills`
 
-#### 11. Invoice maker · صانع الفواتير
+#### 17. Invoice maker · صانع الفواتير
 
 [`invoice-maker`](plugins/small-shop/skills/invoice-maker/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/invoice-maker.zip)
 
@@ -264,7 +394,7 @@ Example: "Make an invoice for Acme: a logo for 450 and 12 hours of web design at
 
 مثال: «اصنع فاتورة لشركة Acme: تصميم شعار 450 وموقع 12 ساعة بـ60، والضريبة 19%.»
 
-#### 12. Break-even planner · نقطة التعادل
+#### 18. Break-even planner · نقطة التعادل
 
 [`break-even-planner`](plugins/small-shop/skills/break-even-planner/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/break-even-planner.zip)
 
@@ -276,7 +406,7 @@ Example: "I sell at 25, each costs me 14, and fixed costs are 1,200 a month. How
 
 مثال: «أبيع القطعة بـ25 وتكلفني 14، ومصاريفي الثابتة 1,200 شهريًا. كم يجب أن أبيع؟»
 
-#### 13. Invoice math check · مدقق حساب الفواتير
+#### 19. Invoice math check · مدقق حساب الفواتير
 
 [`invoice-math-check`](plugins/small-shop/skills/invoice-math-check/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/invoice-math-check.zip)
 
@@ -288,7 +418,7 @@ Example: "Is this invoice added up correctly?"
 
 مثال: «هل حساب هذه الفاتورة صحيح؟»
 
-#### 14. Price list updater · تحديث قائمة الأسعار
+#### 20. Price list updater · تحديث قائمة الأسعار
 
 [`price-list-updater`](plugins/small-shop/skills/price-list-updater/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/price-list-updater.zip)
 
@@ -300,7 +430,7 @@ Example: "Raise all shoe prices by 8% and round them to 0.05."
 
 مثال: «ارفع أسعار الأحذية 8% وقرّبها إلى 0.05.»
 
-#### 15. Reorder planner · مخطط إعادة الطلب
+#### 21. Reorder planner · مخطط إعادة الطلب
 
 [`reorder-planner`](plugins/small-shop/skills/reorder-planner/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/reorder-planner.zip)
 
@@ -312,7 +442,7 @@ Example: "Here are my sales and stock; delivery takes 7 days. What should I orde
 
 مثال: «هذه مبيعاتي ومخزوني، والتوصيل 7 أيام. ماذا أطلب الآن؟»
 
-#### 16. Shift planner · جدول المناوبات
+#### 22. Shift planner · جدول المناوبات
 
 [`shift-planner`](plugins/small-shop/skills/shift-planner/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/shift-planner.zip)
 
@@ -324,7 +454,7 @@ Example: "Four staff, morning and evening shifts, closed on Sunday. Plan next mo
 
 مثال: «عندي أربعة موظفين، صباحًا ومساءً، ونغلق يوم الأحد. رتّب جدول الشهر القادم.»
 
-#### 17. SMS length check · طول الرسائل النصية
+#### 23. SMS length check · طول الرسائل النصية
 
 [`sms-length-check`](plugins/small-shop/skills/sms-length-check/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/sms-length-check.zip)
 
@@ -336,7 +466,7 @@ Example: "I am sending this offer to 2,000 customers. How many parts will I pay 
 
 مثال: «سأرسل هذا العرض إلى 2000 زبون. كم رسالة ستُحسب؟»
 
-#### 18. Bank number check · فحص الآيبان وأرقام الحسابات
+#### 24. Bank number check · فحص الآيبان وأرقام الحسابات
 
 [`iban-check`](plugins/small-shop/skills/iban-check/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/iban-check.zip)
 
@@ -355,7 +485,7 @@ Example: "Check the IBANs in this file before I pay."
 
 All of them in Claude Code · كلها معًا: `/plugin install tested-study-tools@tested-agent-skills`
 
-#### 19. Flashcard builder · صانع بطاقات الحفظ
+#### 25. Flashcard builder · صانع بطاقات الحفظ
 
 [`flashcard-builder`](plugins/study/skills/flashcard-builder/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/flashcard-builder.zip)
 
@@ -367,7 +497,7 @@ Example: "Make flashcards from this chapter."
 
 مثال: «اصنع بطاقات حفظ من هذا الفصل.»
 
-#### 20. Study planner · مخطط الدراسة
+#### 26. Study planner · مخطط الدراسة
 
 [`study-planner`](plugins/study/skills/study-planner/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/study-planner.zip)
 
@@ -379,7 +509,7 @@ Example: "I have three exams in February and two hours a day. Plan these topics.
 
 مثال: «عندي ثلاثة امتحانات في فبراير وأستطيع ساعتين يوميًا. رتّب هذه المواضيع.»
 
-#### 21. Vocabulary miner · مستخرج المفردات
+#### 27. Vocabulary miner · مستخرج المفردات
 
 [`vocabulary-miner`](plugins/study/skills/vocabulary-miner/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/vocabulary-miner.zip)
 
@@ -391,7 +521,7 @@ Example: "What are the 15 most useful new words in this film's subtitles?"
 
 مثال: «ما أهم 15 كلمة جديدة في ترجمة هذا الفيلم؟»
 
-#### 22. Quiz page builder · صانع الاختبارات
+#### 28. Quiz page builder · صانع الاختبارات
 
 [`quiz-page-builder`](plugins/study/skills/quiz-page-builder/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/quiz-page-builder.zip)
 
@@ -403,7 +533,7 @@ Example: "Make a ten-question quiz on this lesson, in Spanish."
 
 مثال: «اصنع اختبارًا من عشرة أسئلة على هذا الدرس.»
 
-#### 23. Citation checker · مدقق المراجع
+#### 29. Citation checker · مدقق المراجع
 
 [`citation-checker`](plugins/study/skills/citation-checker/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/citation-checker.zip)
 
@@ -415,7 +545,7 @@ Example: "Match my references with the text before I submit."
 
 مثال: «طابق مراجع بحثي مع المتن قبل التسليم.»
 
-#### 24. Pilot size planner · حجم عينة التجربة
+#### 30. Pilot size planner · حجم عينة التجربة
 
 [`pilot-size-planner`](plugins/study/skills/pilot-size-planner/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/pilot-size-planner.zip)
 
@@ -434,7 +564,7 @@ Example: "It worked for 27 of 29 people. What does that prove?"
 
 All of them in Claude Code · كلها معًا: `/plugin install tested-office-tools@tested-agent-skills`
 
-#### 25. Mail merge · دمج المراسلات
+#### 31. Mail merge · دمج المراسلات
 
 [`mail-merge`](plugins/office/skills/mail-merge/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/mail-merge.zip)
 
@@ -446,7 +576,7 @@ Example: "Make a certificate for every student in this list from this Word file.
 
 مثال: «اصنع شهادة لكل طالب في هذه القائمة من نموذج Word هذا.»
 
-#### 26. Timesheet calculator · حاسبة ساعات العمل
+#### 32. Timesheet calculator · حاسبة ساعات العمل
 
 [`timesheet-calculator`](plugins/office/skills/timesheet-calculator/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/timesheet-calculator.zip)
 
@@ -458,7 +588,7 @@ Example: "These are my hours for January, with overtime after 8 hours. What do I
 
 مثال: «هذه ساعات دوامي في يناير، والإضافي بعد 8 ساعات. كم ساعة وكم الأجر؟»
 
-#### 27. Meeting time finder · وقت الاجتماع بين الدول
+#### 33. Meeting time finder · وقت الاجتماع بين الدول
 
 [`meeting-time-finder`](plugins/office/skills/meeting-time-finder/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/meeting-time-finder.zip)
 
@@ -470,7 +600,7 @@ Example: "A 45-minute call between São Paulo, Mumbai and New York: when?"
 
 مثال: «اجتماع 45 دقيقة بين ساو باولو ومومباي ونيويورك. متى يكون؟»
 
-#### 28. Workday calculator · حاسبة أيام العمل
+#### 34. Workday calculator · حاسبة أيام العمل
 
 [`workday-calculator`](plugins/office/skills/workday-calculator/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/workday-calculator.zip)
 
@@ -482,7 +612,7 @@ Example: "What is the date 10 working days after 4 January in Japan, with its pu
 
 مثال: «ما التاريخ بعد 10 أيام عمل من 4 يناير في بلدي، مع العطل الرسمية؟»
 
-#### 29. Decision matrix · مصفوفة القرار
+#### 35. Decision matrix · مصفوفة القرار
 
 [`decision-matrix`](plugins/office/skills/decision-matrix/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/decision-matrix.zip)
 
@@ -494,7 +624,7 @@ Example: "I have three job offers. Compare them on pay, distance and growth."
 
 مثال: «عندي ثلاثة عروض عمل. قارنها حسب الراتب والمسافة وفرص التطور.»
 
-#### 30. CV and job match · مطابقة السيرة مع الوظيفة
+#### 36. CV and job match · مطابقة السيرة مع الوظيفة
 
 [`cv-job-match`](plugins/office/skills/cv-job-match/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/cv-job-match.zip)
 
@@ -506,7 +636,7 @@ Example: "Here is my CV and the ad. What is missing?"
 
 مثال: «هذه سيرتي وهذا الإعلان. ماذا ينقصني؟»
 
-#### 31. A/B test judge · حكم اختبار A/B
+#### 37. A/B test judge · حكم اختبار A/B
 
 [`ab-test-judge`](plugins/office/skills/ab-test-judge/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/ab-test-judge.zip)
 
@@ -525,7 +655,7 @@ Example: "A sold 120 of 2,400 visitors, B sold 156 of 2,380. Is there a winner?"
 
 All of them in Claude Code · كلها معًا: `/plugin install tested-table-tools@tested-agent-skills`
 
-#### 32. CSV and table doctor · طبيب الجداول
+#### 38. CSV and table doctor · طبيب الجداول
 
 [`csv-doctor`](plugins/tables/skills/csv-doctor/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/csv-doctor.zip)
 
@@ -537,7 +667,7 @@ Example: "The letters in this file look like ÐœÐ°. What is wrong with it?"
 
 مثال: «الحروف في هذا الملف تظهر رموزًا غريبة. ما مشكلته؟»
 
-#### 33. Table compare · مقارنة نسختين من جدول
+#### 39. Table compare · مقارنة نسختين من جدول
 
 [`csv-compare`](plugins/tables/skills/csv-compare/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/csv-compare.zip)
 
@@ -549,7 +679,7 @@ Example: "What changed between last month's price list and this one?"
 
 مثال: «ما الذي تغيّر بين قائمة أسعار الشهر الماضي وهذا الشهر؟»
 
-#### 34. List matcher · مطابقة قائمتين
+#### 40. List matcher · مطابقة قائمتين
 
 [`list-matcher`](plugins/tables/skills/list-matcher/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/list-matcher.zip)
 
@@ -561,7 +691,7 @@ Example: "Here is the list of members and here the bank statement. Who has not p
 
 مثال: «هذه قائمة الأعضاء وهذا كشف الحساب. من لم يدفع الاشتراك بعد؟»
 
-#### 35. Doc link check · فحص روابط المستندات
+#### 41. Doc link check · فحص روابط المستندات
 
 [`doc-link-check`](plugins/tables/skills/doc-link-check/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/doc-link-check.zip)
 
@@ -576,11 +706,11 @@ Example: "Check the links in my project's docs."
 </details>
 
 <details>
-<summary><b>Video and design · الفيديو والتصميم</b> (7)</summary>
+<summary><b>Video and design · الفيديو والتصميم</b> (8)</summary>
 
 All of them in Claude Code · كلها معًا: `/plugin install tested-video-design-tools@tested-agent-skills`
 
-#### 36. Subtitle fixer · مصلح ملفات الترجمة
+#### 42. Subtitle fixer · مصلح ملفات الترجمة
 
 [`subtitle-fixer`](plugins/video-design/skills/subtitle-fixer/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/subtitle-fixer.zip)
 
@@ -592,7 +722,7 @@ Example: "The subtitles are 1.5 seconds late. Fix them."
 
 مثال: «الترجمة متأخرة ثانية ونصف. أصلحها.»
 
-#### 37. Video size planner · تصغير حجم الفيديو
+#### 43. Video size planner · تصغير حجم الفيديو
 
 [`video-size-planner`](plugins/video-design/skills/video-size-planner/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/video-size-planner.zip)
 
@@ -604,7 +734,7 @@ Example: "Get this video under 25 MB."
 
 مثال: «أريد هذا الفيديو أقل من 25 ميغابايت.»
 
-#### 38. YouTube chapters · فصول يوتيوب
+#### 44. YouTube chapters · فصول يوتيوب
 
 [`youtube-chapters`](plugins/video-design/skills/youtube-chapters/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/youtube-chapters.zip)
 
@@ -616,7 +746,7 @@ Example: "Here are the subtitles. Suggest chapters for the description."
 
 مثال: «هذه ترجمة الفيديو. اقترح الفصول لوصفه.»
 
-#### 39. Print size check · فحص دقة الطباعة
+#### 45. Print size check · فحص دقة الطباعة
 
 [`print-size-check`](plugins/video-design/skills/print-size-check/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/print-size-check.zip)
 
@@ -628,7 +758,7 @@ Example: "Is this photo good enough to print at A4?"
 
 مثال: «هل تصلح هذه الصورة للطباعة بحجم A4؟»
 
-#### 40. Color contrast fixer · إصلاح تباين الألوان
+#### 46. Color contrast fixer · إصلاح تباين الألوان
 
 [`color-contrast-fixer`](plugins/video-design/skills/color-contrast-fixer/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/color-contrast-fixer.zip)
 
@@ -640,7 +770,7 @@ Example: "Is #8a8a8a text readable on white?"
 
 مثال: «هل يُقرأ النص الرمادي #8a8a8a على خلفية بيضاء؟»
 
-#### 41. Brand palette maker · لوحة ألوان العلامة
+#### 47. Brand palette maker · لوحة ألوان العلامة
 
 [`brand-palette-maker`](plugins/video-design/skills/brand-palette-maker/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/brand-palette-maker.zip)
 
@@ -652,7 +782,7 @@ Example: "My brand color is #0f766e. Build a palette for my app."
 
 مثال: «لون علامتي #0f766e. ابنِ لوحة ألوان للتطبيق.»
 
-#### 42. Page SEO check · فحص الصفحة لمحركات البحث
+#### 48. Page SEO check · فحص الصفحة لمحركات البحث
 
 [`page-seo-check`](plugins/video-design/skills/page-seo-check/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/page-seo-check.zip)
 
@@ -664,14 +794,26 @@ Example: "What is my page missing for search engines?"
 
 مثال: «ماذا ينقص صفحتي لمحركات البحث؟»
 
+#### 49. Page design check · فحص تصميم الصفحة
+
+[`page-design-check`](plugins/video-design/skills/page-design-check/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/page-design-check.zip)
+
+Reads the code of your page or app and names, with file and line, what shuts people out, such as a button the keyboard cannot reach, pale text or a field without a name; what is slow or jumps; and the marks of a template, such as the purple gradient and words that fit every product. It also points out what ends up on the wrong side in Arabic, Hebrew, Persian and Urdu.
+
+Example: "An AI designed this page. Can everybody use it, and does it look like all the others?"
+
+تقرأ شيفرة صفحتك أو تطبيقك وتحدد بالملف والسطر ما يمنع الناس من استعمالها، مثل زر لا تصل إليه لوحة المفاتيح ونص باهت وحقل بلا اسم، وما يجعلها بطيئة أو تقفز، وعلامات القالب الجاهز مثل التدرج البنفسجي والكلمات التي تصلح لكل منتج. وتنبه إلى ما ينقلب خطأ في العربية والعبرية والفارسية والأردية.
+
+مثال: «صممت هذه الصفحة بالذكاء الاصطناعي. هل يستطيع الجميع استعمالها، وهل تبدو مثل كل الصفحات؟»
+
 </details>
 
 <details>
-<summary><b>Developers · المبرمجون</b> (8)</summary>
+<summary><b>Developers · المبرمجون</b> (11)</summary>
 
 All of them in Claude Code · كلها معًا: `/plugin install tested-developer-tools@tested-agent-skills`
 
-#### 43. Env file check · فحص ملفات الإعدادات env
+#### 50. Env file check · فحص ملفات الإعدادات env
 
 [`env-file-check`](plugins/developers/skills/env-file-check/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/env-file-check.zip)
 
@@ -683,7 +825,7 @@ Example: "The app fails on another machine. Check the environment settings."
 
 مثال: «التطبيق لا يعمل على جهاز زميلي. افحص إعدادات البيئة.»
 
-#### 44. Cron explainer · شرح جدولة cron
+#### 51. Cron explainer · شرح جدولة cron
 
 [`cron-explainer`](plugins/developers/skills/cron-explainer/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/cron-explainer.zip)
 
@@ -695,7 +837,7 @@ Example: "When does `0 9 13 * 5` really run?"
 
 مثال: «متى يعمل هذا التعبير فعلًا: `0 9 13 * 5`؟»
 
-#### 45. Regex tester · اختبار التعابير النمطية
+#### 52. Regex tester · اختبار التعابير النمطية
 
 [`regex-tester`](plugins/developers/skills/regex-tester/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/regex-tester.zip)
 
@@ -707,7 +849,7 @@ Example: "Write a pattern for a month such as 2026-12 and test it."
 
 مثال: «اكتب نمطًا لشهر بصيغة 2026-12 واختبره.»
 
-#### 46. OpenAPI breaking changes · تغييرات تكسر واجهة API
+#### 53. OpenAPI breaking changes · تغييرات تكسر واجهة API
 
 [`openapi-breaking-changes`](plugins/developers/skills/openapi-breaking-changes/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/openapi-breaking-changes.zip)
 
@@ -719,7 +861,7 @@ Example: "Will this API change break the old mobile app?"
 
 مثال: «هل يكسر هذا التعديل تطبيق الهاتف القديم؟»
 
-#### 47. Migration risk check · مخاطر تعديل قاعدة البيانات
+#### 54. Migration risk check · مخاطر تعديل قاعدة البيانات
 
 [`migration-risk-check`](plugins/developers/skills/migration-risk-check/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/migration-risk-check.zip)
 
@@ -731,7 +873,7 @@ Example: "Check this migration before I deploy."
 
 مثال: «افحص هذا التعديل على قاعدة البيانات قبل النشر.»
 
-#### 48. Log summary · تلخيص ملفات السجل
+#### 55. Log summary · تلخيص ملفات السجل
 
 [`log-summary`](plugins/developers/skills/log-summary/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/log-summary.zip)
 
@@ -743,7 +885,7 @@ Example: "The server broke after 14:00. What is new in the log?"
 
 مثال: «تعطّل الخادم بعد الساعة 14:00. ما الجديد في السجل؟»
 
-#### 49. Hidden character scan · كاشف الأحرف المخفية
+#### 56. Hidden character scan · كاشف الأحرف المخفية
 
 [`hidden-character-scan`](plugins/developers/skills/hidden-character-scan/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/hidden-character-scan.zip)
 
@@ -755,7 +897,7 @@ Example: "Two strings look the same but do not match. Why?"
 
 مثال: «الكلمتان تبدوان متطابقتين والمقارنة تفشل. لماذا؟»
 
-#### 50. Flutter RTL check · فحص اتجاه الواجهة في Flutter
+#### 57. Flutter RTL check · فحص اتجاه الواجهة في Flutter
 
 [`flutter-rtl-check`](plugins/developers/skills/flutter-rtl-check/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/flutter-rtl-check.zip)
 
@@ -767,6 +909,42 @@ Example: "What in my app breaks when I add a right-to-left language?"
 
 مثال: «هل في تطبيقي أماكن تنكسر عند إضافة لغة تُكتب من اليمين؟»
 
+#### 58. Change check · فحص التعديل
+
+[`change-check`](plugins/developers/skills/change-check/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/change-check.zip)
+
+Reads a code change before it is committed or merged and names what it did quietly: a test that was deleted or loosened, an expected result changed to fit the program, a function that was removed although others still use it, an error that is swallowed, a secret key, a forgotten file. Above all for work that an AI did alone.
+
+Example: "Claude is done and all tests pass. What did it change without telling me?"
+
+تقرأ تعديل الشيفرة قبل حفظه أو دمجه وتقول ما فعله بصمت: اختبار حُذف أو خُفّف، ونتيجة متوقعة تغيّرت لتوافق البرنامج، ودالة أزيلت وما زال غيرها يستعملها، وخطأ يُبتلع دون خبر، ومفتاح سري، وملف منسي. مفيدة خصوصًا بعد عمل قام به الذكاء الاصطناعي وحده.
+
+مثال: «Claude أنهى العمل وكل الاختبارات تنجح. ماذا غيّر دون أن يخبرني؟»
+
+#### 59. Test strength check · قوة الاختبارات
+
+[`test-strength-check`](plugins/developers/skills/test-strength-check/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/test-strength-check.zip)
+
+Puts small bugs into a copy of your code, one after the other, and runs the tests to see whether they notice. Then it lists the bugs that got through, the case that is missing, and functions that no test calls. Your files are never changed. Tried with Python and JavaScript; it also reads Java, Go, Rust, PHP, C and others.
+
+Example: "My cart has 100% test coverage. Would the tests notice a wrong calculation?"
+
+تضع أخطاء صغيرة في نسخة من شيفرتك، واحدًا بعد آخر، وتشغّل الاختبارات لترى هل تلاحظها. ثم تعرض الأخطاء التي مرت والحالة التي تنقص في الاختبار، والدوال التي لا يستدعيها أي اختبار. ملفاتك لا تتغير. جُرّبت مع Python وJavaScript، وتقرأ أيضًا Java وGo وRust وPHP وC وغيرها.
+
+مثال: «اختبارات هذه السلة تغطي 100% من الشيفرة. هل تكتشف خطأ في الحساب فعلًا؟»
+
+#### 60. Bug shrinker · حصر الخطأ
+
+[`bug-shrinker`](plugins/developers/skills/bug-shrinker/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/bug-shrinker.zip)
+
+Runs your program many times and corners the bug by itself: how often it happens, the smallest file that still shows it and where that stood in the original, the first commit in git that caused it, and the test or setting that breaks another one. A wrong value among 2,000 rows takes about 30 runs. Works with every programming language.
+
+Example: "My program stops with this large file. Which part of it causes the error?"
+
+تشغّل برنامجك مرات كثيرة وتضيّق مكان الخطأ بنفسها: كم مرة يحدث، وأصغر ملف ما زال يُظهره، وأين كان ذلك في الملف الأصلي، وأول تعديل في git سبّبه، والاختبار أو الإعداد الذي يفسد غيره. قيمة خاطئة في جدول من 2,000 سطر تُعرف بنحو 30 تشغيلًا. تعمل مع كل لغات البرمجة.
+
+مثال: «برنامجي يتوقف مع هذا الملف الكبير. ما أصغر جزء منه يسبب الخطأ؟»
+
 </details>
 
 <details>
@@ -774,7 +952,7 @@ Example: "What in my app breaks when I add a right-to-left language?"
 
 All of them in Claude Code · كلها معًا: `/plugin install tested-arabic-tools@tested-agent-skills`
 
-#### 51. Amount in words · تفقيط المبالغ
+#### 61. Amount in words · تفقيط المبالغ
 
 [`amount-in-words`](plugins/arabic/skills/amount-in-words/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/amount-in-words.zip)
 
@@ -786,7 +964,7 @@ Example: "Write 1,250.500 Iraqi dinars in words."
 
 مثال: «اكتب مبلغ 1,250,000 دينار بالحروف.»
 
-#### 52. Hijri date converter · تحويل التاريخ الهجري
+#### 62. Hijri date converter · تحويل التاريخ الهجري
 
 [`hijri-date-converter`](plugins/arabic/skills/hijri-date-converter/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/hijri-date-converter.zip)
 
@@ -798,7 +976,7 @@ Example: "When does Ramadan 1448 begin?"
 
 مثال: «متى أول رمضان 1448؟»
 
-#### 53. Arabic text cleaner · تنظيف النص العربي
+#### 63. Arabic text cleaner · تنظيف النص العربي
 
 [`arabic-text-cleaner`](plugins/arabic/skills/arabic-text-cleaner/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/arabic-text-cleaner.zip)
 
@@ -810,7 +988,7 @@ Example: "Clean up this text I copied from a PDF."
 
 مثال: «نظّف هذا النص المنسوخ من ملف PDF.»
 
-#### 54. Arabic plural check · فحص الجمع في الترجمة
+#### 64. Arabic plural check · فحص الجمع في الترجمة
 
 [`arabic-plural-check`](plugins/arabic/skills/arabic-plural-check/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/arabic-plural-check.zip)
 
@@ -822,7 +1000,7 @@ Example: "Review the plurals in my app's Arabic file."
 
 مثال: «راجع صيغ الجمع في ملف الترجمة العربية لتطبيقي.»
 
-#### 55. Arabic search · البحث العربي الذي لا يفوّت
+#### 65. Arabic search · البحث العربي الذي لا يفوّت
 
 [`arabic-search-fold`](plugins/arabic/skills/arabic-search-fold/SKILL.md) · [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/arabic-search-fold.zip)
 
@@ -857,9 +1035,9 @@ The tests run the programs on normal, missing, empty and damaged files. Where a 
 | calendar-file-maker | icalendar | 1,153 appointments in 8 time zones | 0 |
 | Excel files · ملفات Excel | openpyxl | 23,040 cells, read and written | 0 |
 
-For the 50 general skills the ways of writing of the whole world were tried too:
+The ways in which the whole world writes amounts, dates, names and texts were tried too:
 
-وللمهارات العامة الخمسين جُرّبت طرق الكتابة في العالم كله أيضًا:
+وجُرّبت أيضًا طرق كتابة المبالغ والتواريخ والأسماء والنصوص في العالم كله:
 
 | What · ماذا | Tried on · جُرّب على | Result · النتيجة |
 |---|---|---|
@@ -869,7 +1047,7 @@ For the 50 general skills the ways of writing of the whole world were tried too:
 | Old text encodings · ترميزات النص القديمة | 42 pairs of language and encoding | 95% recognized with 12 names in the file; you see the other readings |
 | Codes for payments · رموز الدفع | published examples from Brazil, China, Czechia, Serbia, Slovakia, Switzerland, Thailand and the euro area | all read correctly |
 
-`python -m pytest` · `python tests/compare_with_libraries.py` · `python tests/check_countries.py`
+`python -m pytest` · `python tests/compare_with_libraries.py` · `python tests/check_countries.py` · `python tests/check_public_projects.py`
 
 A program can still have a mistake, and an AI can still use it in the wrong way. Look at the result yourself before you send money, sign something or delete files. If you find a mistake, miss a skill, or something does not work in your language or country, please [open an issue](https://github.com/zaied11/tested-agent-skills/issues/new).
 
