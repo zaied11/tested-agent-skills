@@ -1,0 +1,24 @@
+{
+  "name": "second-look",
+  "displayName": "Second Look",
+  "version": "1.0.0",
+  "description": "Ten second looks at work that an AI has done: sources, plans, code changes, tests, bugs, web pages, notes for agents, skills and risky commands. Written steps, exact tables and worked examples as plain text.",
+  "author": {
+    "name": "zaied11",
+    "url": "https://github.com/zaied11"
+  },
+  "homepage": "https://github.com/zaied11/tested-agent-skills/tree/main/directory/checks",
+  "repository": "https://github.com/zaied11/tested-agent-skills",
+  "documentationUrl": "https://github.com/zaied11/tested-agent-skills/blob/main/directory/checks/README.md",
+  "supportUrl": "https://github.com/zaied11/tested-agent-skills/issues",
+  "privacyPolicyUrl": "https://github.com/zaied11/tested-agent-skills/blob/main/directory/checks/PRIVACY.md",
+  "license": "MIT",
+  "keywords": [
+    "fact-check",
+    "code-review",
+    "testing",
+    "debugging",
+    "accessibility",
+    "planning"
+  ]
+}

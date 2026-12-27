@@ -1,54 +1,38 @@
 ---
 name: arabic-search-fold
-description: "Adds a small function that makes Arabic search ignore hamza, ة/ه, ى/ي, vowel marks and digit style, in TypeScript or Python. Use when searching for احمد does not find أحمد."
+description: "Makes Arabic search in an app ignore hamza, ة/ه, ى/ي, vowel marks and digit style, with one exact table of letters and pairs to test it. Use when searching for احمد does not find أحمد."
 ---
 
 # Arabic search fold
 
-People type احمد, the database holds أحمد, and the search finds nothing. The `fold` function gives both the same spelling
-before they are compared.
+People type احمد, the database holds أحمد, and the search finds nothing. The table on this page gives both the same spelling
+before they are compared. This is called folding.
 
 ## Steps
 
 1. Look at how the project searches now, and show the problem with the user's own words.
-2. Add the function below in the language of the project.
-3. Fold both sides of the comparison, the query and the stored text.
+2. Write one small function in the language of the project that changes a text exactly as the table says, from the first line to the last.
+3. Fold both sides of the comparison, the words of the search and the stored text.
 4. For a database, store the folded name in its own column when a record is saved, and search that column.
 5. Always display the original text.
 6. Add a test with the pairs at the end of this page. Both words of a pair must give the same result.
 
-For another language write the same function and use the same pairs.
+## The table
 
-## TypeScript or JavaScript
+| In the text | Becomes |
+|---|---|
+| أ إ آ ٱ | ا |
+| ى ئ | ي |
+| ؤ | و |
+| ة | ه |
+| ٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩ | 0 1 2 3 4 5 6 7 8 9 |
+| ء standing alone, U+0621 | nothing |
+| the stretching line ـ, U+0640 | nothing |
+| vowel marks, U+064B to U+065F and U+0670 | nothing |
+| A to Z | a to z |
+| several spaces, tabs or line ends in a row | one space, and none at the beginning and the end |
 
-```ts
-const FROM = 'أإآٱىئؤة٠١٢٣٤٥٦٧٨٩';
-const TO = 'ااااييوه0123456789';
-
-/** One spelling for Arabic words. For matching only; always show people the original text. */
-export function fold(text: string): string {
-  return text
-    .replace(/[\u0621\u0640\u064B-\u065F\u0670]/g, '') // lone hamza, tatweel, vowel marks
-    .replace(/[أإآٱىئؤة٠-٩]/g, (c) => TO[FROM.indexOf(c)])
-    .toLowerCase()
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-```
-
-## Python
-
-```python
-import re
-
-_MAP = str.maketrans("أإآٱىئؤة٠١٢٣٤٥٦٧٨٩", "ااااييوه0123456789")
-_DROP = re.compile("[\u0621\u0640\u064B-\u065F\u0670]")  # lone hamza, tatweel, vowel marks
-
-
-def fold(text: str) -> str:
-    """One spelling for Arabic words. For matching only; always show people the original text."""
-    return " ".join(_DROP.sub("", text).translate(_MAP).lower().split())
-```
+Every other sign stays as it is.
 
 ## Pairs for the test
 

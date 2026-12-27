@@ -110,9 +110,15 @@ Take only what you will use, then ask in your own words, in any language.
 
 خذ ما ستستعمله فقط، ثم اطلب بكلماتك العادية وبأي لغة.
 
-**Without programs:** [Country by Country](directory/world/README.md) is seven more skills that are only text: time zones, numbers and dates, recipe measures, paper and photo sizes, bank details, QR codes and subtitle lengths, with tables for every country. They also work where Claude cannot run a program. [ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/country-by-country.zip) · `/plugin install country-by-country@tested-agent-skills`
+**Without programs:** 17 more skills are only text. They also work where Claude cannot run a program.
 
-**بلا برامج:** إضافة [Country by Country](directory/world/README.md) سبع مهارات أخرى كلها نصوص: التوقيت، والأرقام والتواريخ، ومقادير الوصفات، ومقاسات الورق والصور، والبيانات البنكية، ورموز QR، وأطوال ترجمة الأفلام، مع جداول لكل البلدان. تعمل أيضًا حيث لا يستطيع Claude تشغيل برنامج. [ZIP تنزيل](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/country-by-country.zip)
+- [Country by Country](directory/world/README.md): time zones, numbers and dates, recipe measures, paper and photo sizes, bank details, QR codes and subtitle lengths, with tables for every country. [ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/country-by-country.zip) · `/plugin install country-by-country@tested-agent-skills`
+- [Second Look](directory/checks/README.md): ten checks for work that an AI has done: sources, plans, code changes, tests, bugs, web pages, notes, skills and risky commands. [ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/second-look.zip) · `/plugin install second-look@tested-agent-skills`
+
+**بلا برامج:** 17 مهارة أخرى كلها نصوص، وتعمل أيضًا حيث لا يستطيع Claude تشغيل برنامج.
+
+- إضافة [Country by Country](directory/world/README.md): التوقيت، والأرقام والتواريخ، ومقادير الوصفات، ومقاسات الورق والصور، والبيانات البنكية، ورموز QR، وأطوال ترجمة الأفلام، مع جداول لكل البلدان.
+- إضافة [Second Look](directory/checks/README.md): عشر نظرات ثانية على عمل أنجزه الذكاء الاصطناعي: المصادر، والخطط، وتعديلات الكود، والاختبارات، والأخطاء، وصفحات الويب، والملاحظات، والمهارات، والأوامر الخطرة.
 
 ## Next to the skills everybody installs · إلى جانب المهارات الأكثر تثبيتًا
 

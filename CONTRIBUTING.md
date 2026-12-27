@@ -20,10 +20,12 @@ python -m pip install pytest babel==2.19.0 tzdata==2026.6 jdatetime openpyxl
 python -m pytest
 python make_zips.py
 python make_world_tables.py
+python make_check_tables.py
 ```
 
 Every skill has to work alone, so `make_zips.py` copies what a program needs from `shared/` beside it and rebuilds the downloads. Change `shared/`, never the
-copies, and run it after every change. `make_world_tables.py` writes the tables of the text edition in `directory/world`. What you send is published under the
+copies, and run it after every change. `make_world_tables.py` and `make_check_tables.py` write the
+tables of the text editions in `directory/world` and `directory/checks`. What you send is published under the
 [MIT license](LICENSE).
 
 ## بالعربية

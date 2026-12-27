@@ -36,10 +36,11 @@ def contents(folder):
 
 
 def packages():
-    """{name of the ZIP: {name inside: file}}: every skill, and the text edition for every country as one plugin."""
+    """{name of the ZIP: {name inside: file}}: every skill, and the two text editions that are not only for Arabic, each as one plugin."""
     out = {p.name: contents(p) for p in sorted(ROOT.glob("plugins/*/skills/*")) if p.is_dir()}
-    world = contents(ROOT / "directory" / "world")
-    return {**out, "country-by-country": {k.replace("world/", "country-by-country/", 1): v for k, v in world.items()}}
+    for folder, name in (("world", "country-by-country"), ("checks", "second-look")):
+        out[name] = {k.replace(f"{folder}/", f"{name}/", 1): v for k, v in contents(ROOT / "directory" / folder).items()}
+    return out
 
 
 if __name__ == "__main__":

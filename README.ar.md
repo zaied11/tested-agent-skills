@@ -41,9 +41,12 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 - «وجدت رمز QR على عداد الموقف. ماذا فيه قبل أن أدفع؟»
 - «اكتب مبلغ 1,250,000 دينار بالحروف.»
 
-**بلا برامج:** إضافة [Country by Country](directory/world/README.md) سبع مهارات أخرى كلها نصوص: التوقيت، والأرقام والتواريخ، ومقادير
-الوصفات، ومقاسات الورق والصور، والبيانات البنكية، ورموز QR، وأطوال ترجمة الأفلام، مع جداول لكل البلدان. تعمل أيضًا حيث لا
-يستطيع Claude تشغيل برنامج. [نزّل ملف ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/country-by-country.zip) وارفعه بالطريقة نفسها.
+**بلا برامج:** 17 مهارة أخرى كلها نصوص، وتعمل أيضًا حيث لا يستطيع Claude تشغيل برنامج. نزّل ملف ZIP وارفعه بالطريقة نفسها.
+
+- إضافة [Country by Country](directory/world/README.md): التوقيت، والأرقام والتواريخ، ومقادير الوصفات، ومقاسات الورق والصور، والبيانات البنكية،
+  ورموز QR، وأطوال ترجمة الأفلام، مع جداول لكل البلدان. [ملف ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/country-by-country.zip)
+- إضافة [Second Look](directory/checks/README.md): عشر نظرات ثانية على عمل أنجزه الذكاء الاصطناعي: المصادر، والخطط، وتعديلات الكود، والاختبارات،
+  والأخطاء، وصفحات الويب، والملاحظات، والمهارات، والأوامر الخطرة. [ملف ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/second-look.zip)
 
 ## إلى جانب المهارات الأكثر تثبيتًا
 

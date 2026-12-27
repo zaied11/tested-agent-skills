@@ -538,7 +538,8 @@ class Guard:
         text = " ".join(low)
         dry = on(options, "--dry-run") or "--dry-run" in text
         if name in ("terraform", "tofu", "terragrunt", "pulumi", "cdk", "sst"):
-            if "destroy" in low or "-destroy" in low or name == "sst" and "remove" in low:
+            only_looks = next((a for a in low if not a.startswith("-")), "") == "plan" or "--preview-only" in low
+            if not only_looks and ("destroy" in low or "-destroy" in low or name == "sst" and "remove" in low):
                 self.say(DENY, c, "deletes the running servers and databases it manages", "plan -destroy shows the list")
             elif any(a in ("-auto-approve", "--auto-approve", "--yes", "-y", "--skip-preview") for a in low) and re.search(r"\b(apply|up|deploy)\b", text):
                 self.say(ASK, c, "changes running servers without showing the plan", "read the plan first")

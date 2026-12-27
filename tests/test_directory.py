@@ -3,9 +3,13 @@ import importlib.util
 import json
 import random
 import re
+import shutil
+import subprocess
 from bisect import bisect_right
 from datetime import date, timedelta
 from decimal import Decimal
+
+import pytest
 
 from conftest import ROOT, SKILLS
 
@@ -171,14 +175,50 @@ def test_plural_pattern():
     assert list(cases) == [r[0] for r in rows(PAGES["arabic-plural-check"])] and m.problem("files", variable, cases) is None
 
 
-def test_search_function():
-    page = PAGES["arabic-search-fold"]
-    blocks = dict(re.findall(r"^```(ts|python)\n(.*?)^```$", page, re.S | re.M))
-    assert blocks["ts"] == (SKILLS["arabic-search-fold"] / "assets" / "arabicFold.ts").read_text(encoding="utf-8")
-    ours, fold = {}, program("arabic-search-fold", "arabic_fold").fold
-    exec(blocks["python"], ours)
-    pairs = rows(page)
-    assert len(pairs) == 6 and all(ours["fold"](a) == ours["fold"](b) == fold(a) and a != b for a, b in pairs)
+def test_search_table():
+    """Whoever changes a text line by line as the table says gets what the program gives."""
+    page, fold = PAGES["arabic-search-fold"], program("arabic-search-fold", "arabic_fold").fold
+    change = {}
+    for left, right in rows(section(page, "The table")):
+        codes = [int(x, 16) for x in re.findall(r"U\+([0-9A-F]{4})", left)]
+        if " to U+" in left:
+            codes += range(codes[0], codes[1] + 1)
+        if codes:
+            assert right == "nothing"
+            change.update(dict.fromkeys(codes, None))
+        elif re.search(r"[\u0600-\u06FF]", left):
+            old, new = left.split(), right.split()
+            change.update({ord(x): new[i] if len(new) > 1 else right for i, x in enumerate(old)})
+        elif left == "A to Z":
+            change.update({x: chr(x + 32) for x in range(65, 91)})
+        else:
+            assert left.startswith("several spaces") and right.startswith("one space, and none at the beginning")
+    ours = lambda text: re.sub(r"[ \t\n]+", " ", text.translate(change)).strip(" ")
+    pairs = rows(section(page, "Pairs for the test"))
+    assert len(pairs) == 6 and all(ours(a) == ours(b) == fold(a) and a != b for a, b in pairs)
+    r = random.Random(9)
+    signs = [chr(x) for x in range(0x600, 0x700) if chr(x).isprintable()] + list("  \t\nAbZ09.,-")
+    for _ in range(5000):
+        text = "".join(r.choice(signs) for _ in range(r.randint(1, 25)))
+        assert ours(text) == fold(text), text
+
+
+def test_nothing_starts_or_fetches_a_program():
+    """What the directory refuses from people it has not verified, also when it stands in a text."""
+    fetches = r"!`|\b(npm|pnpm|yarn|pip3?|pipx|brew|apt(-get)?|cargo|gem|uv) (install|add|i)\b|\b(npx|bunx|uvx|wget|curl)\b|\$\{?[A-Z_]{3,}|process\.env|os\.environ|PRIVATE KEY|<script|eval\("
+    for f in (ROOT / "directory").rglob("*.md"):
+        found = re.search(fetches, f.read_text(encoding="utf-8"))
+        assert not found, f"{f}: {found[0]}"
+        assert f.name not in ("CLAUDE.md", "CLAUDE.local.md", "AGENTS.md") and ".claude" not in f.parts, f
+
+
+def test_a_scanner_sees_only_text():
+    """The directory looks at the first signs of a file, not at its name: a page that begins like a program is refused."""
+    if not shutil.which("file"):
+        pytest.skip("the program file is not here")
+    for f in (p for p in (ROOT / "directory").rglob("*") if p.is_file()):
+        kind = subprocess.run(["file", "--brief", "--mime-type", str(f)], capture_output=True, text=True).stdout.strip()
+        assert kind == {".png": "image/png", ".json": "application/json"}.get(f.suffix, "text/plain"), f"{f}: {kind}"
 
 
 def test_readme():

@@ -3,7 +3,7 @@
   "owner": {
     "name": "zaied11"
   },
-  "description": "65 free skills, each with a small tested program, and a text edition for every country.",
+  "description": "65 free skills, each with a small tested program, and two text editions with 17 more skills.",
   "plugins": [
     {
       "name": "tested-agent-tools",
@@ -54,6 +54,11 @@
       "name": "country-by-country",
       "source": "./directory/world",
       "description": "What changes from one country to the next: time zones, numbers and dates, recipe measures, paper and photo sizes, bank details, QR payment codes and subtitles. Tables and worked examples as plain text."
+    },
+    {
+      "name": "second-look",
+      "source": "./directory/checks",
+      "description": "Ten second looks at work that an AI has done: sources, plans, code changes, tests, bugs, web pages, notes for agents, skills and risky commands. Written steps, exact tables and worked examples as plain text."
     }
   ]
 }

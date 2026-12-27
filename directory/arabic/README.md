@@ -31,7 +31,8 @@ and checked examples, so that it looks things up instead of writing them from me
 ## Privacy
 
 The plugin is text: instructions, tables and examples. It runs nothing, stores nothing and sends nothing, and Claude reads
-only what you give it for the task. The search skill shows a short function for you to put in your own project.
+only what you give it for the task. For the search skill, Claude
+writes one small function into your own project from a table of letters, when you ask for it.
 [Privacy policy](https://github.com/zaied11/tested-agent-skills/blob/main/directory/arabic/PRIVACY.md), also in Arabic.
 
 ## Good to know
@@ -43,8 +44,8 @@ only what you give it for the task. The search skill shows a short function for 
 
 Tested by the author. The tables and examples are written by programs that have tests of their own. One more test follows
 the written rules, reading the words from these pages, and compares the results: the same text for more than 50,000
-amounts, and the same date for every day from December 1945 to November 2077. Everything is in the
-[repository](https://github.com/zaied11/tested-agent-skills).
+amounts, the same date for every day from December 1945 to November 2077, and the same search form for thousands of words.
+Everything is in the [repository](https://github.com/zaied11/tested-agent-skills).
 
 Something is wrong? [Open an issue](https://github.com/zaied11/tested-agent-skills/issues/new) and leave out private data. To report a
 security problem, write only that you found one, and you will get a private way to send the details.
