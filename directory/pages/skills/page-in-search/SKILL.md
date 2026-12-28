@@ -60,9 +60,9 @@ A bakery with a page in Spanish and in English:
 | `link rel="alternate" hreflang="x-default"` | `https://elhorno.example/` |
 | `meta property="og:title"` | Pan de masa madre en Valencia |
 | `meta property="og:description"` | Horneado cada mañana en Ruzafa. Encarga hoy, recoge mañana. |
-| `meta property="og:image"` | `https://elhorno.example/pan-1200x630.jpg` |
+| `meta property="og:image"` | `https://elhorno.example/preview/pan` |
 
-The user gets it as HTML in this order: in the `meta` lines the text goes into `content`, in the `link` lines the address goes into `href`.
+The address in `og:image` leads to a picture of 1200 × 630 pixels. The user gets it as HTML in this order: in the `meta` lines the text goes into `content`, in the `link` lines the address goes into `href`.
 
 The title has 49 letters and the description 130. The English page gets the same three `hreflang` lines, `lang="en"` and its own canonical address.
 

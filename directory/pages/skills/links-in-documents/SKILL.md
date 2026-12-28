@@ -18,11 +18,12 @@ A link inside a project breaks without a sound: a heading gets a new name, a fil
 
 ## Paths
 
-- They start at the file in which the link stands: from `docs/setup.md` the picture `img/a.png` is `docs/img/a.png`, and the file above is `../README.md`.
+- They start at the file in which the link stands: from `docs/setup.md` the link `more/tips.md` is `docs/more/tips.md`, and the file above is `../README.md`.
 - A `/` at the beginning means the top folder of the repository on GitHub.
 - **Capitals count.** `Setup.md` and `setup.md` are the same on Windows and on a Mac and two different files on GitHub.
 - A space in a name is written `%20`, or the whole target stands in angle brackets: `[Plan](<my plan.md>)`.
 - Nothing after a `?` belongs to the name of a file.
+- A picture in a page is a link too and follows the same rules.
 
 ## Anchors on GitHub
 
@@ -53,14 +54,14 @@ heading.
 
 ## Example
 
-Files: `README.md`, `docs/Setup.md`, `docs/faq.md`, `img/logo.png`. In `docs/Setup.md` stand the headings `# Setup`, `## First steps` and `## What you need`.
+Files: `README.md`, `docs/Setup.md`, `docs/faq.md`. In `docs/Setup.md` stand the headings `# Setup`, `## First steps` and `## What you need`.
 
 | In README.md | Verdict |
 |---|---|
 | `[Setup](docs/setup.md)` | wrong capital: `docs/Setup.md` |
 | `[Needs](docs/Setup.md#what-do-you-need)` | the heading is "What you need": `docs/Setup.md#what-you-need` |
 | `[FAQ](docs/faq.md)` | right |
-| `![Logo](/img/logo.png)` | right on GitHub, but the picture stays empty in a preview on the own computer; `img/logo.png` works in both |
+| `[Help](/docs/faq.md)` | right on GitHub, but a preview on the own computer may not find it; `docs/faq.md` works in both |
 | `[Site](https://example.com)` | please click |
 
 ## Limits

@@ -27,22 +27,22 @@ The name says little: "report final (2)" can be the newest version or a useless 
 | the same picture in another size or as another kind, such as HEIC and JPG | no: the larger one holds more | look at both |
 | the same name in two folders | maybe | size first, then the check number |
 
-The check number is a long number that is made from the whole content. The user gets it on Windows with `certutil -hashfile "name.jpg" SHA256`, on a Mac or
-Linux with `shasum -a 256 "name.jpg"`. Two files with the same number are the same, whatever they are called.
+The check number is a long number that is made from the whole content. The user gets it on Windows with `certutil -hashfile "name.pdf" SHA256`, on a Mac or
+Linux with `shasum -a 256 "name.pdf"`. Two files with the same number are the same, whatever they are called.
 
 ## Example
 
 | Name | Folder | Size | Date |
 |---|---|---|---|
-| IMG_2041.jpg | Photos/2026 | 3,812,455 | 2026-07-04 |
-| IMG_2041 (1).jpg | Downloads | 3,812,455 | 2026-09-12 |
-| IMG_2041_small.jpg | Downloads | 214,300 | 2026-09-12 |
+| Offer 2041.pdf | Customers/2026 | 3,812,455 | 2026-07-04 |
+| Offer 2041 (1).pdf | Downloads | 3,812,455 | 2026-09-12 |
+| Offer 2041 small.pdf | Downloads | 214,300 | 2026-09-12 |
 | contract final.docx | Desktop | 48,120 | 2026-10-02 |
 | contract final (1).docx | Desktop | 48,744 | 2026-10-05 |
 
-- `IMG_2041.jpg` and `IMG_2041 (1).jpg` have the same size: probably a copy. Compare the check numbers. If they are equal, the one in Photos stays, and 3.8 MB
+- `Offer 2041.pdf` and `Offer 2041 (1).pdf` have the same size: probably a copy. Compare the check numbers. If they are equal, the one in Customers stays, and 3.8 MB
   are free.
-- `IMG_2041_small.jpg` is another file: the same picture, but smaller. It can go if nobody needs it for a web page.
+- `Offer 2041 small.pdf` is another file: the same offer, saved smaller. It can go if nobody needs the small one to send by mail.
 - The two contracts have other sizes: these are two versions. Open both. The one of 5 October is newer, but that does not say which one was signed.
 
 ## Limits

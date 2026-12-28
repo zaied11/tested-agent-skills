@@ -781,7 +781,7 @@ def test_links_in_documents(run):
     for heading, anchor in anchors:
         assert m.anchors(marked(heading)[0]) == {marked(anchor)[0][1:]}, heading
     assert m.anchors("## Example\n\n## Example\n\n## Example\n") == {"example", "example-1", "example-2"}
-    files = {"docs/Setup.md": "# Setup\n\n## First steps\n\n## What you need\n", "docs/faq.md": "# FAQ\n", "img/logo.png": "x", "README.md": "\n\n".join(marked(r[0])[0] for r in found) + "\n"}
+    files = {"docs/Setup.md": "# Setup\n\n## First steps\n\n## What you need\n", "docs/faq.md": "# FAQ\n", "README.md": "\n\n".join(marked(r[0])[0] for r in found) + "\n"}
     out = run("doc-link-check/check_links.py", ".", files=files, ok=1)[1]
     assert "docs/setup.md: the name on disk is written Setup.md" in out and "did you mean #what-you-need?" in out and "2 broken; 1 web links" in out
     fixed = files["README.md"].replace("docs/setup.md", "docs/Setup.md").replace("#what-do-you-need", "#what-you-need")

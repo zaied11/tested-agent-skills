@@ -34,7 +34,7 @@ words and replace them with "start" and "end". Languages that read from left to 
 | `Positioned(left: 8)` | `PositionedDirectional(start: 8)` |
 | `BorderRadius.only(topLeft: r)` | `BorderRadiusDirectional.only(topStart: r)` |
 | `Border(left: side)` | `BorderDirectional(start: side)` |
-| `Image.asset('arrow.png')` that points somewhere | add `matchTextDirection: true` |
+| an `Image.asset` of an arrow that points somewhere | add `matchTextDirection: true` |
 | `Offset(20, 0)` in a movement | turn the sign when `Directionality.of(context)` is `TextDirection.rtl` |
 | a sideways swipe where `velocity > 0` means "back" | the opposite in these languages |
 | `Text(phone)` | `Text(phone, textDirection: TextDirection.ltr)` |

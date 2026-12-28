@@ -20,7 +20,7 @@ One color is a logo. A page needs about ten: for buttons, for the text on them, 
    - a very light brand color, such as yellow: a button in the brand color with dark text is fine as well. Take step 950 for the text.
 5. Give the user a small table with the roles, and the code if it is wanted: CSS variables, Flutter or JSON.
 6. Grays: take a real gray or one with a touch of the hue. Text in pure black is hard on the eyes; `#1f2328` is enough.
-7. Keep red, amber and green for error, warning and success. If the brand itself is red, errors need an icon and a word as well.
+7. Keep red, amber and green for error, warning and success. If the brand itself is red, errors need a symbol and a word as well.
 
 A quiet brand color, such as an old pink, looks wrong beside these vivid steps. Then mix each step with a third of gray of the same lightness, and work out the
 contrast again.
