@@ -110,7 +110,7 @@ Take only what you will use, then ask in your own words, in any language.
 
 خذ ما ستستعمله فقط، ثم اطلب بكلماتك العادية وبأي لغة.
 
-**Without programs:** every skill also has an edition that is only text: tables, written steps and worked examples. 57 pages in seven plugins, four [beside them](more-pages/README.md), and five more pages [for Arabic](directory/arabic/README.md). They work where Claude cannot run a program. [Which page belongs to which program](directory/README.md)
+**Without programs:** every skill also has an edition that is only text: tables, written steps and worked examples. 56 pages in seven plugins, five [beside them](more-pages/README.md), and five more pages [for Arabic](directory/arabic/README.md). They work where Claude cannot run a program. [Which page belongs to which program](directory/README.md)
 
 - [Country by Country](directory/world/README.md), 6 pages: time zones, numbers and dates, recipe measures, paper and photo sizes, bank details and subtitle lengths, with tables for every country. [ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/country-by-country.zip) · `/plugin install country-by-country@tested-agent-skills`
 - [Second Look](directory/checks/README.md), 7 pages: checks for work that an AI has done: sources, plans, code changes, tests, bugs, web pages and skills. [ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/second-look.zip) · `/plugin install second-look@tested-agent-skills`
@@ -120,10 +120,10 @@ Take only what you will use, then ask in your own words, in any language.
 - [Desk Lamp](directory/desk/README.md), 11 pages: working hours and days, choices, split tests, CV, references, flash cards, quizzes, study plans, vocabulary and sample sizes. [ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/desk-lamp.zip) · `/plugin install desk-lamp@tested-agent-skills`
 - [Tidy Pages](directory/pages/README.md), 9 pages: comparing lists, broken tables, names, links, colors, search previews, video sizes and chapters. [ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/tidy-pages.zip) · `/plugin install tidy-pages@tested-agent-skills`
 
-**بلا برامج:** لكل مهارة نسخة أخرى كلها نص: جداول وخطوات مكتوبة وأمثلة محلولة. 57 صفحة في سبع إضافات، وأربع [بجانبها](more-pages/README.md)، وخمس صفحات أخرى [للعربية](directory/arabic/README.md). وتعمل أيضًا حيث لا يستطيع Claude تشغيل برنامج. [أي صفحة تقابل أي برنامج](directory/README.md)
+**بلا برامج:** لكل مهارة نسخة أخرى كلها نص: جداول وخطوات مكتوبة وأمثلة محلولة. 56 صفحة في سبع إضافات، وخمس [بجانبها](more-pages/README.md)، وخمس صفحات أخرى [للعربية](directory/arabic/README.md). وتعمل أيضًا حيث لا يستطيع Claude تشغيل برنامج. [أي صفحة تقابل أي برنامج](directory/README.md)
 
 - إضافة [Country by Country](directory/world/README.md): التوقيت، والأرقام والتواريخ، ومقادير الوصفات، ومقاسات الورق والصور، والبيانات البنكية، وأطوال ترجمة الأفلام، مع جداول لكل البلدان.
-- إضافة [Second Look](directory/checks/README.md): سبع نظرات ثانية على عمل أنجزه الذكاء الاصطناعي: المصادر، والخطط، وتعديلات الكود، والاختبارات، والأخطاء، وصفحات الويب، والمهارات.
+- إضافة [Second Look](directory/checks/README.md): ست نظرات ثانية على عمل أنجزه الذكاء الاصطناعي: المصادر، والخطط، وتعديلات الكود، والاختبارات، والأخطاء، وصفحات الويب.
 - إضافة [Calm Deploys](directory/deploy/README.md): قبل نشر البرنامج: جدولة cron، وملفات .env، وتعديلات قاعدة البيانات، وتغييرات الواجهة البرمجية، والسجلات، وأنماط البحث، والحروف الخفية، وFlutter بالعربية.
 - إضافة [Shop Counter](directory/shop/README.md): للمحل الصغير: نقطة التعادل، والفواتير بـ35 لغة، وفحص الفواتير، والأسعار، والمخزون، والمناوبات، وطول الرسائل القصيرة، والرسائل الجماعية.
 - إضافة [Home Ledger](directory/home/README.md): للبيت: المصاريف، والاشتراكات المنسية، والتكاليف المشتركة، والقروض، وملفات التقويم، وما تكشفه الصور، والبيانات الخاصة، والملفات المكررة.

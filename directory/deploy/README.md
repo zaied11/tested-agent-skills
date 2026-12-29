@@ -42,13 +42,7 @@ It works in the language you write in:
 
 ## Install
 
-- In Claude on the web: [ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/calm-deploys.zip), then
-  [claude.ai/plugins](https://claude.ai/plugins), Add, Upload plugin.
-- In Claude Code:
-
-```
-/plugin install calm-deploys --marketplace zaied11/tested-agent-skills
-```
+In Claude, look for Calm Deploys in the plugin directory and add it.
 
 ## Privacy
 

@@ -22,13 +22,12 @@ The name says little: "report final (2)" can be the newest version or a useless 
 | Two files have | Same content? | Proof |
 |---|---|---|
 | another size | no | none needed |
-| the same size and the same kind | maybe | the check number below |
-| the same check number | yes | done |
+| the same size and the same kind | very probably | open both and compare them |
 | the same picture in another size or as another kind, such as HEIC and JPG | no: the larger one holds more | look at both |
-| the same name in two folders | maybe | size first, then the check number |
+| the same name in two folders | maybe | size first, then open both |
 
-The check number is a long number that is made from the whole content. The user gets it on Windows with `certutil -hashfile "name.pdf" SHA256`, on a Mac or
-Linux with `shasum -a 256 "name.pdf"`. Two files with the same number are the same, whatever they are called.
+Equal size is a strong sign and not a proof: two forms that differ in one digit can have the same size. Open both side by side and look at the places that
+change: date, number, amount, name. That is why a copy is first set aside and deleted only weeks later.
 
 ## Example
 
@@ -40,7 +39,7 @@ Linux with `shasum -a 256 "name.pdf"`. Two files with the same number are the sa
 | contract final.docx | Desktop | 48,120 | 2026-10-02 |
 | contract final (1).docx | Desktop | 48,744 | 2026-10-05 |
 
-- `Offer 2041.pdf` and `Offer 2041 (1).pdf` have the same size: probably a copy. Compare the check numbers. If they are equal, the one in Customers stays, and 3.8 MB
+- `Offer 2041.pdf` and `Offer 2041 (1).pdf` have the same size: very probably a copy. Open both. If they show the same, the one in Customers stays, and 3.8 MB
   are free.
 - `Offer 2041 small.pdf` is another file: the same offer, saved smaller. It can go if nobody needs the small one to send by mail.
 - The two contracts have other sizes: these are two versions. Open both. The one of 5 October is newer, but that does not say which one was signed.

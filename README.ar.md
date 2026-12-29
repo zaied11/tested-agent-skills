@@ -41,11 +41,11 @@ npx skills add zaied11/tested-agent-skills --skill loan-planner
 - «وجدت رمز QR على عداد الموقف. ماذا فيه قبل أن أدفع؟»
 - «اكتب مبلغ 1,250,000 دينار بالحروف.»
 
-**بلا برامج:** لكل مهارة نسخة أخرى كلها نص: جداول وخطوات مكتوبة وأمثلة محلولة. 61 صفحة في سبع إضافات، وخمس صفحات أخرى
+**بلا برامج:** لكل مهارة نسخة أخرى كلها نص: جداول وخطوات مكتوبة وأمثلة محلولة. 56 صفحة في سبع إضافات، وخمس [بجانبها](more-pages/README.md)، وخمس صفحات أخرى
 [للعربية](directory/arabic/README.md). وتعمل أيضًا حيث لا يستطيع Claude تشغيل برنامج. نزّل ملف ZIP وارفعه بالطريقة نفسها. [أي صفحة تقابل أي برنامج](directory/README.md)
 
 - إضافة [Country by Country](directory/world/README.md): التوقيت، والأرقام والتواريخ، ومقادير الوصفات، ومقاسات الورق والصور، والبيانات البنكية، وأطوال ترجمة الأفلام، مع جداول لكل البلدان. [ملف ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/country-by-country.zip)
-- إضافة [Second Look](directory/checks/README.md): سبع نظرات ثانية على عمل أنجزه الذكاء الاصطناعي: المصادر، والخطط، وتعديلات الكود، والاختبارات، والأخطاء، وصفحات الويب، والمهارات. [ملف ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/second-look.zip)
+- إضافة [Second Look](directory/checks/README.md): ست نظرات ثانية على عمل أنجزه الذكاء الاصطناعي: المصادر، والخطط، وتعديلات الكود، والاختبارات، والأخطاء، وصفحات الويب. [ملف ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/second-look.zip)
 - إضافة [Calm Deploys](directory/deploy/README.md): قبل نشر البرنامج: جدولة cron، وملفات .env، وتعديلات قاعدة البيانات، وتغييرات الواجهة البرمجية، والسجلات، وأنماط البحث، والحروف الخفية، وFlutter بالعربية. [ملف ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/calm-deploys.zip)
 - إضافة [Shop Counter](directory/shop/README.md): للمحل الصغير: نقطة التعادل، والفواتير بـ35 لغة، وفحص الفواتير، والأسعار، والمخزون، والمناوبات، وطول الرسائل القصيرة، والرسائل الجماعية. [ملف ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/shop-counter.zip)
 - إضافة [Home Ledger](directory/home/README.md): للبيت: المصاريف، والاشتراكات المنسية، والتكاليف المشتركة، والقروض، وملفات التقويم، وما تكشفه الصور، والبيانات الخاصة، والملفات المكررة. [ملف ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/home-ledger.zip)

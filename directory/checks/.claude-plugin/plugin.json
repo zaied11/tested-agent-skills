@@ -1,8 +1,8 @@
 {
   "name": "second-look",
   "displayName": "Second Look",
-  "version": "1.0.2",
-  "description": "Seven second looks at work that an AI has done: sources, plans, code changes, tests, bugs, web pages and skills. Written steps, exact tables and worked examples as plain text.",
+  "version": "1.0.3",
+  "description": "Six second looks at work that an AI has done: sources, plans, code changes, tests, bugs and web pages. Written steps, exact tables and worked examples as plain text.",
   "author": {
     "name": "zaied11",
     "url": "https://github.com/zaied11"

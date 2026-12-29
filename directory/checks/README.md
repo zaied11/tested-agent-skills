@@ -1,7 +1,7 @@
 # Second Look
 
 For everyone who lets an AI do a piece of work. The first answer is often fluent and sometimes wrong, and a second opinion that only says "looks good"
-does not help. These seven skills give Claude written steps, exact tables and worked examples for the second look. Every finding comes with its place, so that
+does not help. These six skills give Claude written steps, exact tables and worked examples for the second look. Every finding comes with its place, so that
 you can check it yourself.
 
 ## Skills
@@ -12,7 +12,6 @@ you can check it yourself.
 - **test-gaps**: The mistakes that your tests would not notice
 - **bug-halving**: Cuts the suspects of a bug in half until the smallest case is left
 - **page-review**: Contrast, keyboard, phones, right-to-left languages and signs of a template in the code of a web page
-- **skill-review**: Why a skill is never used, or refused by an upload
 
 ## Try asking
 
@@ -32,8 +31,8 @@ It works in the language you write in:
 
 ## بالعربية
 
-سبع مهارات لمن يترك الذكاء الاصطناعي ينجز له عملًا ثم يريد نظرة ثانية: مقارنة كل رقم واقتباس بمصدره، وأسئلة الخطة بترتيبها وما يسقط منها عند تغيير جواب، وما
-أضعفه تعديل الكود بصمت، والأخطاء التي لا تلاحظها الاختبارات، وحصر سبب الخطأ بالتنصيف، وفحص صفحة الويب، والمهارة التي لا تعمل. ومع كل ملاحظة موضعها
+ست مهارات لمن يترك الذكاء الاصطناعي ينجز له عملًا ثم يريد نظرة ثانية: مقارنة كل رقم واقتباس بمصدره، وأسئلة الخطة بترتيبها وما يسقط منها عند تغيير جواب، وما
+أضعفه تعديل الكود بصمت، والأخطاء التي لا تلاحظها الاختبارات، وحصر سبب الخطأ بالتنصيف، وفحص صفحة الويب. ومع كل ملاحظة موضعها
 لتتأكد بنفسك.
 
 إذا لم يستعمل Claude المهارة فاذكر اسمها، مثل: «استعمل source-check على هذا النص». ولا تحتاج الإضافة إلى حساب ولا برنامج آخر، ومن طلب منك التسجيل أو الدفع باسمها فليس منها.

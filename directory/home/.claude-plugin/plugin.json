@@ -1,7 +1,7 @@
 {
   "name": "home-ledger",
   "displayName": "Home Ledger",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Eight jobs of a household: where money goes, hidden subscriptions, shared costs, loans, calendar files, traces in photos, private details in texts and double files. Tables and examples as plain text.",
   "author": {
     "name": "zaied11",

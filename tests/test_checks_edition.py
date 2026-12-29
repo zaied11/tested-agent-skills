@@ -8,7 +8,7 @@ from conftest import ROOT, SKILLS
 from test_directory import load, program, rows, section
 
 EDITION = ROOT / "directory" / "checks"
-PAGES = {p.parent.name: p.read_text(encoding="utf-8") for p in [*EDITION.glob("skills/*/SKILL.md"), *(ROOT / "more-pages" / n / "SKILL.md" for n in ("notes-review", "risky-commands", "skill-safety"))]}
+PAGES = {p.parent.name: p.read_text(encoding="utf-8") for p in [*EDITION.glob("skills/*/SKILL.md"), *(ROOT / "more-pages" / n / "SKILL.md" for n in ("notes-review", "risky-commands", "skill-review", "skill-safety"))]}
 CONTRAST = (EDITION / "skills/page-review/references/contrast.md").read_text(encoding="utf-8")
 COMMANDS = (ROOT / "more-pages/risky-commands/references/commands.md").read_text(encoding="utf-8")
 number = lambda x: float(x.replace(",", ""))
@@ -26,7 +26,7 @@ def test_only_text_and_pictures():
     for link in ("documentationUrl", "privacyPolicyUrl"):
         assert (ROOT / about[link].split("/blob/main/")[1]).exists(), link
     inside = {p.parent.name for p in EDITION.glob("skills/*/SKILL.md")}
-    assert len(PAGES) == 10 and len(inside) == 7 and not set(PAGES) & set(SKILLS), "npx skills finds skills by name, so the text edition needs names of its own"
+    assert len(PAGES) == 10 and len(inside) == 6 and not set(PAGES) & set(SKILLS), "npx skills finds skills by name, so the text edition needs names of its own"
     for name, page in PAGES.items():
         front = page.split("---\n")[1]
         assert re.findall(r"^(\w[\w-]*):", front, re.M) == ["name", "description"] and f"name: {name}\n" in front

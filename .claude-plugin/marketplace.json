@@ -58,7 +58,7 @@
     {
       "name": "second-look",
       "source": "./directory/checks",
-      "description": "Seven second looks at work that an AI has done: sources, plans, code changes, tests, bugs, web pages and skills. Written steps, exact tables and worked examples as plain text."
+      "description": "Six second looks at work that an AI has done: sources, plans, code changes, tests, bugs and web pages. Written steps, exact tables and worked examples as plain text."
     },
     {
       "name": "calm-deploys",

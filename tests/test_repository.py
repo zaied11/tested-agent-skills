@@ -32,6 +32,8 @@ def test_plugins():
         assert (p / "LICENSE").read_bytes() == (ROOT / "LICENSE").read_bytes()
         assert all(f"- **{s.name}**: " in readme for s in (p / "skills").iterdir()) and f"/plugin install {about['name']} --marketplace" in readme
         assert readme.count("\n- \"") + readme.count("\n- «") >= 3, "three or more example requests"
+        if p.name == "deploy":
+            continue  # the directory refused it with any picture
         icon = (p / ".claude-plugin" / "icon.png").read_bytes()
         assert icon[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", icon[16:24]) == (1024, 1024)
 

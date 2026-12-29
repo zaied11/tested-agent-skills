@@ -43,13 +43,7 @@ It works in the language you write in:
 
 ## Install
 
-- In Claude on the web: [ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/tidy-pages.zip), then
-  [claude.ai/plugins](https://claude.ai/plugins), Add, Upload plugin.
-- In Claude Code:
-
-```
-/plugin install tidy-pages --marketplace zaied11/tested-agent-skills
-```
+In Claude, look for Tidy Pages in the plugin directory and add it.
 
 ## Privacy
 

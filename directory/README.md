@@ -5,7 +5,7 @@ pictures. This folder holds editions that keep to this rule: written steps, tabl
 each of the 65 programs there has a page of text, here or in [more-pages/](../more-pages).
 
 - [Country by Country](world): six skills. What changes from one country to the next, such as time zones, recipe measures and bank details
-- [Second Look](checks): seven skills. Second looks at work that an AI has done, such as sources, plans, code changes and web pages
+- [Second Look](checks): six skills. Second looks at work that an AI has done, such as sources, plans, code changes and web pages
 - [Calm Deploys](deploy): eight skills. Before software goes out: schedules, settings, migrations, API changes, logs
 - [Shop Counter](shop): eight skills. A small shop anywhere: prices, invoices in 35 languages, stock, shifts
 - [Home Ledger](home): eight skills. A household: spending, subscriptions, shared costs, loans, private data
@@ -38,7 +38,7 @@ each of the 65 programs there has a page of text, here or in [more-pages/](../mo
 | [bug-shrinker](../plugins/developers/skills/bug-shrinker/SKILL.md) | [bug-halving](checks/skills/bug-halving/SKILL.md) |
 | [page-design-check](../plugins/video-design/skills/page-design-check/SKILL.md) | [page-review](checks/skills/page-review/SKILL.md) |
 | [agent-notes-check](../plugins/ai-agents/skills/agent-notes-check/SKILL.md) | [notes-review](../more-pages/notes-review/SKILL.md) |
-| [skill-doctor](../plugins/ai-agents/skills/skill-doctor/SKILL.md) | [skill-review](checks/skills/skill-review/SKILL.md) |
+| [skill-doctor](../plugins/ai-agents/skills/skill-doctor/SKILL.md) | [skill-review](../more-pages/skill-review/SKILL.md) |
 | [skill-safety-check](../plugins/ai-agents/skills/skill-safety-check/SKILL.md) | [skill-safety](../more-pages/skill-safety/SKILL.md) |
 | [command-guard](../plugins/ai-agents/skills/command-guard/SKILL.md) | [risky-commands](../more-pages/risky-commands/SKILL.md) |
 
