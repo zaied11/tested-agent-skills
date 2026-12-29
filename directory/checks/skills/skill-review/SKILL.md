@@ -1,11 +1,11 @@
 ---
 name: skill-review
-description: "Reviews an agent skill before it is shared: the fields at the top, the description that decides whether it is used, spelling of paths, missing files, length. Use when a skill is never used, is refused by an upload, or before publishing one."
+description: "Reviews a skill before it is shared: the fields at the top, the description that decides whether it is used, spelling of paths, missing files, length. Use when a skill is never used, is refused by an upload, or before publishing one."
 ---
 
 # Skill review
 
-Most broken skills fail silently: the agent just never uses them. Check the rules first, then whether the skill helps.
+Most broken skills fail silently: Claude just never uses them. Check the rules first, then whether the skill helps.
 
 ## Rules that decide whether it loads
 
@@ -23,13 +23,13 @@ Most broken skills fail silently: the agent just never uses them. Check the rule
 ## Steps
 
 1. Go through the table above. Each fault here means that the skill does not load or is refused.
-2. Read the description alone, without the rest, as the agent does. Does it say what the skill does, and when to use it, in words that people really type?
+2. Read the description alone, without the rest, as Claude does. Does it say what the skill does, and when to use it, in words that people really type?
    A good form: "Checks …, … and …. Use when …, … or …." Under 260 characters, no praise, no "I" and no "you".
 3. Look up every path in the text: is the file there, with the same capital letters, written with `/`? A difference works on Windows and Mac and fails on
-   Linux. Is there a file that nothing names? The agent will not know of it.
-4. Look up each option that the text names in the code of the program: is it there? Does a program wait for the keyboard? An agent cannot type there.
+   Linux. Is there a file that nothing names? Claude will not know of it.
+4. Look up each option that the text names in the code of the program: is it there? Does a program wait for the keyboard? Claude cannot type there.
 5. Length: under 500 lines. Move what is needed only sometimes into own files, and say when to read them.
-6. Take out what belongs to one computer: folders with a user name, drafts, keys, `.env`, `node_modules`.
+6. Take out what belongs to one computer: folders with a user name, drafts, private files and downloaded packages.
 7. Do two skills answer to the same words? Say in both descriptions when the other one is right.
 8. Prove that it helps. Write three requests a user would really send, and two that the skill must leave alone. Let the user try them in a new conversation,
    once with and once without the skill, and compare. A skill that changes nothing costs only space: advise to delete it.
@@ -42,4 +42,4 @@ Most broken skills fail silently: the agent just never uses them. Check the rule
 
 ## Limits
 
-The rules are those of agentskills.io, of Claude Code and of Claude on the web in December 2026. Whether the advice in a skill is good, only step 8 shows.
+The rules are those of the open format for skills, of Claude Code and of Claude on the web in December 2026. Whether the advice in a skill is good, only step 8 shows.

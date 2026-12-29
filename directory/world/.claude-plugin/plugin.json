@@ -1,8 +1,8 @@
 {
   "name": "country-by-country",
   "displayName": "Country by Country",
-  "version": "1.0.1",
-  "description": "What changes from one country to the next: time zones, numbers and dates, recipe measures, paper and photo sizes, bank details, QR payment codes and subtitles. Tables and worked examples as plain text.",
+  "version": "1.0.2",
+  "description": "What changes from one country to the next: time zones, numbers and dates, recipe measures, paper and photo sizes, bank details and subtitles. Tables and worked examples as plain text.",
   "author": {
     "name": "zaied11",
     "url": "https://github.com/zaied11"
@@ -18,7 +18,6 @@
     "localization",
     "recipes",
     "iban",
-    "qr-code",
     "subtitles"
   ]
 }

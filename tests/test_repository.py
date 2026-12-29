@@ -40,7 +40,7 @@ def test_every_program_has_a_page_of_text():
     text = (ROOT / "directory" / "README.md").read_text(encoding="utf-8")
     pairs = re.findall(r"^\| \[([\w-]+)\]\(\.\./(\S+?)\) \| \[([\w-]+)\]\((\S+?)\) \|$", text, re.M)
     assert sorted(a for a, *_ in pairs) == sorted(SKILLS) and all((ROOT / one).exists() and (ROOT / "directory" / two).exists() for _, one, _, two in pairs)
-    pages = {p.parent.name for p in (ROOT / "directory").glob("*/skills/*/SKILL.md")}
+    pages = {p.parent.name for p in [*(ROOT / "directory").glob("*/skills/*/SKILL.md"), *(ROOT / "more-pages").glob("*/SKILL.md")]}
     assert pages - {b for _, _, b, _ in pairs} == {"numbers-dates-money"} and len(pages) == 66
     for page in ("README.md", "README.ar.md"):
         front = (ROOT / page).read_text(encoding="utf-8")

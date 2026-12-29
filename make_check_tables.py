@@ -219,7 +219,7 @@ def commands():
 
 
 def tables():
-    return {EDITION + "page-review/references/contrast.md": contrast(), EDITION + "risky-commands/references/commands.md": commands(),
+    return {EDITION + "page-review/references/contrast.md": contrast(), "more-pages/risky-commands/references/commands.md": commands(),
             EDITION + "plan-questions/references/topics.md": (ROOT / "plugins/ai-agents/skills/plan-interview/references/topics.md").read_text(encoding="utf-8")}
 
 

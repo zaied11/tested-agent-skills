@@ -1,11 +1,11 @@
 # Privacy policy of Second Look
 
-Last changed: 27 December 2026
+Last changed: 29 December 2026
 
 This plugin is text that Claude reads: instructions, tables and examples. It has no program, no server and no
 accounts.
 
-- **What it reads:** only what you give Claude for a task, such as a report with its sources, a plan, the code and notes of your project, or the files of a
+- **What it reads:** only what you give Claude for a task, such as a report with its sources, a plan, the code of your project, or the files of a
   skill. If there is personal data in it, for example a name in a report, Claude reads it to do the task.
 - **What it stores:** nothing. So there is nothing that is kept for some time, and nothing to delete.
 - **What it changes:** nothing by itself. When you ask Claude to write or correct a file, Claude does that with its own tools and your
@@ -24,7 +24,7 @@ Questions? [Open an issue](https://github.com/zaied11/tested-agent-skills/issues
 
 هذه الإضافة نصوص يقرؤها Claude: تعليمات وجداول وأمثلة. ليس فيها برنامج ولا خادم ولا حسابات.
 
-- **ما تقرؤه:** ما تعطيه أنت لـ Claude من أجل المهمة فقط، مثل تقرير مع مصادره أو خطة أو كود مشروعك وملاحظاته أو ملفات مهارة. إذا كانت فيه بيانات شخصية، كاسم في
+- **ما تقرؤه:** ما تعطيه أنت لـ Claude من أجل المهمة فقط، مثل تقرير مع مصادره أو خطة أو كود مشروعك أو ملفات مهارة. إذا كانت فيه بيانات شخصية، كاسم في
   تقرير، فإن Claude يقرؤها لينجز المهمة.
 - **ما تخزّنه:** لا شيء. لذلك لا مدة احتفاظ، ولا شيء يحتاج إلى حذف.
 - **ما تغيّره:** لا شيء من تلقاء نفسها. وعندما تطلب من Claude كتابة ملف أو تصحيحه، يفعل ذلك بأدواته هو وبإذنك.

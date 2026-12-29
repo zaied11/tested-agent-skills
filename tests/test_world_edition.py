@@ -11,12 +11,13 @@ from test_directory import load, program, rows
 
 EDITION = ROOT / "directory" / "world"
 SKILL = EDITION / "skills"
-PAGES = {p.parent.name: p.read_text(encoding="utf-8") for p in SKILL.glob("*/SKILL.md")}
+QR = ROOT / "more-pages" / "qr-code-content"  # kept beside the plugin
+PAGES = {p.parent.name: p.read_text(encoding="utf-8") for p in [*SKILL.glob("*/SKILL.md"), QR / "SKILL.md"]}
 UTC = timezone.utc
 
 
 def book(skill, name):
-    return (SKILL / skill / "references" / f"{name}.md").read_text(encoding="utf-8")
+    return ((QR if skill == QR.name else SKILL / skill) / "references" / f"{name}.md").read_text(encoding="utf-8")
 
 
 def all_rows(text):
@@ -47,11 +48,11 @@ def test_only_text_and_pictures():
         assert re.findall(r"^(\w[\w-]*):", front, re.M) == ["name", "description"] and f"name: {name}\n" in front
         assert 80 <= len(re.search(r'description: "(.*)"', front)[1]) <= 260, name
         assert not re.search(r"scripts/|\brun\b|\bexecute\b", page), "the text edition has no programs and runs none"
-        named = set(re.findall(r"`references/([^`]+)`", page)) | {x for f in (SKILL / name).glob("references/*.md") for x in re.findall(r"`([\w-]+\.md)`", f.read_text(encoding="utf-8"))}
-        there = {f.name for f in (SKILL / name).glob("references/*")} - {"unicode-license.txt"}
+        named = set(re.findall(r"`references/([^`]+)`", page)) | {x for f in (QR if name == QR.name else SKILL / name).glob("references/*.md") for x in re.findall(r"`([\w-]+\.md)`", f.read_text(encoding="utf-8"))}
+        there = {f.name for f in (QR if name == QR.name else SKILL / name).glob("references/*")} - {"unicode-license.txt"}
         assert named == there, name
     text = (EDITION / "README.md").read_text(encoding="utf-8")
-    assert set(re.findall(r"^- \*\*([\w-]+)\*\*: ", text, re.M)) == set(PAGES)
+    assert set(re.findall(r"^- \*\*([\w-]+)\*\*: ", text, re.M)) == set(PAGES) - {QR.name}, "the README lists what is in the plugin"
 
 
 def test_tables_are_up_to_date(generator):

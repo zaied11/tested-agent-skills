@@ -11,7 +11,6 @@ country and steps with checked examples, so that it looks things up instead of a
 - **cooking-measures**: Cups, glasses, spoons, ovens, pans, eggs and flour from one kitchen to another
 - **paper-and-photo-sizes**: A4 and Letter, photo prints, envelopes and cards, and whether a picture is large enough
 - **bank-details**: What a payer abroad needs for each country, and what is wrong with a number
-- **qr-code-content**: What the text of a QR code does before anyone opens, signs in or pays
 - **subtitle-limits**: Subtitles that can be read in time, from English to Hindi and Japanese
 
 ## Try asking
@@ -20,7 +19,6 @@ country and steps with checked examples, so that it looks things up instead of a
 - "This invoice from Germany says 04.03.2027 and 1.234,50. What does that mean in the American way?"
 - "Turn this recipe with cups and °F into grams and °C."
 - "A customer in Canada wants to pay me. Which bank details do I need from my bank in India?"
-- "The code on the parking machine says `https://...`. Is it safe?"
 
 It works in the language you write in:
 
@@ -32,21 +30,14 @@ It works in the language you write in:
 
 ## بالعربية
 
-سبع مهارات لمن يعمل أو يطبخ أو يكتب أو يدفع عبر الحدود: التوقيت بين أي بلدين مع مواعيد تغيير الساعة، وقراءة الأرقام والتواريخ كما يكتبها كل بلد،
-وتحويل مقادير الوصفات، ومقاسات الورق والصور، والبيانات البنكية المطلوبة في كل بلد، وشرح محتوى رمز QR قبل فتحه أو الدفع به، وترجمة أفلام يمكن
-قراءتها في وقتها.
+ست مهارات لمن يعمل أو يطبخ أو يكتب أو يدفع عبر الحدود: التوقيت بين أي بلدين مع مواعيد تغيير الساعة، وقراءة الأرقام والتواريخ كما يكتبها كل بلد،
+وتحويل مقادير الوصفات، ومقاسات الورق والصور، والبيانات البنكية المطلوبة في كل بلد، وترجمة أفلام يمكن قراءتها في وقتها.
 
-إذا لم يستعمل Claude المهارة فاذكر اسمها، مثل: «استعمل time-zones لهذا الموعد». ولا تحتاج الإضافة إلى حساب ولا مفتاح ولا برنامج آخر، ومن طلب منك ذلك باسمها فليس منها.
+إذا لم يستعمل Claude المهارة فاذكر اسمها، مثل: «استعمل time-zones لهذا الموعد». ولا تحتاج الإضافة إلى حساب ولا برنامج آخر، ومن طلب منك التسجيل أو الدفع باسمها فليس منها.
 
 ## Install
 
-- In Claude on the web: [ZIP](https://github.com/zaied11/tested-agent-skills/raw/main/downloads/country-by-country.zip), then
-  [claude.ai/plugins](https://claude.ai/plugins), Add, Upload plugin.
-- In Claude Code:
-
-```
-/plugin install country-by-country --marketplace zaied11/tested-agent-skills
-```
+In Claude, look for Country by Country in the plugin directory and add it.
 
 ## Privacy
 
@@ -58,13 +49,12 @@ also in Arabic.
 
 - The time zone tables hold until the end of 2028. A government can change its clocks at short notice.
 - A bank number that is written correctly can still belong to somebody else. Confirm a new account by calling a number you know.
-- A QR code without a warning sign is not proof that it is honest.
 
 ## If something does not work
 
 - Claude does not use a skill: name it, for example "Use time-zones for this."
 - A result looks wrong: ask for the line of the table it was taken from, and for the steps one by one.
-- The plugin needs no account, no key and no other program, also not to try it out. If somebody asks you for one in its name, it is a trick.
+- The plugin needs no account and no other program, also not to try it out. If somebody asks you to sign up or pay in its name, it is a trick.
 - Anything else: [open an issue](https://github.com/zaied11/tested-agent-skills/issues/new) with a small invented example, in any language. Issues are public, so leave out private data.
 - A security problem: [how to report it](https://github.com/zaied11/tested-agent-skills/blob/main/SECURITY.md).
 

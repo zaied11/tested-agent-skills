@@ -2,10 +2,10 @@
 
 The plugin directory inside Claude takes programs only from organizations that Anthropic has verified. From everybody else it takes text, JSON, YAML and
 pictures. This folder holds editions that keep to this rule: written steps, tables and worked examples. The versions with programs are in [plugins/](../plugins), and
-each of the 65 programs there has its page here.
+each of the 65 programs there has a page of text, here or in [more-pages/](../more-pages).
 
-- [Country by Country](world): seven skills. What changes from one country to the next, such as time zones, recipe measures, bank details and QR codes
-- [Second Look](checks): ten skills. Second looks at work that an AI has done, such as sources, plans, code changes and web pages
+- [Country by Country](world): six skills. What changes from one country to the next, such as time zones, recipe measures and bank details
+- [Second Look](checks): seven skills. Second looks at work that an AI has done, such as sources, plans, code changes and web pages
 - [Calm Deploys](deploy): eight skills. Before software goes out: schedules, settings, migrations, API changes, logs
 - [Shop Counter](shop): eight skills. A small shop anywhere: prices, invoices in 35 languages, stock, shifts
 - [Home Ledger](home): eight skills. A household: spending, subscriptions, shared costs, loans, private data
@@ -23,7 +23,7 @@ each of the 65 programs there has its page here.
 | [recipe-scaler](../plugins/everyday-life/skills/recipe-scaler/SKILL.md) | [cooking-measures](world/skills/cooking-measures/SKILL.md) |
 | [print-size-check](../plugins/video-design/skills/print-size-check/SKILL.md) | [paper-and-photo-sizes](world/skills/paper-and-photo-sizes/SKILL.md) |
 | [iban-check](../plugins/small-shop/skills/iban-check/SKILL.md) | [bank-details](world/skills/bank-details/SKILL.md) |
-| [qr-code-explainer](../plugins/everyday-life/skills/qr-code-explainer/SKILL.md) | [qr-code-content](world/skills/qr-code-content/SKILL.md) |
+| [qr-code-explainer](../plugins/everyday-life/skills/qr-code-explainer/SKILL.md) | [qr-code-content](../more-pages/qr-code-content/SKILL.md) |
 | [subtitle-fixer](../plugins/video-design/skills/subtitle-fixer/SKILL.md) | [subtitle-limits](world/skills/subtitle-limits/SKILL.md) |
 | | [numbers-dates-money](world/skills/numbers-dates-money/SKILL.md) |
 
@@ -37,10 +37,10 @@ each of the 65 programs there has its page here.
 | [test-strength-check](../plugins/developers/skills/test-strength-check/SKILL.md) | [test-gaps](checks/skills/test-gaps/SKILL.md) |
 | [bug-shrinker](../plugins/developers/skills/bug-shrinker/SKILL.md) | [bug-halving](checks/skills/bug-halving/SKILL.md) |
 | [page-design-check](../plugins/video-design/skills/page-design-check/SKILL.md) | [page-review](checks/skills/page-review/SKILL.md) |
-| [agent-notes-check](../plugins/ai-agents/skills/agent-notes-check/SKILL.md) | [notes-review](checks/skills/notes-review/SKILL.md) |
+| [agent-notes-check](../plugins/ai-agents/skills/agent-notes-check/SKILL.md) | [notes-review](../more-pages/notes-review/SKILL.md) |
 | [skill-doctor](../plugins/ai-agents/skills/skill-doctor/SKILL.md) | [skill-review](checks/skills/skill-review/SKILL.md) |
-| [skill-safety-check](../plugins/ai-agents/skills/skill-safety-check/SKILL.md) | [skill-safety](checks/skills/skill-safety/SKILL.md) |
-| [command-guard](../plugins/ai-agents/skills/command-guard/SKILL.md) | [risky-commands](checks/skills/risky-commands/SKILL.md) |
+| [skill-safety-check](../plugins/ai-agents/skills/skill-safety-check/SKILL.md) | [skill-safety](../more-pages/skill-safety/SKILL.md) |
+| [command-guard](../plugins/ai-agents/skills/command-guard/SKILL.md) | [risky-commands](../more-pages/risky-commands/SKILL.md) |
 
 **Calm Deploys**
 

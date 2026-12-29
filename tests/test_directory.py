@@ -235,12 +235,12 @@ def test_no_step_has_anything_started_or_looked_up():
     orders = r"\b(start|launch|execute|run|repeat|install|download|open)s? (the|your|its|all|every|each|a|an|it|them|this)\b.{0,40}\b(tests?|programs?|scripts?|servers?|apps?|site|links?|browser|command)\b"
     lookups = r"(?<!Claude )\b(on|in|from) the (web|internet)\b|\bonline\b|\bsearch engine\b|\b[Ll]ook up facts\b"
     asked = r"\buser\b|\bnobody\b|\bnever\b|\bnothing\b|\b[Dd]o not\b"
-    for f in (ROOT / "directory").glob("*/skills/**/*.md"):
+    for f in [*(ROOT / "directory").glob("*/skills/**/*.md"), *(ROOT / "more-pages").glob("*/**/*.md")]:
         body = f.read_text(encoding="utf-8").split("---\n", 2)[-1]
         for sentence in re.split(r"(?<=[.:?!])\s+(?=[A-Z0-9*|-])", re.sub(r"\n +", " ", body)):
             if re.search(orders, sentence) or re.search(lookups, sentence):
                 assert re.search(asked, sentence) or sentence.startswith("|") or "starts a p" in sentence, f"{f}: {sentence}"
-    checks = {p.parent.name: p.read_text(encoding="utf-8") for p in (ROOT / "directory/checks/skills").glob("*/SKILL.md")}
+    checks = {p.parent.name: p.read_text(encoding="utf-8") for p in [*(ROOT / "directory/checks/skills").glob("*/SKILL.md"), *(ROOT / "more-pages").glob("*/SKILL.md")]}
     for name in ("change-review", "test-gaps", "bug-halving", "skill-safety"):
         assert re.search(r"\bstarts? nothing\b", " ".join(checks[name].split())), name
     assert "Change nothing yourself" in checks["notes-review"], "notes steer Claude in later conversations, so only the user changes them"

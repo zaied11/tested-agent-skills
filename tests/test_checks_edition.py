@@ -8,9 +8,9 @@ from conftest import ROOT, SKILLS
 from test_directory import load, program, rows, section
 
 EDITION = ROOT / "directory" / "checks"
-PAGES = {p.parent.name: p.read_text(encoding="utf-8") for p in EDITION.glob("skills/*/SKILL.md")}
+PAGES = {p.parent.name: p.read_text(encoding="utf-8") for p in [*EDITION.glob("skills/*/SKILL.md"), *(ROOT / "more-pages" / n / "SKILL.md" for n in ("notes-review", "risky-commands", "skill-safety"))]}
 CONTRAST = (EDITION / "skills/page-review/references/contrast.md").read_text(encoding="utf-8")
-COMMANDS = (EDITION / "skills/risky-commands/references/commands.md").read_text(encoding="utf-8")
+COMMANDS = (ROOT / "more-pages/risky-commands/references/commands.md").read_text(encoding="utf-8")
 number = lambda x: float(x.replace(",", ""))
 
 
@@ -25,16 +25,18 @@ def test_only_text_and_pictures():
     about = json.loads((EDITION / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
     for link in ("documentationUrl", "privacyPolicyUrl"):
         assert (ROOT / about[link].split("/blob/main/")[1]).exists(), link
-    assert len(PAGES) == 10 and not set(PAGES) & set(SKILLS), "npx skills finds skills by name, so the text edition needs names of its own"
+    inside = {p.parent.name for p in EDITION.glob("skills/*/SKILL.md")}
+    assert len(PAGES) == 10 and len(inside) == 7 and not set(PAGES) & set(SKILLS), "npx skills finds skills by name, so the text edition needs names of its own"
     for name, page in PAGES.items():
         front = page.split("---\n")[1]
         assert re.findall(r"^(\w[\w-]*):", front, re.M) == ["name", "description"] and f"name: {name}\n" in front
         assert 80 <= len(re.search(r'description: "(.*)"', front)[1]) <= 260, name
         assert not re.search(r"scripts/|\brun\b|\bexecute\b|\binstall\b(?! |ing|ed|s)", page), "the text edition has no programs and runs none"
-        there = {f.name for f in (EDITION / "skills" / name).glob("references/*")}
+        folder = EDITION / "skills" / name if name in inside else ROOT / "more-pages" / name
+        there = {f.name for f in folder.glob("references/*")}
         assert set(re.findall(r"`references/([^`]+)`", page)) == there, name
     text = (EDITION / "README.md").read_text(encoding="utf-8")
-    assert set(re.findall(r"^- \*\*([\w-]+)\*\*: ", text, re.M)) == set(PAGES) and text.count('\n- "') >= 3
+    assert set(re.findall(r"^- \*\*([\w-]+)\*\*: ", text, re.M)) == inside and text.count('\n- "') >= 3
 
 
 def test_tables_are_up_to_date():
