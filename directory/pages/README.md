@@ -41,7 +41,7 @@ It works in the language you write in:
 
 إذا لم يستعمل Claude المهارة فاذكر اسمها، مثل: «استعمل broken-tables مع هذا الجدول». ولا تحتاج الإضافة إلى حساب ولا مفتاح ولا برنامج آخر، ومن طلب منك ذلك باسمها فليس منها.
 
-## Install
+## Where to find it
 
 In Claude, look for Tidy Pages in the plugin directory and add it.
 

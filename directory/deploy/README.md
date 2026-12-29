@@ -40,7 +40,7 @@ It works in the language you write in:
 
 إذا لم يستعمل Claude المهارة فاذكر اسمها، مثل: «استعمل migration-locks على هذا الملف». ولا تحتاج الإضافة إلى حساب ولا مفتاح ولا برنامج آخر، ومن طلب منك ذلك باسمها فليس منها.
 
-## Install
+## Where to find it
 
 In Claude, look for Calm Deploys in the plugin directory and add it.
 

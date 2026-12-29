@@ -21,7 +21,7 @@ A link inside a project breaks without a sound: a heading gets a new name, a fil
 - They start at the file in which the link stands: from `docs/setup.md` the link `more/tips.md` is `docs/more/tips.md`, and the file above is `../README.md`.
 - A `/` at the beginning means the top folder of the repository on GitHub.
 - **Capitals count.** `Setup.md` and `setup.md` are the same on Windows and on a Mac and two different files on GitHub.
-- A space in a name is written `%20`, or the whole target stands in angle brackets: `[Plan](<my plan.md>)`.
+- A space breaks a link target. Best rename the file with a hyphen; otherwise write the space as `%20`.
 - Nothing after a `?` belongs to the name of a file.
 - A picture in a page is a link too and follows the same rules.
 

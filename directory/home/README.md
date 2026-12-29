@@ -39,7 +39,7 @@ It works in the language you write in:
 
 إذا لم يستعمل Claude المهارة فاذكر اسمها، مثل: «استعمل who-owes-whom لحساب رحلتنا». ولا تحتاج الإضافة إلى حساب ولا مفتاح ولا برنامج آخر، ومن طلب منك ذلك باسمها فليس منها.
 
-## Install
+## Where to find it
 
 In Claude, look for Home Ledger in the plugin directory and add it.
 

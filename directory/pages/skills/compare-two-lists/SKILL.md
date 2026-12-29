@@ -39,7 +39,7 @@ the sheet `New` and are filled down:
 On the sheet `Old`: `=IF(COUNTIF(New!A:A,A2)=0,"gone","")`
 
 - In many countries a formula takes `;` where these have `,`.
-- LibreOffice writes `$Old.A:A` instead of `Old!A:A`.
+- LibreOffice writes a column of another sheet in its own way: click that column while you type the formula.
 - `COUNTIF` can take 007 and 7 for the same, looks only at the first 15 digits of long numbers, and reads `*` and `?` as placeholders. For such keys take
   `=SUMPRODUCT(--(Old!A$2:A$5000=A2))` in its place.
 - A number that is stored as text is not equal to the number. Then write `A2&""` on both sides.
