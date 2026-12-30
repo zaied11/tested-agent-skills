@@ -12,7 +12,7 @@ PLUGINS = sorted(p for p in (ROOT / "plugins").iterdir() if p.is_dir())
 
 def test_every_skill_is_listed():
     assert len(SKILLS) == len(list(ROOT.glob("plugins/*/skills/*/SKILL.md"))) == 65
-    for page in ("README.md", "README.ar.md"):
+    for page in ("CATALOG.md", "CATALOG.ar.md"):
         text = (ROOT / page).read_text(encoding="utf-8")
         for n, folder in SKILLS.items():
             assert text.count(f"({folder.relative_to(ROOT).as_posix()}/SKILL.md)") in (1, 2) and text.count(f"/raw/main/downloads/{n}.zip)") == 1, (page, n)
