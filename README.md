@@ -15,16 +15,16 @@
 
 In Claude, search the plugin directory for a name and add it. Seven are there now; Tidy Pages is waiting for review.
 
-| | Plugin | Skills |
-|:---:|---|:---:|
-| <img src="assets/world.png" width="44" alt=""> | **[Country by Country](directory/world/README.md)**<br>Time zones, numbers and dates, recipe measures, paper sizes, bank details | 6 |
-| <img src="assets/checks.png" width="44" alt=""> | **[Second Look](directory/checks/README.md)**<br>A second check of work an AI has done: sources, plans, code, web pages | 6 |
-| <img src="assets/deploy.png" width="44" alt=""> | **[Calm Deploys](directory/deploy/README.md)**<br>Before shipping software: schedules, settings, databases, logs | 8 |
-| <img src="assets/shop.png" width="44" alt=""> | **[Shop Counter](directory/shop/README.md)**<br>A small shop: invoices, prices, stock, shifts, break-even | 8 |
-| <img src="assets/home.png" width="44" alt=""> | **[Home Ledger](directory/home/README.md)**<br>Money and files at home: spending, loans, shared costs, private data | 8 |
-| <img src="assets/desk.png" width="44" alt=""> | **[Desk Lamp](directory/desk/README.md)**<br>Work and study: hours, decisions, CV, flash cards, study plans | 11 |
-| <img src="assets/pages.png" width="44" alt=""> | **[Tidy Pages](directory/pages/README.md)**<br>Tables, documents, web pages and videos that others open | 9 |
-| <img src="assets/arabic.png" width="44" alt=""> | **[Tested Arabic Tools](directory/arabic/README.md)**<br>Arabic text, amounts in words, Hijri dates, Arabic search | 5 |
+| Plugin | Skills |
+|---|:---:|
+| <img src="assets/world.png" width="28" align="top" alt=""> **[Country by Country](directory/world/README.md)**<br>Time zones, numbers and dates, recipe measures, paper sizes, bank details | 6 |
+| <img src="assets/checks.png" width="28" align="top" alt=""> **[Second Look](directory/checks/README.md)**<br>A second check of work an AI has done: sources, plans, code, web pages | 6 |
+| <img src="assets/deploy.png" width="28" align="top" alt=""> **[Calm Deploys](directory/deploy/README.md)**<br>Before shipping software: schedules, settings, databases, logs | 8 |
+| <img src="assets/shop.png" width="28" align="top" alt=""> **[Shop Counter](directory/shop/README.md)**<br>A small shop: invoices, prices, stock, shifts, break-even | 8 |
+| <img src="assets/home.png" width="28" align="top" alt=""> **[Home Ledger](directory/home/README.md)**<br>Money and files at home: spending, loans, shared costs, private data | 8 |
+| <img src="assets/desk.png" width="28" align="top" alt=""> **[Desk Lamp](directory/desk/README.md)**<br>Work and study: hours, decisions, CV, flash cards, study plans | 11 |
+| <img src="assets/pages.png" width="28" align="top" alt=""> **[Tidy Pages](directory/pages/README.md)**<br>Tables, documents, web pages and videos that others open | 9 |
+| <img src="assets/arabic.png" width="28" align="top" alt=""> **[Tested Arabic Tools](directory/arabic/README.md)**<br>Arabic text, amounts in words, Hijri dates, Arabic search | 5 |
 
 ## Just ask
 

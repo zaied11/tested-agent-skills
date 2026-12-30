@@ -17,16 +17,16 @@
 
 ابحث عن الاسم في دليل الإضافات في Claude ثم أضفها. سبع منها موجودة الآن، وTidy Pages قيد المراجعة.
 
-| | الإضافة | المهارات |
-|:---:|---|:---:|
-| <img src="assets/world.png" width="44" alt=""> | **[Country by Country](directory/world/README.md)**<br>التوقيت، والأرقام والتواريخ، ومقادير الوصفات، والمقاسات، وبيانات البنوك | 6 |
-| <img src="assets/checks.png" width="44" alt=""> | **[Second Look](directory/checks/README.md)**<br>نظرة ثانية على ما أنجزه الذكاء الاصطناعي: المصادر والخطط والكود | 6 |
-| <img src="assets/deploy.png" width="44" alt=""> | **[Calm Deploys](directory/deploy/README.md)**<br>قبل نشر البرنامج: الجدولة والإعدادات وقواعد البيانات والسجلات | 8 |
-| <img src="assets/shop.png" width="44" alt=""> | **[Shop Counter](directory/shop/README.md)**<br>المحل الصغير: الفواتير والأسعار والمخزون والمناوبات | 8 |
-| <img src="assets/home.png" width="44" alt=""> | **[Home Ledger](directory/home/README.md)**<br>مال البيت وملفاته: المصاريف والقروض والتكاليف المشتركة | 8 |
-| <img src="assets/desk.png" width="44" alt=""> | **[Desk Lamp](directory/desk/README.md)**<br>العمل والدراسة: ساعات العمل والقرارات والسيرة وخطط الدراسة | 11 |
-| <img src="assets/pages.png" width="44" alt=""> | **[Tidy Pages](directory/pages/README.md)**<br>الجداول والمستندات وصفحات الويب والفيديو | 9 |
-| <img src="assets/arabic.png" width="44" alt=""> | **[Tested Arabic Tools](directory/arabic/README.md)**<br>النص العربي وتفقيط المبالغ والتاريخ الهجري والبحث | 5 |
+| الإضافة | المهارات |
+|---|:---:|
+| <img src="assets/world.png" width="28" align="top" alt=""> **[Country by Country](directory/world/README.md)**<br>التوقيت، والأرقام والتواريخ، ومقادير الوصفات، والمقاسات، وبيانات البنوك | 6 |
+| <img src="assets/checks.png" width="28" align="top" alt=""> **[Second Look](directory/checks/README.md)**<br>نظرة ثانية على ما أنجزه الذكاء الاصطناعي: المصادر والخطط والكود | 6 |
+| <img src="assets/deploy.png" width="28" align="top" alt=""> **[Calm Deploys](directory/deploy/README.md)**<br>قبل نشر البرنامج: الجدولة والإعدادات وقواعد البيانات والسجلات | 8 |
+| <img src="assets/shop.png" width="28" align="top" alt=""> **[Shop Counter](directory/shop/README.md)**<br>المحل الصغير: الفواتير والأسعار والمخزون والمناوبات | 8 |
+| <img src="assets/home.png" width="28" align="top" alt=""> **[Home Ledger](directory/home/README.md)**<br>مال البيت وملفاته: المصاريف والقروض والتكاليف المشتركة | 8 |
+| <img src="assets/desk.png" width="28" align="top" alt=""> **[Desk Lamp](directory/desk/README.md)**<br>العمل والدراسة: ساعات العمل والقرارات والسيرة وخطط الدراسة | 11 |
+| <img src="assets/pages.png" width="28" align="top" alt=""> **[Tidy Pages](directory/pages/README.md)**<br>الجداول والمستندات وصفحات الويب والفيديو | 9 |
+| <img src="assets/arabic.png" width="28" align="top" alt=""> **[Tested Arabic Tools](directory/arabic/README.md)**<br>النص العربي وتفقيط المبالغ والتاريخ الهجري والبحث | 5 |
 
 ## اطلب بكلماتك
 
